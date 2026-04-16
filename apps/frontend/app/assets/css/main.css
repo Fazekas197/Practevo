@@ -3,7 +3,7 @@
 
 @theme {
 	/* FONTS */
-	--font-sans: "Inter", sans-serif;
+	--default-font-family: "Inter", sans-serif;
 
 	/* COLORS */
 	/* accents */
