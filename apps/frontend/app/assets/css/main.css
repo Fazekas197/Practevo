@@ -2,7 +2,25 @@
 @import "@nuxt/ui";
 
 @theme {
+	/* FONTS */
 	--font-sans: "Inter", sans-serif;
+
+	/* COLORS */
+	/* accents */
+	--color-primary: #7c3aed;
+
+	/* text */
+	--color-text: #ffffff;
+	--color-text-grey: #c7c4d7;
+
+	/* backgrounds */
+	--color-bg: #121212;
+	--color-bg-light: #1c1b1b;
+}
+
+:root {
+	--ui-text: var(--color-text);
+	--ui-bg: var(--color-bg);
 }
 
 @layer base {
