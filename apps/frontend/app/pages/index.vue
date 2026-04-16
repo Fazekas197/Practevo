@@ -1,4 +1,4 @@
 <template>
 	<PlanCard />
-	<Label type="Rhythm" />
+	<ExerciseCard />
 </template>

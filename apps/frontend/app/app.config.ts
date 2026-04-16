@@ -9,6 +9,13 @@ export default defineAppConfig({
 					},
 				},
 			},
+			compoundVariants: [
+				{
+					size: "md",
+					variant: "link",
+					class: "font-normal pl-0 rounded-none text-text-grey hover:text-text-grey/50 text-xs justify-start lg:text-sm border-t-2 border-bg-tertiary/50",
+				},
+			],
 		},
 	},
 });

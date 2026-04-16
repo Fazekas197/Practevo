@@ -7,7 +7,7 @@
 			goalsCompleted?: number;
 			goalsTotal?: number;
 			journalsCount?: number;
-			link: string;
+			link?: string;
 		}>(),
 		{
 			icon: "i-lucide-music",
