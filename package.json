@@ -1,0 +1,15 @@
+{
+	"name": "arete",
+	"private": true,
+	"packageManager": "pnpm@10.33.0",
+	"scripts": {
+		"dev": "pnpm --filter frontend dev",
+		"build": "pnpm --filter frontend build",
+		"preview": "pnpm --filter frontend preview",
+		"lint": "pnpm --filter frontend lint"
+	},
+	"engines": {
+		"node": ">=20.0.0",
+		"pnpm": ">=9.0.0"
+	}
+}

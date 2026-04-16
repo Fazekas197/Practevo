@@ -1,0 +1,302 @@
+# ============================================================================
+# DEPENDENCIES
+# ============================================================================
+
+node_modules/
+.pnp
+.pnp.js
+.pnp.cjs
+.yarn/install-state.gz
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/cache
+
+# ============================================================================
+# NUXT
+# ============================================================================
+
+# Nuxt dev/build outputs
+.nuxt/
+.output/
+.data/
+.nitro/
+.cache/
+
+# Nuxt generate
+dist/
+
+# Nuxt analyze
+.nuxt-analyze/
+analyze/
+
+# ============================================================================
+# VUE / VITE
+# ============================================================================
+
+*.local
+.vite/
+
+# ============================================================================
+# BUILD OUTPUTS
+# ============================================================================
+
+build/
+out/
+.next/
+.vercel/
+.netlify/
+.svelte-kit/
+storybook-static/
+coverage-ts/
+
+# ============================================================================
+# TYPESCRIPT
+# ============================================================================
+
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+
+# ============================================================================
+# ENVIRONMENT FILES
+# ============================================================================
+
+.env
+.env.*
+!.env.example
+!.env.template
+!.env.defaults
+
+# ============================================================================
+# LOGS
+# ============================================================================
+
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ============================================================================
+# TESTING & COVERAGE
+# ============================================================================
+
+coverage/
+*.lcov
+.nyc_output/
+lib-cov/
+__snapshots__/
+test-results/
+playwright-report/
+blob-report/
+e2e-results/
+
+# Vitest
+html/
+
+# ============================================================================
+# EDITORS & IDES
+# ============================================================================
+
+# VS Code
+# Keep workspace settings but ignore personal preferences
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+
+# JetBrains (WebStorm, IntelliJ, etc.)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Fleet
+.fleet/
+
+# Vim / Neovim
+*.swp
+*.swo
+*~
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+[._]s[a-rt-v][a-z]
+[._]ss[a-gi-z]
+[._]sw[a-p]
+Session.vim
+Sessionx.vim
+.netrwhist
+tags
+[._]*.un~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# ============================================================================
+# OPERATING SYSTEM
+# ============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ============================================================================
+# PACKAGE MANAGER ARTIFACTS
+# ============================================================================
+
+# pnpm
+.pnpm-store/
+
+# npm
+.npm/
+.eslintcache
+.stylelintcache
+
+# Shrinkwrap (deprecated)
+npm-shrinkwrap.json
+
+# ============================================================================
+# DOCKER
+# ============================================================================
+
+**/docker-compose.override.yml
+
+# ============================================================================
+# DEPLOYMENT & CI/CD
+# ============================================================================
+
+# Vercel
+.vercel/
+
+# Netlify
+.netlify/
+
+# Serverless
+.serverless/
+
+# AWS
+.aws-sam/
+
+# Firebase
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+.firebaserc
+
+# ============================================================================
+# MISCELLANEOUS
+# ============================================================================
+
+# Diagnostic reports
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Compiled binary addons
+build/Release
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Optional stylelint cache
+.stylelintcache
+
+# Microbundle cache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# node-waf configuration
+.lock-wscript
+
+# LibreOffice lock files
+.~lock.*#
+
+# Certificates
+*.pem
+*.key
+!mock*.pem
+!mock*.key
+
+# Sentry
+.sentryclirc
+
+# Husky
+.husky/_
+
+# Turbo
+.turbo/
+
+# PWA generated files
+dev-dist/
+sw.js
+workbox-*.js
+
+# Wrangler (Cloudflare Workers)
+.wrangler/
+.dev.vars
