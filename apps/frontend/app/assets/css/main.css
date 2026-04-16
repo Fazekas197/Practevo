@@ -8,6 +8,7 @@
 	/* COLORS */
 	/* accents */
 	--color-primary: #7c3aed;
+	--color-secondary: #c0c1ff;
 
 	/* text */
 	--color-text: #ffffff;
@@ -15,7 +16,8 @@
 
 	/* backgrounds */
 	--color-bg: #121212;
-	--color-bg-light: #1c1b1b;
+	--color-bg-secondary: #1c1b1b;
+	--color-bg-tertiary: #2a2a2a;
 }
 
 :root {
