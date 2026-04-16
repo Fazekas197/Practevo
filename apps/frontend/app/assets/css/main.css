@@ -3,7 +3,7 @@
 
 @theme {
 	--font-sans: "Inter", sans-serif;
-} 
+}
 
 @layer base {
 	h1 {
@@ -12,5 +12,13 @@
 
 	h2 {
 		@apply text-lg lg:text-2xl;
+	}
+
+	h3 {
+		@apply text-base lg:text-xl;
+	}
+
+	p {
+		@apply text-sm lg:text-base;
 	}
 }
