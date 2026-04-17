@@ -12,6 +12,7 @@
 
 	/* text */
 	--color-text: #ffffff;
+	--color-text-secondary: #c7c4d7;
 	--color-text-grey: #a0a0a0;
 
 	/* backgrounds */
@@ -39,6 +40,6 @@
 	}
 
 	p {
-		@apply text-sm lg:text-base;
+		@apply text-sm lg:text-base text-text-secondary;
 	}
 }

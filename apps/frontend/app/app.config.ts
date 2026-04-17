@@ -13,7 +13,7 @@ export default defineAppConfig({
 				{
 					size: "md",
 					variant: "link",
-					class: "font-normal pl-0 rounded-none text-text-grey hover:text-text-grey/50 text-xs justify-start lg:text-sm border-t-2 border-bg-tertiary/50",
+					class: "font-normal pl-0 rounded-none text-text-grey active:text-text-grey/30 hover:text-text-grey/50 text-xs justify-start lg:text-sm border-t-2 border-bg-tertiary/50",
 				},
 			],
 		},
