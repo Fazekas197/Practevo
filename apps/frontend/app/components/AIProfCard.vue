@@ -16,20 +16,22 @@
 
 <template>
 	<div
-		class="w-fit lg:max-w-xs space-y-6 lg:space-y-8 p-4 lg:p-6 rounded-2xl bg-bg-secondary"
+		class="w-full lg:max-w-xs flex flex-col p-4 lg:p-6 rounded-2xl bg-bg-secondary"
 	>
-		<!-- TOP SECTION -->
-		<div class="flex items-center gap-x-3 lg:gap-x-4">
-			<UAvatar :alt="name" size="lg" />
-			<h3>{{ name }}</h3>
+		<div class="flex-1 space-y-4 lg:space-y-6 mb-6">
+			<!-- TOP SECTION -->
+			<div class="flex items-center gap-x-3 lg:gap-x-4">
+				<UAvatar :alt="name" size="lg" />
+				<h3>{{ name }}</h3>
+			</div>
+
+			<!-- MID SECTION -->
+			<p class="text-text-grey">{{ description }}</p>
 		</div>
 
-		<!-- MID SECTION -->
-		<p class="text-text-grey">{{ description }}</p>
-
 		<!-- BOTTOM SECTION -->
-		<UButton :to="link" trailing-icon="i-lucide-arrow-right"
-			>Start Chat</UButton
-		>
+		<div class="mt-auto">
+			<UButton :to="link" block size="lg" class="font-semibold py-2.5 rounded-xl">Start Chat</UButton>
+		</div>
 	</div>
 </template>
