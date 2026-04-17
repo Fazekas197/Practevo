@@ -2,14 +2,14 @@
 	const profs = [
 		{
 			id: 1,
-			name: "Prof Cadence",
+			name: "Cadence",
 			description:
 				"Your Socratic guide to deep musical understanding. I blend conservatory rigor with simple analogies...",
 			link: "/",
 		},
 		{
 			id: 2,
-			name: "Prof Meter",
+			name: "Meter",
 			description:
 				"A digital personal trainer, instantly generating customized technical drills based on your skill...",
 			link: "/",

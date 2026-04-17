@@ -21,8 +21,8 @@
 		<div class="flex-1 space-y-4 lg:space-y-6 mb-6">
 			<!-- TOP SECTION -->
 			<div class="flex items-center gap-x-3 lg:gap-x-4">
-				<UAvatar :alt="name" size="lg" />
-				<h3>{{ name }}</h3>
+				<UAvatar :alt="name" size="lg" class="bg-bg-tertiary" />
+				<h3>Prof. {{ name }}</h3>
 			</div>
 
 			<!-- MID SECTION -->
@@ -31,7 +31,13 @@
 
 		<!-- BOTTOM SECTION -->
 		<div class="mt-auto">
-			<UButton :to="link" block size="lg" class="font-semibold py-2.5 rounded-xl">Start Chat</UButton>
+			<UButton
+				:to="link"
+				trailing-icon="i-lucide-arrow-right"
+				size="lg"
+				class="w-full font-semibold justify-center py-2.5 rounded-xl"
+				>Start Chat</UButton
+			>
 		</div>
 	</div>
 </template>
