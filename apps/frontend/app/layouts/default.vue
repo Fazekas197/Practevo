@@ -11,7 +11,7 @@
 			<AppMobileHeader />
 
 			<!-- Page content -->
-			<main class="flex-1 p-4 pt-24 pb-28 lg:p-8 lg:pt-8 lg:pb-8">
+			<main class="flex-1 p-4 pt-24 pb-28 lg:p-12">
 				<slot />
 			</main>
 
