@@ -18,7 +18,7 @@
 
 <template>
 	<div
-		class="w-full lg:max-w-xs flex flex-col p-4 lg:p-6 rounded-2xl bg-bg-secondary"
+		class="w-full lg:max-w-xs flex flex-col p-4 lg:p-6 pb-0! rounded-2xl bg-bg-secondary"
 	>
 		<div class="space-y-3 mb-5 lg:mb-6">
 			<Label :type="type" />
