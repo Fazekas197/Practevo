@@ -1,0 +1,72 @@
+<script setup lang="ts">
+	const props = withDefaults(
+		defineProps<{
+			type?: string;
+			title?: string;
+			duration?: number;
+			bpm?: number;
+			description?: string;
+			notes?: string;
+			link?: string;
+		}>(),
+		{
+			type: "Theory",
+			title: "Circle of Fifths Arpeggios",
+			duration: 10,
+			bpm: 112,
+			description:
+				"This advanced harmonic mapping exercise focuses on internalizing the voice-leading relationships between dominant and major tonalities. By navigating the circle of fifths using structured arpeggio patterns, we develop a physiological map of the instrument that transcends individual keys. The primary purpose is to eliminate technical hesitation when transitioning through complex modulations, ensuring that the muscular response is as fluid as the conceptual understanding of the harmony.",
+			notes: '"Focus on the transition between G7 and Cmaj7. Thumb position felt a bit stiff in the third octave."',
+			link: "/",
+		},
+	);
+</script>
+
+<template>
+	<div class="w-full space-y-4 p-4 lg:p-6 rounded-2xl bg-bg-secondary">
+		<!-- TOP SECTION -->
+		<div class="space-y-2">
+			<h3>{{ title }}</h3>
+			<div class="flex items-center gap-x-2 text-text-grey">
+				<Label :type="type" />
+				<span class="text-xs lg:text-sm">•</span>
+				<div class="flex items-center gap-x-1">
+					<UIcon
+						name="i-lucide-clock"
+						class="size-3.5 text-secondary"
+					/>
+					<span class="text-xs lg:text-sm text-text"
+						>{{ duration }} min</span
+					>
+				</div>
+				<span class="text-xs lg:text-sm">•</span>
+				<div class="flex items-center gap-x-1">
+					<UIcon
+						name="i-lucide-gauge"
+						class="size-3.5 text-secondary"
+					/>
+					<span class="text-xs lg:text-sm text-text"
+						>{{ bpm }} BPM</span
+					>
+				</div>
+			</div>
+		</div>
+
+		<!-- MID SECTION -->
+		<p class="text-text-secondary">
+			{{ description }}
+		</p>
+
+		<!-- BOTTOM SECTION -->
+		<div v-if="notes" class="p-4 bg-bg rounded-lg space-y-2">
+			<p
+				class="font-extrabold lg:font-bold text-xs lg:text-sm text-text-grey uppercase tracking-wider"
+			>
+				Your Notes
+			</p>
+			<p class="italic text-text-secondary">
+				{{ notes }}
+			</p>
+		</div>
+	</div>
+</template>

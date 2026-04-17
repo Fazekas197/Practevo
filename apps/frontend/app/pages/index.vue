@@ -1,6 +1,9 @@
 <template>
-	<PlanCard />
-	<ExerciseCard />
-	<SessionCard />
-	<AIProfCard />
+	<div class="space-y-6">
+		<PlanCard />
+		<ExerciseCard />
+		<SessionCard />
+		<AIProfCard />
+		<ExerciseJournalCard />
+	</div>
 </template>
