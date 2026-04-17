@@ -4,7 +4,7 @@
 
 <template>
 	<UDashboardSidebar
-		class="hidden lg:flex sticky top-0 h-screen w-xs bg-bg-secondary border-r border-bg-tertiary"
+		class="hidden lg:flex sticky top-0 h-screen bg-bg-secondary border-r border-bg-tertiary"
 	>
 		<template #header>
 			<p class="text-xl font-bold text-text leading-tight">
@@ -17,7 +17,7 @@
 				:items="items"
 				orientation="vertical"
 				:ui="{
-					link: 'group before:hidden rounded-lg gap-x-3 px-4 py-3 font-bold text-base text-text-grey hover:text-text aria-[current=page]:text-secondary aria-[current=page]:bg-bg-tertiary my-3',
+					link: 'group before:bg-transparent hover:before:bg-bg-tertiary/50 rounded-lg gap-x-3 px-4 py-3 font-bold text-base text-text-grey hover:text-text aria-[current=page]:text-secondary aria-[current=page]:bg-bg-tertiary my-3',
 					linkLeadingIcon:
 						'text-text-grey size-5.5 group-aria-[current=page]:text-secondary',
 				}"
