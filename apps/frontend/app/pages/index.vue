@@ -1,51 +1,51 @@
 <script setup lang="ts">
-const studyPlans = [
-	{
-		id: 1,
-		icon: 'i-lucide-music',
-		title: 'Guitar Plan',
-		dateRange: '12.03.2026 - 12.07.2026',
-		goalsCompleted: 0,
-		goalsTotal: 10,
-		journalsCount: 10,
-	},
-	{
-		id: 2,
-		icon: 'i-lucide-piano',
-		title: 'Piano Plan',
-		dateRange: '12.03.2026 - 12.07.2026',
-		goalsCompleted: 4,
-		goalsTotal: 12,
-		journalsCount: 24,
-	},
-];
+	const studyPlans = [
+		{
+			id: 1,
+			icon: "i-lucide-music",
+			title: "Guitar Plan",
+			dateRange: "12.03.2026 - 12.07.2026",
+			goalsCompleted: 0,
+			goalsTotal: 10,
+			journalsCount: 10,
+		},
+		{
+			id: 2,
+			icon: "i-lucide-piano",
+			title: "Piano Plan",
+			dateRange: "12.03.2026 - 12.07.2026",
+			goalsCompleted: 4,
+			goalsTotal: 12,
+			journalsCount: 24,
+		},
+	];
 
-const recentSessions = [
-	{
-		id: 1,
-		month: 'OCT',
-		day: 24,
-		title: 'Core Concepts',
-		instrument: 'Guitar',
-		time: '45m',
-	},
-	{
-		id: 2,
-		month: 'OCT',
-		day: 22,
-		title: 'Applications',
-		instrument: 'Piano',
-		time: '120m',
-	},
-	{
-		id: 3,
-		month: 'OCT',
-		day: 21,
-		title: 'Creativity',
-		instrument: 'Guitar',
-		time: '30m',
-	},
-];
+	const recentSessions = [
+		{
+			id: 1,
+			month: "OCT",
+			day: 24,
+			title: "Core Concepts",
+			instrument: "Guitar",
+			time: "45m",
+		},
+		{
+			id: 2,
+			month: "OCT",
+			day: 22,
+			title: "Applications",
+			instrument: "Piano",
+			time: "120m",
+		},
+		{
+			id: 3,
+			month: "OCT",
+			day: 21,
+			title: "Creativity",
+			instrument: "Guitar",
+			time: "30m",
+		},
+	];
 </script>
 
 <template>
