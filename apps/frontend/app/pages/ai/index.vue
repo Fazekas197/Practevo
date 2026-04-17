@@ -25,12 +25,12 @@
 		/>
 
 		<div class="space-y-5 lg:space-y-6">
-			<div class="flex flex-row items-center gap-5 justify-between">
+			<div class="flex items-center gap-5">
 				<h2>Choose your professor</h2>
 				<UButton
 					icon="i-lucide-history"
 					label="History"
-					class="w-fit rounded-xl px-4 py-2 font-semibold"
+					class="w-fit rounded-xl px-8! py-2! font-semibold"
 				/>
 			</div>
 
