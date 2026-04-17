@@ -1,1 +1,48 @@
-<template></template>
+<script setup lang="ts">
+	const { items } = useNavItems();
+</script>
+
+<template>
+	<UDashboardSidebar
+		class="hidden lg:flex sticky top-0 h-screen w-xs bg-bg-secondary border-r border-bg-tertiary"
+	>
+		<template #header>
+			<p class="text-xl font-bold text-text leading-tight">
+				Areté Studio
+			</p>
+		</template>
+
+		<template #default>
+			<UNavigationMenu
+				:items="items"
+				orientation="vertical"
+				:ui="{
+					link: 'group before:hidden rounded-lg gap-x-3 px-4 py-3 font-bold text-base text-text-grey hover:text-text aria-[current=page]:text-secondary aria-[current=page]:bg-bg-tertiary my-3',
+					linkLeadingIcon:
+						'text-text-grey size-5.5 group-aria-[current=page]:text-secondary',
+				}"
+			/>
+		</template>
+
+		<template #footer>
+			<div
+				class="flex items-center gap-x-3 p-3 rounded-2xl my-6 w-full bg-bg-tertiary/30"
+			>
+				<UAvatar
+					icon="i-lucide-user"
+					class="bg-bg-tertiary"
+					size="xl"
+				/>
+				<div class="flex-1 min-w-0">
+					<p class="text-base font-bold text-text truncate">
+						Alex Rivers
+					</p>
+				</div>
+				<UIcon
+					name="i-lucide-settings"
+					class="size-5 text-text-grey hover:text-text cursor-pointer transition-colors"
+				/>
+			</div>
+		</template>
+	</UDashboardSidebar>
+</template>
