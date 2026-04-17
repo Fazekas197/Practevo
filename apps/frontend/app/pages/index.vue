@@ -1,3 +1,53 @@
+<script setup lang="ts">
+const studyPlans = [
+	{
+		id: 1,
+		icon: 'i-lucide-music',
+		title: 'Guitar Plan',
+		dateRange: '12.03.2026 - 12.07.2026',
+		goalsCompleted: 0,
+		goalsTotal: 10,
+		journalsCount: 10,
+	},
+	{
+		id: 2,
+		icon: 'i-lucide-piano',
+		title: 'Piano Plan',
+		dateRange: '12.03.2026 - 12.07.2026',
+		goalsCompleted: 4,
+		goalsTotal: 12,
+		journalsCount: 24,
+	},
+];
+
+const recentSessions = [
+	{
+		id: 1,
+		month: 'OCT',
+		day: 24,
+		title: 'Core Concepts',
+		instrument: 'Guitar',
+		time: '45m',
+	},
+	{
+		id: 2,
+		month: 'OCT',
+		day: 22,
+		title: 'Applications',
+		instrument: 'Piano',
+		time: '120m',
+	},
+	{
+		id: 3,
+		month: 'OCT',
+		day: 21,
+		title: 'Creativity',
+		instrument: 'Guitar',
+		time: '30m',
+	},
+];
+</script>
+
 <template>
 	<div class="space-y-7 lg:space-y-10">
 		<PageHeader />
@@ -19,22 +69,15 @@
 					class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 lg:gap-6"
 				>
 					<PlanCard
+						v-for="plan in studyPlans"
+						:key="plan.id"
 						class="snap-start shrink-0"
-						icon="i-lucide-music"
-						title="Guitar Plan"
-						dateRange="12.03.2026 - 12.07.2026"
-						:goalsCompleted="0"
-						:goalsTotal="10"
-						:journalsCount="10"
-					/>
-					<PlanCard
-						class="snap-start shrink-0"
-						icon="i-lucide-piano"
-						title="Piano Plan"
-						dateRange="12.03.2026 - 12.07.2026"
-						:goalsCompleted="4"
-						:goalsTotal="12"
-						:journalsCount="24"
+						:icon="plan.icon"
+						:title="plan.title"
+						:dateRange="plan.dateRange"
+						:goalsCompleted="plan.goalsCompleted"
+						:goalsTotal="plan.goalsTotal"
+						:journalsCount="plan.journalsCount"
 					/>
 				</div>
 			</div>
@@ -45,25 +88,13 @@
 
 				<div class="flex flex-col gap-4">
 					<SessionCard
-						month="OCT"
-						:day="24"
-						title="Core Concepts"
-						instrument="Guitar"
-						time="45m"
-					/>
-					<SessionCard
-						month="OCT"
-						:day="22"
-						title="Applications"
-						instrument="Piano"
-						time="120m"
-					/>
-					<SessionCard
-						month="OCT"
-						:day="21"
-						title="Creativity"
-						instrument="Guitar"
-						time="30m"
+						v-for="session in recentSessions"
+						:key="session.id"
+						:month="session.month"
+						:day="session.day"
+						:title="session.title"
+						:instrument="session.instrument"
+						:time="session.time"
 					/>
 				</div>
 			</div>
