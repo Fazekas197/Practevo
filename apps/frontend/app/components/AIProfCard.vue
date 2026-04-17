@@ -1,13 +1,11 @@
 <script setup lang="ts">
 	const props = withDefaults(
 		defineProps<{
-			avatar?: string;
 			name?: string;
 			description?: string;
 			link?: string;
 		}>(),
 		{
-			avatar: "/avatars/prof-cadence.png",
 			name: "Prof Cadence",
 			description:
 				"Your Socratic guide to deep musical understanding. I blend conservatory rigor with simple analogies...",
