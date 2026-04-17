@@ -18,13 +18,27 @@
 
 <template>
 	<div
-		class="w-full lg:max-w-xs space-y-3 p-4 lg:p-6 rounded-2xl bg-bg-secondary"
+		class="w-full lg:max-w-xs flex flex-col p-4 lg:p-6 rounded-2xl bg-bg-secondary"
 	>
-		<Label :type="type" />
-		<h3>{{ title }}</h3>
-		<p class="text-text-grey">
-			{{ description }}
-		</p>
-		<UButton :to="link" variant="link">VIEW DETAILS</UButton>
+		<div class="space-y-3 mb-5 lg:mb-6">
+			<Label :type="type" />
+			<h3>{{ title }}</h3>
+			<p class="text-text-grey">
+				{{
+					description.length > 100
+						? description.slice(0, 100) + "..."
+						: description
+				}}
+			</p>
+		</div>
+
+		<div class="mt-auto">
+			<UButton
+				:to="link"
+				variant="link"
+				class="px-0 text-text-grey hover:text-text transition-colors"
+				>VIEW DETAILS</UButton
+			>
+		</div>
 	</div>
 </template>

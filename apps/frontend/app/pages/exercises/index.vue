@@ -5,7 +5,7 @@
 			type: "Technique",
 			title: "Chromatic Speed Burst",
 			description:
-				"Short, high-intensity finger movement drills for muscle memory development.",
+				"Short, high-intensity finger movement drills for muscle memory development.Short, high-intensity finger movement drills for muscle memory development.Short, high-intensity finger movement drills for muscle memory development.Short, high-intensity finger movement drills for muscle memory development.",
 			link: "/",
 		},
 		{
