@@ -1,11 +1,11 @@
 <template>
-	<UDashboardGroup class="flex h-screen bg-bg">
+	<UDashboardGroup class="flex h-dvh bg-bg">
 		<!-- Desktop: Sidebar -->
 		<AppSidebar />
 
 		<!-- Main content area -->
 		<UDashboardPanel
-			class="flex-1 flex flex-col min-w-0 h-screen overflow-y-auto"
+			class="flex-1 flex flex-col min-w-0 h-dvh overflow-y-auto"
 		>
 			<!-- Mobile: Top header -->
 			<AppMobileHeader />

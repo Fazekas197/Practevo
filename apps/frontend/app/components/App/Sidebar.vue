@@ -4,7 +4,7 @@
 
 <template>
 	<UDashboardSidebar
-		class="hidden lg:flex sticky top-0 h-screen bg-bg-secondary border-r border-bg-tertiary"
+		class="hidden lg:flex sticky top-0 h-dvh bg-bg-secondary border-r border-bg-tertiary"
 	>
 		<template #header>
 			<p class="text-xl font-bold text-text leading-tight">
