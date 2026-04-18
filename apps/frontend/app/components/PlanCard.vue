@@ -8,6 +8,8 @@
 			goalsTotal?: number;
 			journalsCount?: number;
 			link?: string;
+			isCompleted?: boolean;
+			completationDate?: string;
 		}>(),
 		{
 			icon: "i-lucide-music",
@@ -17,6 +19,8 @@
 			goalsTotal: 10,
 			journalsCount: 0,
 			link: "/",
+			isCompleted: true,
+			completationDate: "Mar 15",
 		},
 	);
 </script>
@@ -24,17 +28,31 @@
 <template>
 	<div
 		class="w-fit space-y-6 lg:space-y-8 p-4 lg:p-6 rounded-2xl bg-bg-secondary"
+		:class="{ 'bg-bg-tertiary/20': isCompleted }"
 	>
 		<!-- TOP SECTION -->
 		<div class="flex items-center gap-x-3 lg:gap-x-5">
 			<div
 				class="flex justify-center items-center p-3 lg:p-4 bg-bg-tertiary w-fit rounded-lg text-center"
 			>
-				<UIcon :name="icon" class="text-secondary size-6 lg:size-7" />
+				<UIcon
+					:name="icon"
+					class="text-secondary size-6 lg:size-7"
+					:class="{ 'text-text-grey': isCompleted }"
+				/>
 			</div>
 			<div>
-				<h3>{{ title }}</h3>
-				<p class="text-text-grey">{{ dateRange }}</p>
+				<h3 :class="{ 'text-text-grey': isCompleted }">{{ title }}</h3>
+				<p class="text-text-grey" v-if="!isCompleted">
+					{{ dateRange }}
+				</p>
+				<div class="text-text-grey flex items-center gap-x-1" v-else>
+					<UIcon
+						class="text-green-500"
+						name="i-lucide:circle-check"
+					/>
+					<p>Completed {{ completationDate }}</p>
+				</div>
 			</div>
 		</div>
 
@@ -64,8 +82,18 @@
 		</div>
 
 		<!-- BOTTOM SECTION -->
-		<UButton :to="link" trailing-icon="i-lucide-arrow-right"
+		<UButton
+			v-if="!isCompleted"
+			:to="link"
+			trailing-icon="i-lucide-arrow-right"
 			>Open Plan</UButton
+		>
+		<UButton
+			v-else
+			:to="link"
+			trailing-icon="i-lucide-history"
+			class="text-text-grey bg-bg-tertiary hover:bg-bg-tertiary/80"
+			>Review Plan</UButton
 		>
 	</div>
 </template>
