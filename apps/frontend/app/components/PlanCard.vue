@@ -19,7 +19,7 @@
 			goalsTotal: 10,
 			journalsCount: 0,
 			link: "/",
-			isCompleted: true,
+			isCompleted: false,
 			completationDate: "Mar 15",
 		},
 	);
