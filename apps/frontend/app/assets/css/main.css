@@ -39,7 +39,8 @@
 		@apply text-base lg:text-xl font-bold;
 	}
 
-	p {
+	p,
+	li {
 		@apply text-sm lg:text-base text-text-secondary;
 	}
 

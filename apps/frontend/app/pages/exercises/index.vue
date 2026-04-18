@@ -6,7 +6,6 @@
 			title: "Chromatic Speed Burst",
 			description:
 				"Short, high-intensity finger movement drills for muscle memory development.Short, high-intensity finger movement drills for muscle memory development.Short, high-intensity finger movement drills for muscle memory development.Short, high-intensity finger movement drills for muscle memory development.",
-			link: "/",
 		},
 		{
 			id: 2,
@@ -14,7 +13,6 @@
 			title: "Melodic Substitution",
 			description:
 				"Replacing standard chord tones with extensions to build creative improvisations.",
-			link: "/",
 		},
 		{
 			id: 3,
@@ -22,7 +20,6 @@
 			title: "Syncopated Accents",
 			description:
 				"Focus on shifting the accent from downbeats to offbeats in a 4/4 groove.",
-			link: "/",
 		},
 	];
 </script>
@@ -47,7 +44,7 @@
 				:type="exercise.type"
 				:title="exercise.title"
 				:description="exercise.description"
-				:link="exercise.link"
+				:id="exercise.id"
 			/>
 		</div>
 	</div>
