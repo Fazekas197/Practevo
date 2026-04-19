@@ -17,5 +17,10 @@ export default defineAppConfig({
 				},
 			],
 		},
+		checkbox: {
+			variants: {
+				size: { md: { wrapper: "text-sm lg:text-base" } },
+			},
+		},
 	},
 });
