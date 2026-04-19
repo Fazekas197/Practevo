@@ -6,7 +6,8 @@
 			title?: string;
 			instrument?: string;
 			time?: string;
-			link?: string;
+			id?: number;
+			planId?: number;
 		}>(),
 		{
 			month: "OCT",
@@ -14,14 +15,15 @@
 			title: "Core Concepts",
 			instrument: "Guitar",
 			time: "45m",
-			link: "/",
+			id: 1,
+			planId: 1,
 		},
 	);
 </script>
 
 <template>
 	<NuxtLink
-		:to="link"
+		:to="`/plans/${planId}/journals/${id}`"
 		class="p-3 lg:p-6 bg-bg-secondary rounded-xl lg:rounded-2xl lg:max-w-md flex items-center gap-x-3 lg:gap-x-6"
 	>
 		<div class="w-fit">
