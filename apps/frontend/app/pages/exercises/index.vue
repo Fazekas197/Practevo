@@ -44,7 +44,7 @@
 				:type="exercise.type"
 				:title="exercise.title"
 				:description="exercise.description"
-				:id="exercise.id"
+				:to="`/exercises/${exercise.id}`"
 			/>
 		</div>
 	</div>

@@ -6,7 +6,7 @@
 		totalDuration: "45m",
 	};
 
-	const exercises = [{}, {}];
+	const exercises = [{ id: 1 }, { id: 2 }];
 </script>
 
 <template>
@@ -50,6 +50,7 @@
 					v-for="(exercise, index) in exercises"
 					:key="index"
 					v-bind="exercise"
+					:to="getExerciseRoute(exercise.id)"
 				/>
 			</div>
 		</div>

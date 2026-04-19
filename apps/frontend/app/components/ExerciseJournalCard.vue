@@ -7,7 +7,7 @@
 			bpm?: number;
 			description?: string;
 			notes?: string;
-			exerciseId?: number;
+			to: string | object;
 		}>(),
 		{
 			type: "Theory",
@@ -17,7 +17,6 @@
 			description:
 				"This advanced harmonic mapping exercise focuses on internalizing the voice-leading relationships between dominant and major tonalities. By navigating the circle of fifths using structured arpeggio patterns, we develop a physiological map of the instrument that transcends individual keys. The primary purpose is to eliminate technical hesitation when transitioning through complex modulations, ensuring that the muscular response is as fluid as the conceptual understanding of the harmony.",
 			notes: '"Focus on the transition between G7 and Cmaj7. Thumb position felt a bit stiff in the third octave."',
-			exerciseId: 1,
 		},
 	);
 </script>
@@ -26,7 +25,7 @@
 	<div class="w-full space-y-4 p-4 lg:p-6 rounded-2xl bg-bg-secondary">
 		<!-- TOP SECTION -->
 		<div class="space-y-2">
-			<NuxtLink :to="`/exercises/${exerciseId}`">
+			<NuxtLink :to="to">
 				<div class="flex items-center gap-x-2">
 					<h3>
 						{{ title }}

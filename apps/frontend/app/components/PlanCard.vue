@@ -7,7 +7,7 @@
 			goalsCompleted?: number;
 			goalsTotal?: number;
 			journalsCount?: number;
-			id?: number;
+			to: string | object;
 			isCompleted?: boolean;
 			completationDate?: string;
 		}>(),
@@ -18,7 +18,6 @@
 			goalsCompleted: 0,
 			goalsTotal: 10,
 			journalsCount: 0,
-			id: 1,
 			isCompleted: false,
 			completationDate: "Mar 15",
 		},
@@ -84,13 +83,13 @@
 		<!-- BOTTOM SECTION -->
 		<UButton
 			v-if="!isCompleted"
-			:to="`/plans/${id}`"
+			:to="to"
 			trailing-icon="i-lucide-arrow-right"
 			>Open Plan</UButton
 		>
 		<UButton
 			v-else
-			:to="`/plans/${id}`"
+			:to="to"
 			trailing-icon="i-lucide-history"
 			class="text-text-grey bg-bg-tertiary hover:bg-bg-tertiary/80"
 			>Review Plan</UButton

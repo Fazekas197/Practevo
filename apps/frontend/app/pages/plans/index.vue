@@ -75,6 +75,7 @@
 					:journalsCount="plan.journalsCount"
 					:is-completed="plan.isCompleted"
 					:completation-date="plan.completationDate"
+					:to="getPlanRoute(plan.id)"
 				/>
 			</div>
 		</div>
@@ -101,6 +102,7 @@
 					:journalsCount="plan.journalsCount"
 					:is-completed="plan.isCompleted"
 					:completation-date="plan.completationDate"
+					:to="getPlanRoute(plan.id)"
 				/>
 			</div>
 		</div>

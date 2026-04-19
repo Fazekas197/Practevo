@@ -12,7 +12,6 @@
 			title: "Core Concepts",
 			instrument: "Guitar",
 			time: "45m",
-			link: "/",
 		},
 		{
 			month: "OCT",
@@ -20,7 +19,6 @@
 			title: "Applications",
 			instrument: "Piano",
 			time: "120m",
-			link: "/",
 		},
 		{
 			month: "OCT",
@@ -28,7 +26,6 @@
 			title: "Creativity",
 			instrument: "Guitar",
 			time: "30m",
-			link: "/",
 		},
 	];
 
@@ -93,7 +90,7 @@
 						:title="journal.title"
 						:instrument="journal.instrument"
 						:time="journal.time"
-						:link="journal.link"
+						:to="getJournalRoute($route.params.id as string, index)"
 						class="w-full max-w-none lg:max-w-none"
 					/>
 				</div>

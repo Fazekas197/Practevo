@@ -78,6 +78,7 @@
 						:goalsCompleted="plan.goalsCompleted"
 						:goalsTotal="plan.goalsTotal"
 						:journalsCount="plan.journalsCount"
+						:to="getPlanRoute(plan.id)"
 					/>
 				</div>
 			</div>
@@ -95,6 +96,7 @@
 						:title="session.title"
 						:instrument="session.instrument"
 						:time="session.time"
+						:to="getJournalRoute(1, session.id)"
 					/>
 				</div>
 			</div>

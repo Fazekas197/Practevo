@@ -4,14 +4,14 @@
 			type?: string;
 			title?: string;
 			description?: string;
-			id?: number;
+			to?: any;
 		}>(),
 		{
 			type: "Rhythm",
 			title: "Chromatic Speed Burst",
 			description:
 				"Short, high-intensity finger movement drills for muscle memory development.",
-			id: 1,
+			to: "/",
 		},
 	);
 </script>
@@ -34,7 +34,7 @@
 
 		<div class="mt-auto">
 			<UButton
-				:to="`/exercises/${id}`"
+				:to="to"
 				variant="link"
 				class="px-0 text-text-grey hover:text-text transition-colors"
 				>VIEW DETAILS</UButton
