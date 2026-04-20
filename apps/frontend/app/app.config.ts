@@ -37,6 +37,16 @@ export default defineAppConfig({
 				label: "text-xs lg:text-sm font-bold uppercase tracking-widest text-text-grey",
 			},
 		},
+		input: {
+			slots: {
+				base: "p-4! lg:px-5! lg:py-4! text-sm! lg:text-base! bg-bg-secondary! text-text! border-none ring-0!",
+			},
+		},
+		textarea: {
+			slots: {
+				base: "p-4! lg:px-5! lg:py-4! text-sm! lg:text-base! bg-bg-secondary! text-text! border-none ring-0!",
+			},
+		},
 		selectMenu: {
 			slots: {
 				base: "p-4! lg:px-5! lg:py-4! text-sm! lg:text-base! bg-bg-secondary! text-text! border-none ring-0!",

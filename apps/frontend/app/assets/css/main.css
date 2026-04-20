@@ -44,6 +44,10 @@
 		@apply text-sm lg:text-base text-text-secondary;
 	}
 
+	input {
+		@apply flex-1 bg-transparent border-none focus:ring-0 text-white font-medium placeholder-text-grey;
+	}
+
 	/* Custom Scrollbar */
 	::-webkit-scrollbar {
 		width: 8px;

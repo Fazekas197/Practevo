@@ -40,10 +40,10 @@
 			description="Define a new study plan for your Digital Studio library. Focus on clarity and flow."
 		/>
 
-		<UForm :state="state" @submit="onSubmit" class="space-y-8 lg:space-y-6">
+		<UForm :state="state" @submit="onSubmit" class="space-y-5 lg:space-y-6">
 			<!-- Form fields -->
 			<!-- Row 1: Instrument & Categories -->
-			<div class="flex flex-col md:flex-row gap-y-8 md:gap-6">
+			<div class="flex flex-col md:flex-row gap-y-5 md:gap-6">
 				<UFormField
 					name="instrument"
 					class="w-full md:flex-1"
@@ -101,7 +101,7 @@
 					<div
 						v-for="(obj, index) in state.objectives"
 						:key="index"
-						class="flex items-center gap-4 bg-bg-secondary p-4 rounded-xl border-l-4 border-bg-tertiary shadow-sm"
+						class="flex items-center gap-4 bg-bg-secondary p-4 rounded-xl border-l-4 border-bg-tertiary"
 					>
 						<span
 							class="text-2xl lg:text-3xl font-black text-bg-tertiary select-none"
@@ -111,7 +111,6 @@
 
 						<input
 							v-model="state.objectives[index]"
-							class="flex-1 bg-transparent border-none focus:ring-0 text-white font-medium placeholder-text-grey"
 							placeholder="Enter objective"
 						/>
 

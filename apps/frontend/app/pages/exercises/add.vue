@@ -1,8 +1,186 @@
+<script setup lang="ts">
+	import { reactive } from "vue";
+
+	const categories = [
+		"Rhythm",
+		"Lead",
+		"Theory",
+		"Ear Training",
+		"Repertoire",
+	];
+
+	interface Step {
+		text: string;
+		subSteps: string[];
+	}
+
+	const state = reactive({
+		name: "",
+		categories: "Rhythm",
+		description: "",
+		steps: [{}] as Step[],
+	});
+
+	const addStep = () => {
+		state.steps.push({ text: "", subSteps: [] });
+	};
+
+	const removeStep = (index: number) => {
+		state.steps.splice(index, 1);
+	};
+
+	const removeSubStep = (stepIndex: number, subIndex: number) => {
+		state.steps[stepIndex]?.subSteps.splice(subIndex, 1);
+	};
+
+	const onSubStepKeydown = (stepIndex: number, event: KeyboardEvent) => {
+		const target = event.target as HTMLInputElement;
+		const val = target.value.trim();
+		if (val) {
+			state.steps[stepIndex]?.subSteps.push(val);
+			target.value = "";
+		}
+	};
+
+	const onSubStepBlur = (stepIndex: number, event: FocusEvent) => {
+		const target = event.target as HTMLInputElement;
+		const val = target.value.trim();
+		if (val) {
+			state.steps[stepIndex]?.subSteps.push(val);
+			target.value = "";
+		}
+	};
+
+	const onSubmit = (event: any) => {
+		console.log("Form submitted", event.data);
+	};
+</script>
+
 <template>
 	<div class="space-y-7 lg:space-y-10 max-w-3xl">
 		<PageHeader
 			title="Add New Exercise"
 			description="Define a new practice routine. Focus on clarity and flow."
 		/>
+
+		<UForm :state="state" @submit="onSubmit" class="space-y-5 lg:space-y-6">
+			<div class="flex flex-col md:flex-row gap-y-5 md:gap-6">
+				<UFormField
+					name="instrument"
+					class="w-full md:flex-2"
+					label="Name"
+				>
+					<UInput
+						v-model="state.name"
+						placeholder="e.g. Pentatonic Flow Mastery"
+						class="w-full"
+					/>
+				</UFormField>
+				<UFormField
+					name="instrument"
+					class="w-full md:flex-1"
+					label="Category"
+				>
+					<USelectMenu
+						v-model="state.categories"
+						:items="categories"
+						class="w-full"
+					/>
+				</UFormField>
+			</div>
+
+			<UFormField name="description" class="w-full" label="Description">
+				<UTextarea
+					v-model="state.description"
+					autoresize
+					placeholder="Enter description"
+					class="w-full"
+				/>
+			</UFormField>
+
+			<div class="space-y-2">
+				<div class="flex items-center justify-between">
+					<div class="pl-4 border-l-4 border-secondary py-1">
+						<h3>How to do it</h3>
+					</div>
+
+					<UButton
+						variant="ghost"
+						icon="i-lucide-plus-circle"
+						label="Add Step"
+						@click="addStep"
+						class="text-secondary"
+					/>
+				</div>
+
+				<div class="space-y-3">
+					<div
+						v-for="(step, index) in state.steps"
+						:key="index"
+						class="bg-bg-secondary p-4 rounded-xl border-l-4 border-bg-tertiary"
+					>
+						<!-- Create a step -->
+						<div class="flex items-start md:items-center gap-4">
+							<span
+								class="text-2xl lg:text-3xl font-black text-bg-tertiary select-none"
+							>
+								{{ index > 9 ? index + 1 : "0" + (index + 1) }}
+							</span>
+
+							<input
+								v-model="step.text"
+								placeholder="Enter step"
+							/>
+
+							<UButton
+								variant="ghost"
+								icon="i-lucide-trash-2"
+								@click="removeStep(index)"
+								class="text-text-grey hover:text-red-400"
+							/>
+						</div>
+
+						<div
+							class="ml-[0.8rem] lg:ml-4 pl-3 lg:pl-4 border-l-2 border-bg-tertiary mt-2 space-y-2"
+						>
+							<!-- Display existing substeps -->
+							<div
+								v-for="(subStep, subIndex) in step.subSteps"
+								:key="subIndex"
+								class="flex items-center gap-3 group"
+							>
+								<span
+									class="text-text-grey text-lg leading-none pt-[0.1rem]"
+									>•</span
+								>
+								<input v-model="step.subSteps[subIndex]" />
+								<UButton
+									variant="ghost"
+									icon="i-lucide-x"
+									size="xs"
+									class="text-text-grey hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity p-1"
+									@click="removeSubStep(index, subIndex)"
+								/>
+							</div>
+
+							<!-- Create a new substep -->
+							<div class="flex items-center gap-3">
+								<span
+									class="text-text-grey text-lg leading-none pt-[0.1rem]"
+									>•</span
+								>
+								<input
+									placeholder="Add a detail..."
+									@keydown.enter.prevent="
+										onSubStepKeydown(index, $event)
+									"
+									@blur="onSubStepBlur(index, $event)"
+								/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</UForm>
 	</div>
 </template>
