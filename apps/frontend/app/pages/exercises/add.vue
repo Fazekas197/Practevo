@@ -18,7 +18,7 @@
 		name: "",
 		categories: "Rhythm",
 		description: "",
-		steps: [{}] as Step[],
+		steps: [{ text: "", subSteps: [] }] as Step[],
 	});
 
 	const addStep = () => {
@@ -30,14 +30,21 @@
 	};
 
 	const removeSubStep = (stepIndex: number, subIndex: number) => {
-		state.steps[stepIndex]?.subSteps.splice(subIndex, 1);
+		const step = state.steps[stepIndex];
+		if (step && step.subSteps) {
+			step.subSteps.splice(subIndex, 1);
+		}
 	};
 
 	const onSubStepKeydown = (stepIndex: number, event: KeyboardEvent) => {
 		const target = event.target as HTMLInputElement;
 		const val = target.value.trim();
-		if (val) {
-			state.steps[stepIndex]?.subSteps.push(val);
+		const step = state.steps[stepIndex];
+		if (val && step) {
+			if (!step.subSteps) {
+				step.subSteps = [];
+			}
+			step.subSteps.push(val);
 			target.value = "";
 		}
 	};
@@ -45,8 +52,12 @@
 	const onSubStepBlur = (stepIndex: number, event: FocusEvent) => {
 		const target = event.target as HTMLInputElement;
 		const val = target.value.trim();
-		if (val) {
-			state.steps[stepIndex]?.subSteps.push(val);
+		const step = state.steps[stepIndex];
+		if (val && step) {
+			if (!step.subSteps) {
+				step.subSteps = [];
+			}
+			step.subSteps.push(val);
 			target.value = "";
 		}
 	};
