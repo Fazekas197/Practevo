@@ -192,7 +192,7 @@
 									variant="ghost"
 									icon="i-lucide-x"
 									size="xs"
-									class="text-text-grey hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity p-1"
+									class="text-text-grey hover:text-red-400 p-1"
 									@click="removeSubStep(index, subIndex)"
 								/>
 							</div>
@@ -238,7 +238,7 @@
 							variant="ghost"
 							icon="i-lucide-x"
 							size="xs"
-							class="text-text-grey hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity p-1"
+							class="text-text-grey hover:text-red-400 p-1"
 							@click="removeTip(index)"
 						/>
 					</div>
