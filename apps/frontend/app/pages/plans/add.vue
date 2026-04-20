@@ -168,17 +168,8 @@
 
 			<!-- Form Actions -->
 			<div class="flex items-center gap-4 pt-6">
-				<UButton
-					type="button"
-					label="Cancel"
-					variant="soft"
-					class="bg-bg-tertiary hover:bg-bg-tertiary/80 text-white px-8 py-3 rounded-xl font-semibold transition-colors"
-				/>
-				<UButton
-					type="submit"
-					label="Save Plan"
-					class="bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-xl font-semibold transition-colors"
-				/>
+				<UButton type="button" label="Cancel" variant="soft" />
+				<UButton type="submit" label="Save Plan" />
 			</div>
 		</UForm>
 	</div>

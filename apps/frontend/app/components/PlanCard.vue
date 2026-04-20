@@ -87,11 +87,7 @@
 			trailing-icon="i-lucide-arrow-right"
 			>Open Plan</UButton
 		>
-		<UButton
-			v-else
-			:to="to"
-			trailing-icon="i-lucide-history"
-			class="text-text-grey bg-bg-tertiary hover:bg-bg-tertiary/80"
+		<UButton v-else :to="to" variant="soft" trailing-icon="i-lucide-history"
 			>Review Plan</UButton
 		>
 	</div>
