@@ -46,7 +46,7 @@
 	}
 
 	input {
-		@apply flex-1 bg-transparent border-none focus:ring-0 text-white font-medium placeholder-text-grey;
+		@apply text-sm lg:text-base flex-1 bg-transparent border-none focus:ring-0 text-white font-medium placeholder-text-grey;
 	}
 
 	/* Custom Scrollbar */
