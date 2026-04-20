@@ -27,5 +27,10 @@ export default defineAppConfig({
 				size: { md: { wrapper: "text-sm lg:text-base" } },
 			},
 		},
+		formField: {
+			slots: {
+				label: "text-xs font-bold uppercase tracking-widest text-text-grey",
+			},
+		},
 	},
 });

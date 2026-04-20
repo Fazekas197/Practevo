@@ -1,5 +1,6 @@
 <script setup lang="ts">
 	import { reactive } from "vue";
+	import { CalendarDate } from "@internationalized/date";
 
 	const categories = [
 		"Rhythm",
@@ -14,8 +15,8 @@
 	const state = reactive({
 		instrument: "Guitar",
 		categories: ["Rhythm"],
-		startDate: "11/19/2024",
-		endDate: "11/12/2024",
+		startDate: new CalendarDate(2024, 11, 19) as any,
+		endDate: new CalendarDate(2024, 11, 12) as any,
 		objectives: ["Learn pentatonic scale"],
 	});
 
@@ -44,13 +45,11 @@
 			<div class="space-y-6">
 				<!-- Row 1: Instrument & Categories -->
 				<div class="flex flex-col md:flex-row gap-6">
-					<UFormField name="instrument" class="w-full md:w-1/3">
-						<template #label>
-							<span
-								class="text-xs font-bold uppercase tracking-widest text-text-grey"
-								>Instrument</span
-							>
-						</template>
+					<UFormField
+						name="instrument"
+						class="w-full md:w-1/3"
+						label="Instrument"
+					>
 						<USelectMenu
 							v-model="state.instrument"
 							:items="instruments"
@@ -62,13 +61,11 @@
 						/>
 					</UFormField>
 
-					<UFormField name="categories" class="w-full md:flex-1">
-						<template #label>
-							<span
-								class="text-xs font-bold uppercase tracking-widest text-text-grey"
-								>Categories</span
-							>
-						</template>
+					<UFormField
+						name="categories"
+						class="w-full md:flex-1"
+						label="Categories"
+					>
 						<USelectMenu
 							v-model="state.categories"
 							:items="categories"
@@ -84,14 +81,12 @@
 
 				<!-- Row 2: Dates -->
 				<div class="flex gap-4 md:gap-6">
-					<UFormField name="startDate" class="flex-1">
-						<template #label>
-							<span
-								class="text-xs font-bold uppercase tracking-widest text-text-grey"
-								>Start Date</span
-							>
-						</template>
-						<UInput
+					<UFormField
+						name="startDate"
+						class="flex-1"
+						label="Start Date"
+					>
+						<UInputDate
 							v-model="state.startDate"
 							size="xl"
 							class="w-full"
@@ -101,14 +96,8 @@
 						/>
 					</UFormField>
 
-					<UFormField name="endDate" class="flex-1">
-						<template #label>
-							<span
-								class="text-xs font-bold uppercase tracking-widest text-text-grey"
-								>End Date</span
-							>
-						</template>
-						<UInput
+					<UFormField name="endDate" class="flex-1" label="End Date">
+						<UInputDate
 							v-model="state.endDate"
 							size="xl"
 							class="w-full"
