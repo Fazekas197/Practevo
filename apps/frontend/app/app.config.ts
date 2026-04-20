@@ -20,6 +20,11 @@ export default defineAppConfig({
 					variant: "soft",
 					class: "text-text-grey bg-bg-tertiary hover:bg-bg-tertiary/80",
 				},
+				{
+					size: "md",
+					variant: "ghost",
+					class: "w-fit hover:text-white hover:bg-bg-tertiary",
+				},
 			],
 		},
 		checkbox: {
@@ -29,7 +34,17 @@ export default defineAppConfig({
 		},
 		formField: {
 			slots: {
-				label: "text-xs font-bold uppercase tracking-widest text-text-grey",
+				label: "text-xs lg:text-sm font-bold uppercase tracking-widest text-text-grey",
+			},
+		},
+		selectMenu: {
+			slots: {
+				base: "p-4! lg:px-5! lg:py-4! text-sm! lg:text-base! bg-bg-secondary! text-text! border-none ring-0!",
+			},
+		},
+		inputDate: {
+			slots: {
+				base: "p-4! lg:px-5! lg:py-4! text-sm! lg:text-base! bg-bg-secondary! text-text! border-none ring-0!",
 			},
 		},
 	},

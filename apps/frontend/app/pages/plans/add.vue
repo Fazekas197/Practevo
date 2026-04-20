@@ -40,90 +40,60 @@
 			description="Define a new study plan for your Digital Studio library. Focus on clarity and flow."
 		/>
 
-		<UForm :state="state" @submit="onSubmit" class="space-y-8">
+		<UForm :state="state" @submit="onSubmit" class="space-y-8 lg:space-y-6">
 			<!-- Form fields -->
-			<div class="space-y-6">
-				<!-- Row 1: Instrument & Categories -->
-				<div class="flex flex-col md:flex-row gap-6">
-					<UFormField
-						name="instrument"
-						class="w-full md:w-1/3"
-						label="Instrument"
-					>
-						<USelectMenu
-							v-model="state.instrument"
-							:items="instruments"
-							size="xl"
-							class="w-full"
-							:ui="{
-								base: 'bg-bg-secondary border border-bg-tertiary min-h-[3rem]',
-							}"
-						/>
-					</UFormField>
+			<!-- Row 1: Instrument & Categories -->
+			<div class="flex flex-col md:flex-row gap-y-8 md:gap-6">
+				<UFormField
+					name="instrument"
+					class="w-full md:flex-1"
+					label="Instrument"
+				>
+					<USelectMenu
+						v-model="state.instrument"
+						:items="instruments"
+						class="w-full"
+					/>
+				</UFormField>
 
-					<UFormField
-						name="categories"
-						class="w-full md:flex-1"
-						label="Categories"
-					>
-						<USelectMenu
-							v-model="state.categories"
-							:items="categories"
-							multiple
-							size="xl"
-							class="w-full"
-							:ui="{
-								base: 'bg-bg-secondary border border-bg-tertiary min-h-[3rem]',
-							}"
-						/>
-					</UFormField>
-				</div>
+				<UFormField
+					name="categories"
+					class="w-full md:flex-2"
+					label="Categories"
+				>
+					<USelectMenu
+						v-model="state.categories"
+						:items="categories"
+						multiple
+						class="w-full"
+					/>
+				</UFormField>
+			</div>
 
-				<!-- Row 2: Dates -->
-				<div class="flex gap-4 md:gap-6">
-					<UFormField
-						name="startDate"
-						class="flex-1"
-						label="Start Date"
-					>
-						<UInputDate
-							v-model="state.startDate"
-							size="xl"
-							class="w-full"
-							:ui="{
-								base: 'bg-bg-secondary border border-bg-tertiary focus:ring-1 focus:ring-primary h-12',
-							}"
-						/>
-					</UFormField>
+			<!-- Row 2: Dates -->
+			<div class="flex gap-4 md:gap-6">
+				<UFormField name="startDate" class="flex-1" label="Start Date">
+					<UInputDate v-model="state.startDate" class="w-full" />
+				</UFormField>
 
-					<UFormField name="endDate" class="flex-1" label="End Date">
-						<UInputDate
-							v-model="state.endDate"
-							size="xl"
-							class="w-full"
-							:ui="{
-								base: 'bg-bg-secondary border border-bg-tertiary focus:ring-1 focus:ring-primary h-12',
-							}"
-						/>
-					</UFormField>
-				</div>
+				<UFormField name="endDate" class="flex-1" label="End Date">
+					<UInputDate v-model="state.endDate" class="w-full" />
+				</UFormField>
 			</div>
 
 			<!-- Objectives Section -->
-			<div class="space-y-4 pt-4">
+			<div class="space-y-2">
 				<div class="flex items-center justify-between">
-					<div class="flex items-center gap-3">
-						<div class="w-1 h-6 bg-secondary rounded-full"></div>
-						<h2 class="m-0 text-white font-bold text-xl">
-							Objectives
-						</h2>
+					<div class="pl-4 border-l-4 border-secondary py-1">
+						<h3>Objectives</h3>
 					</div>
+
 					<UButton
 						variant="ghost"
 						icon="i-lucide-plus-circle"
 						label="Add Objective"
 						@click="addObjective"
-						class="text-secondary hover:text-white hover:bg-bg-tertiary"
+						class="text-secondary"
 					/>
 				</div>
 
@@ -131,12 +101,12 @@
 					<div
 						v-for="(obj, index) in state.objectives"
 						:key="index"
-						class="flex items-center gap-4 bg-bg-secondary p-4 lg:p-5 rounded-xl border border-bg-tertiary shadow-sm"
+						class="flex items-center gap-4 bg-bg-secondary p-4 rounded-xl border-l-4 border-bg-tertiary shadow-sm"
 					>
 						<span
 							class="text-2xl lg:text-3xl font-black text-bg-tertiary select-none"
 						>
-							0{{ index + 1 }}
+							{{ index > 9 ? index + 1 : "0" + (index + 1) }}
 						</span>
 
 						<input
@@ -156,7 +126,7 @@
 			</div>
 
 			<!-- Form Actions -->
-			<div class="flex items-center gap-4 pt-6">
+			<div class="flex items-center gap-4">
 				<UButton type="button" label="Cancel" variant="soft" />
 				<UButton type="submit" label="Save Plan" />
 			</div>
