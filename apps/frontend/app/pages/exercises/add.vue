@@ -154,7 +154,7 @@
 						class="bg-bg-secondary p-4 rounded-xl border-l-4 border-bg-tertiary"
 					>
 						<!-- Create a step -->
-						<div class="flex items-start md:items-center gap-4">
+						<div class="flex items-center md:items-center gap-4">
 							<span
 								class="text-2xl lg:text-3xl font-black text-bg-tertiary select-none"
 							>
