@@ -33,7 +33,7 @@
 		<UButton
 			icon="i-lucide-plus"
 			label="Add Exercise"
-			size="md"
+			to="/exercises/add"
 			class="w-fit rounded-xl px-8! py-2! font-semibold"
 		/>
 
