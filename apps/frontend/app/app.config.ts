@@ -57,5 +57,25 @@ export default defineAppConfig({
 				base: "p-4! lg:px-5! lg:py-4! text-sm! lg:text-base! bg-bg-secondary! text-text! border-none ring-0!",
 			},
 		},
+		inputNumber: {
+			slots: {
+				base: "p-4! lg:px-5! lg:py-4! text-sm! lg:text-base! bg-bg-tertiary! text-text! border-none ring-0!",
+			},
+		},
+		modal: {
+			slots: {
+				content: "bg-bg-secondary ring-0!",
+				header: "border-bg-tertiary p-5 relative",
+				title: "text-text font-bold text-xl lg:text-2xl",
+				close: "absolute top-1/2 -translate-y-1/2 right-5 ",
+			},
+			variants: {
+				overlay: {
+					true: {
+						overlay: "bg-black/50",
+					},
+				},
+			},
+		},
 	},
 });
