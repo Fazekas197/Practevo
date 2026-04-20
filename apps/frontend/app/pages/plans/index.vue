@@ -51,6 +51,7 @@
 			icon="i-lucide-plus"
 			label="Add Plan"
 			class="w-fit rounded-xl px-8! py-2! font-semibold"
+			to="/plans/add"
 		/>
 
 		<div class="space-y-5 lg:space-y-6">
