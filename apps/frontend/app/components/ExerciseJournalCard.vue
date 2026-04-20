@@ -60,7 +60,11 @@
 
 		<!-- MID SECTION -->
 		<p class="text-text-secondary">
-			{{ description }}
+			{{
+				description.length > 300
+					? description.slice(0, 300) + "..."
+					: description
+			}}
 		</p>
 
 		<!-- BOTTOM SECTION -->
