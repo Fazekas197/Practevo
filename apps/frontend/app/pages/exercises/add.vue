@@ -19,6 +19,7 @@
 		categories: "Rhythm",
 		description: "",
 		steps: [{ text: "", subSteps: [] }] as Step[],
+		tips: [] as string[],
 	});
 
 	const addStep = () => {
@@ -58,6 +59,28 @@
 				step.subSteps = [];
 			}
 			step.subSteps.push(val);
+			target.value = "";
+		}
+	};
+
+	const removeTip = (index: number) => {
+		state.tips.splice(index, 1);
+	};
+
+	const onTipKeydown = (event: KeyboardEvent) => {
+		const target = event.target as HTMLInputElement;
+		const val = target.value.trim();
+		if (val) {
+			state.tips.push(val);
+			target.value = "";
+		}
+	};
+
+	const onTipBlur = (event: FocusEvent) => {
+		const target = event.target as HTMLInputElement;
+		const val = target.value.trim();
+		if (val) {
+			state.tips.push(val);
 			target.value = "";
 		}
 	};
@@ -191,6 +214,53 @@
 						</div>
 					</div>
 				</div>
+			</div>
+
+			<div class="space-y-4">
+				<div class="pl-4 border-l-4 border-tertiary py-1">
+					<h3>Tips</h3>
+				</div>
+
+				<div
+					class="bg-bg-secondary/20 border border-bg-secondary p-5 rounded-xl flex flex-col gap-4 shadow-sm"
+				>
+					<div
+						v-for="(tip, index) in state.tips"
+						:key="index"
+						class="flex items-center gap-3 group"
+					>
+						<UIcon
+							name="i-lucide-lightbulb"
+							class="text-tertiary size-5"
+						/>
+						<input v-model="state.tips[index]" />
+						<UButton
+							variant="ghost"
+							icon="i-lucide-x"
+							size="xs"
+							class="text-text-grey hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity p-1"
+							@click="removeTip(index)"
+						/>
+					</div>
+
+					<div class="flex items-center gap-3">
+						<UIcon
+							name="i-lucide-lightbulb"
+							class="text-tertiary size-5"
+						/>
+						<input
+							placeholder="Add another tip for success..."
+							@keydown.enter.prevent="onTipKeydown($event)"
+							@blur="onTipBlur($event)"
+						/>
+					</div>
+				</div>
+			</div>
+
+			<!-- Form Actions -->
+			<div class="flex items-center gap-4">
+				<UButton type="button" label="Cancel" variant="soft" />
+				<UButton type="submit" label="Save Plan" />
 			</div>
 		</UForm>
 	</div>
