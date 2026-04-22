@@ -7,7 +7,7 @@ export const useExerciseStore = defineStore("exercise", () => {
 		const newExercise: Exercise = {
 			...exercise,
 			id: exercises.value.length + 1,
-			created_at: new Date().toISOString(),
+			created_at: formatDate(new Date()),
 		};
 		exercises.value.push(newExercise);
 		return newExercise;
