@@ -19,9 +19,9 @@
 			<h1>{{ exercise.name }}</h1>
 			<div class="flex items-center gap-3 lg:gap-4">
 				<!-- <Label :type="exercise.instrument" /> -->
-				<Label :type="exercise.study_area.denumire" />
+				<Label :type="exercise.study_area.name" />
 				<p class="text-sm lg:text-base text-text-grey">
-					Created at {{ exercise.data_creare }}
+					Created at {{ exercise.created_at }}
 				</p>
 			</div>
 		</div>

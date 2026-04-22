@@ -89,7 +89,7 @@
 	const onSubmit = async () => {
 		if (!state.studyArea) return;
 
-		const exerciseData: Omit<Exercise, "id" | "data_creare"> = {
+		const exerciseData: Omit<Exercise, "id" | "created_at"> = {
 			name: state.name,
 			description: state.description,
 			study_area: state.studyArea,
@@ -106,7 +106,7 @@
 			tips: state.tips.map((t, idx) => ({
 				...t,
 				id: 0,
-				data_creare: new Date().toISOString(),
+				created_at: new Date().toISOString(),
 				order_number: idx + 1,
 				exercise_id: 0,
 			})),
@@ -141,7 +141,7 @@
 					<USelectMenu
 						v-model="state.studyArea"
 						:items="studyAreas"
-						label-key="denumire"
+						label-key="name"
 						class="w-full"
 					/>
 				</UFormField>
