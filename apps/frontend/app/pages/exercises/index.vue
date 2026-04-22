@@ -1,27 +1,5 @@
 <script setup lang="ts">
-	const exercises = [
-		{
-			id: 1,
-			type: "Technique",
-			title: "Chromatic Speed Burst",
-			description:
-				"Short, high-intensity finger movement drills for muscle memory development.Short, high-intensity finger movement drills for muscle memory development.Short, high-intensity finger movement drills for muscle memory development.Short, high-intensity finger movement drills for muscle memory development.",
-		},
-		{
-			id: 2,
-			type: "Creativity",
-			title: "Melodic Substitution",
-			description:
-				"Replacing standard chord tones with extensions to build creative improvisations.",
-		},
-		{
-			id: 3,
-			type: "Rhythm",
-			title: "Syncopated Accents",
-			description:
-				"Focus on shifting the accent from downbeats to offbeats in a 4/4 groove.",
-		},
-	];
+	const exerciseStore = useExerciseStore();
 </script>
 
 <template>
@@ -39,10 +17,10 @@
 
 		<div class="flex flex-col md:flex-row md:flex-wrap gap-4 lg:gap-6">
 			<ExerciseCard
-				v-for="exercise in exercises"
+				v-for="exercise in exerciseStore.exercises"
 				:key="exercise.id"
-				:type="exercise.type"
-				:title="exercise.title"
+				:type="exercise.study_area.denumire"
+				:title="exercise.name"
 				:description="exercise.description"
 				:to="`/exercises/${exercise.id}`"
 			/>

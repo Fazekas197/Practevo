@@ -1,41 +1,15 @@
 <script setup lang="ts">
-	const exercise = {
-		name: "Two on Two off",
-		instrument: "bass",
-		concept: "rhythm",
-		description:
-			'The "Two on Two off" technique is designed to internalize the pulse by alternating between audible execution and silent internal subdivision. It challenges your rhythmic stability by removing the external anchor of the metronome or sound for equal intervals.',
-		steps: [
-			{
-				text: "Set your metronome to a comfortable tempo (start at 80 BPM).",
-				subSteps: [
-					"Choose a simple scale or single-note rhythmic pattern.",
-				],
-			},
-			{
-				text: 'Play the pattern for two full measures (the "On" phase).',
-				subSteps: [
-					"Ensure every note is perfectly locked to the beat.",
-					"Ensure every note is perfectly locked to the beat.",
-				],
-			},
-			{
-				text: 'Stop playing for the following two measures (the "Off" phase), but continue to subdivide the rhythm in your head or by tapping your foot silently.',
-			},
-			{
-				text: "Re-enter exactly on the first beat of the third measure.",
-				subSteps: [
-					"If your entry is shaky, your internal clock is drifting.",
-				],
-			},
-		],
-		creationDate: "10.02.2026",
-		tips: [
-			"Keep your wrists relaxed during the transition to triplets to avoid 'rushing' the pulse.",
-			"Exaggerate the accents on the downbeats of each measure to ground the rhythm.",
-			"Record yourself and listen back at 50% speed to hear micro-timing errors.",
-		],
-	};
+	const exerciseStore = useExerciseStore();
+	const exercise = exerciseStore.getExerciseById(
+		Number(useRoute().params.id),
+	);
+
+	if (!exercise) {
+		throw createError({
+			statusCode: 404,
+			statusMessage: "Exercise not found",
+		});
+	}
 </script>
 
 <template>
@@ -44,10 +18,10 @@
 		<div class="space-y-1 lg:space-y-3">
 			<h1>{{ exercise.name }}</h1>
 			<div class="flex items-center gap-3 lg:gap-4">
-				<Label :type="exercise.instrument" />
-				<Label :type="exercise.concept" />
+				<!-- <Label :type="exercise.instrument" /> -->
+				<Label :type="exercise.study_area.denumire" />
 				<p class="text-sm lg:text-base text-text-grey">
-					Created at {{ exercise.creationDate }}
+					Created at {{ exercise.data_creare }}
 				</p>
 			</div>
 		</div>
@@ -71,18 +45,18 @@
 					v-for="(step, index) in exercise.steps"
 					:key="index"
 				>
-					<p>{{ step.text }}</p>
+					<p>{{ step.content }}</p>
 
 					<ul
-						v-if="step.subSteps?.length"
+						v-if="step.sub_steps?.length"
 						class="list-[circle] pl-5 marker:text-text-grey text-text-grey"
 					>
 						<li
 							class="pl-1"
-							v-for="(subStep, subIndex) in step.subSteps"
+							v-for="(subStep, subIndex) in step.sub_steps"
 							:key="subIndex"
 						>
-							<p>{{ subStep }}</p>
+							<p>{{ subStep.content }}</p>
 						</li>
 					</ul>
 				</li>
@@ -114,7 +88,7 @@
 						/>
 					</div>
 					<p>
-						{{ tip }}
+						{{ tip.content }}
 					</p>
 				</li>
 			</ul>

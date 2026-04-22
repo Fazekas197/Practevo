@@ -1,29 +1,36 @@
 <script setup lang="ts">
-	import { reactive } from "vue";
+	import type { BaseEntity, StudyArea } from "~/types/common";
+	import type {
+		Exercise,
+		ExerciseStep,
+		ExerciseTip,
+		SubStep,
+	} from "~/types/exercises";
 
-	const categories = [
-		"Rhythm",
-		"Lead",
-		"Theory",
-		"Ear Training",
-		"Repertoire",
-	];
+	const metadataStore = useMetadataStore();
+	const exerciseStore = useExerciseStore();
+	const router = useRouter();
 
-	interface Step {
-		text: string;
-		subSteps: string[];
-	}
+	const studyAreas = computed(() => metadataStore.studyAreas);
 
 	const state = reactive({
 		name: "",
-		categories: "Rhythm",
+		studyArea: undefined as StudyArea | undefined,
 		description: "",
-		steps: [{ text: "", subSteps: [] }] as Step[],
-		tips: [] as string[],
+		steps: [{ content: "", sub_steps: [] }] as (Omit<
+			ExerciseStep,
+			"order_number"
+		> & {
+			sub_steps: Omit<SubStep, "order_number">[];
+		})[],
+		tips: [] as Omit<
+			ExerciseTip,
+			keyof BaseEntity | "order_number" | "exercise_id"
+		>[],
 	});
 
 	const addStep = () => {
-		state.steps.push({ text: "", subSteps: [] });
+		state.steps.push({ content: "", sub_steps: [] });
 	};
 
 	const removeStep = (index: number) => {
@@ -32,8 +39,8 @@
 
 	const removeSubStep = (stepIndex: number, subIndex: number) => {
 		const step = state.steps[stepIndex];
-		if (step && step.subSteps) {
-			step.subSteps.splice(subIndex, 1);
+		if (step && step.sub_steps) {
+			step.sub_steps.splice(subIndex, 1);
 		}
 	};
 
@@ -42,10 +49,7 @@
 		const val = target.value.trim();
 		const step = state.steps[stepIndex];
 		if (val && step) {
-			if (!step.subSteps) {
-				step.subSteps = [];
-			}
-			step.subSteps.push(val);
+			step.sub_steps.push({ content: val });
 			target.value = "";
 		}
 	};
@@ -55,10 +59,7 @@
 		const val = target.value.trim();
 		const step = state.steps[stepIndex];
 		if (val && step) {
-			if (!step.subSteps) {
-				step.subSteps = [];
-			}
-			step.subSteps.push(val);
+			step.sub_steps.push({ content: val });
 			target.value = "";
 		}
 	};
@@ -71,7 +72,7 @@
 		const target = event.target as HTMLInputElement;
 		const val = target.value.trim();
 		if (val) {
-			state.tips.push(val);
+			state.tips.push({ content: val });
 			target.value = "";
 		}
 	};
@@ -80,13 +81,39 @@
 		const target = event.target as HTMLInputElement;
 		const val = target.value.trim();
 		if (val) {
-			state.tips.push(val);
+			state.tips.push({ content: val });
 			target.value = "";
 		}
 	};
 
-	const onSubmit = (event: any) => {
-		console.log("Form submitted", event.data);
+	const onSubmit = async () => {
+		if (!state.studyArea) return;
+
+		const exerciseData: Omit<Exercise, "id" | "data_creare"> = {
+			name: state.name,
+			description: state.description,
+			study_area: state.studyArea,
+			ai_generated: false,
+			// Add order numbers back in during mapping
+			steps: state.steps.map((s, idx) => ({
+				...s,
+				order_number: idx + 1,
+				sub_steps: s.sub_steps?.map((ss, ssIdx) => ({
+					...ss,
+					order_number: ssIdx + 1,
+				})),
+			})),
+			tips: state.tips.map((t, idx) => ({
+				...t,
+				id: 0,
+				data_creare: new Date().toISOString(),
+				order_number: idx + 1,
+				exercise_id: 0,
+			})),
+		};
+
+		exerciseStore.addExercise(exerciseData);
+		router.push("/exercises");
 	};
 </script>
 
@@ -99,11 +126,7 @@
 
 		<UForm :state="state" @submit="onSubmit" class="space-y-5 lg:space-y-6">
 			<div class="flex flex-col md:flex-row gap-y-5 md:gap-6">
-				<UFormField
-					name="instrument"
-					class="w-full md:flex-2"
-					label="Name"
-				>
+				<UFormField name="name" class="w-full md:flex-2" label="Name">
 					<UInput
 						v-model="state.name"
 						placeholder="e.g. Pentatonic Flow Mastery"
@@ -111,13 +134,14 @@
 					/>
 				</UFormField>
 				<UFormField
-					name="instrument"
+					name="studyArea"
 					class="w-full md:flex-1"
 					label="Category"
 				>
 					<USelectMenu
-						v-model="state.categories"
-						:items="categories"
+						v-model="state.studyArea"
+						:items="studyAreas"
+						label-key="denumire"
 						class="w-full"
 					/>
 				</UFormField>
@@ -158,11 +182,11 @@
 							<span
 								class="text-2xl lg:text-3xl font-black text-bg-tertiary select-none"
 							>
-								{{ index > 9 ? index + 1 : "0" + (index + 1) }}
+								{{ index > 8 ? index + 1 : "0" + (index + 1) }}
 							</span>
 
 							<input
-								v-model="step.text"
+								v-model="step.content"
 								placeholder="Enter step"
 							/>
 
@@ -179,7 +203,7 @@
 						>
 							<!-- Display existing substeps -->
 							<div
-								v-for="(subStep, subIndex) in step.subSteps"
+								v-for="(subStep, subIndex) in step.sub_steps"
 								:key="subIndex"
 								class="flex items-center gap-3 group"
 							>
@@ -187,7 +211,7 @@
 									class="text-text-grey text-lg leading-none pt-[0.1rem]"
 									>•</span
 								>
-								<input v-model="step.subSteps[subIndex]" />
+								<input v-model="subStep.content" />
 								<UButton
 									variant="ghost"
 									icon="i-lucide-x"
@@ -233,7 +257,7 @@
 							name="i-lucide-lightbulb"
 							class="text-tertiary size-5"
 						/>
-						<input v-model="state.tips[index]" />
+						<input v-model="tip.content" />
 						<UButton
 							variant="ghost"
 							icon="i-lucide-x"
@@ -260,7 +284,7 @@
 			<!-- Form Actions -->
 			<div class="flex items-center gap-4">
 				<UButton type="button" label="Cancel" variant="soft" />
-				<UButton type="submit" label="Save Plan" />
+				<UButton type="submit" label="Save Exercise" />
 			</div>
 		</UForm>
 	</div>
