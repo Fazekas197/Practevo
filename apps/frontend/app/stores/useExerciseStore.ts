@@ -13,6 +13,10 @@ export const useExerciseStore = defineStore("exercise", () => {
 		return newExercise;
 	};
 
+	const deleteExercise = (id: number) => {
+		exercises.value = exercises.value.filter((e) => e.id !== id);
+	};
+
 	const getExerciseById = (id: number) => {
 		return exercises.value.find((e) => e.id === id);
 	};
@@ -21,5 +25,6 @@ export const useExerciseStore = defineStore("exercise", () => {
 		exercises,
 		addExercise,
 		getExerciseById,
+		deleteExercise,
 	};
 });

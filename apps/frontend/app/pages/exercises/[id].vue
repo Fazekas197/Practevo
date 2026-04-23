@@ -1,8 +1,10 @@
 <script setup lang="ts">
 	const exerciseStore = useExerciseStore();
-	const exercise = exerciseStore.getExerciseById(
-		Number(useRoute().params.id),
-	);
+
+	const exerciseId = Number(useRoute().params.id);
+	const exercise = exerciseStore.getExerciseById(exerciseId);
+
+	const open = ref(false);
 
 	if (!exercise) {
 		throw createError({
@@ -92,6 +94,47 @@
 					</p>
 				</li>
 			</ul>
+		</div>
+
+		<!-- Buttons -->
+		<div class="space-x-4 space-y-2 md:space-y-0 md:flex">
+			<UButton
+				color="primary"
+				class="lg:w-fit px-15"
+				icon="i-lucide:pen-line"
+				>Edit</UButton
+			>
+			<UModal
+				v-model:open="open"
+				close-icon="i-lucide-x"
+				title="Delete exercise"
+			>
+				<UButton
+					color="error"
+					class="lg:w-fit px-15"
+					icon="i-lucide:trash-2"
+					>Delete</UButton
+				>
+				<template #body>
+					<div class="text-center">
+						<h2>Are you sure you want to delete this exercise?</h2>
+						<h3 class="text-text-grey">
+							This action can't be undone.
+						</h3>
+					</div>
+					<div class="flex items-center gap-4 mt-8">
+						<UButton label="Cancel" @click="open = false" />
+						<UButton
+							label="Delete"
+							color="error"
+							@click="
+								exerciseStore.deleteExercise(exerciseId);
+								navigateTo('/exercises');
+							"
+						/>
+					</div>
+				</template>
+			</UModal>
 		</div>
 	</div>
 </template>
