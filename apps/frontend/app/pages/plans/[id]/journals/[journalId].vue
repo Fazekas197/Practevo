@@ -154,7 +154,9 @@
 
 			<div class="space-y-4 lg:space-y-6 max-w-4xl">
 				<ExerciseJournalCard
-					v-for="(exercise, index) in journal?.journal_exercises"
+					v-for="(
+						exercise, index
+					) in journal?.journal_exercises.reverse()"
 					:key="index"
 					:title="exercise.exercise.name"
 					:type="exercise.exercise.study_area.name"
