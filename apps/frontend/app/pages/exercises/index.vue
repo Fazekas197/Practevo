@@ -19,7 +19,7 @@
 			<ExerciseCard
 				v-for="exercise in exerciseStore.exercises"
 				:key="exercise.id"
-				:type="exercise.study_area.denumire"
+				:type="exercise.study_area.name"
 				:title="exercise.name"
 				:description="exercise.description"
 				:to="`/exercises/${exercise.id}`"

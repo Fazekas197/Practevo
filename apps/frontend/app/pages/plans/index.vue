@@ -1,43 +1,11 @@
 <script setup lang="ts">
-	const studyPlans = [
-		{
-			id: 1,
-			icon: "i-lucide-music",
-			title: "Guitar Plan",
-			dateRange: "12.03.2026 - 12.07.2026",
-			goalsCompleted: 0,
-			goalsTotal: 10,
-			journalsCount: 10,
-			isCompleted: false,
-		},
-		{
-			id: 2,
-			icon: "i-lucide-piano",
-			title: "Piano Plan",
-			dateRange: "12.03.2026 - 12.07.2026",
-			goalsCompleted: 4,
-			goalsTotal: 12,
-			journalsCount: 24,
-			isCompleted: false,
-		},
-		{
-			id: 3,
-			icon: "i-lucide-piano",
-			title: "Piano Plan",
-			dateRange: "12.03.2026 - 12.07.2026",
-			goalsCompleted: 12,
-			goalsTotal: 12,
-			journalsCount: 24,
-			isCompleted: true,
-			completationDate: "12.07.2026",
-		},
-	];
+	const planStore = usePlanStore();
 
 	const activePlans = computed(() =>
-		studyPlans.filter((plan) => !plan.isCompleted),
+		planStore.plans.filter((plan) => plan.status === "active"),
 	);
 	const completedPlans = computed(() =>
-		studyPlans.filter((plan) => plan.isCompleted),
+		planStore.plans.filter((plan) => plan.status === "completed"),
 	);
 </script>
 
@@ -68,14 +36,16 @@
 					v-for="plan in activePlans"
 					:key="plan.id"
 					class="snap-start shrink-0"
-					:icon="plan.icon"
-					:title="plan.title"
-					:dateRange="plan.dateRange"
-					:goalsCompleted="plan.goalsCompleted"
-					:goalsTotal="plan.goalsTotal"
-					:journalsCount="plan.journalsCount"
-					:is-completed="plan.isCompleted"
-					:completation-date="plan.completationDate"
+					icon="i-lucide:music-2"
+					:title="plan.name"
+					:dateRange="`${formatDate(plan.start_date)} - ${formatDate(plan.end_date)}`"
+					:goalsCompleted="
+						plan.objectives?.filter((o) => o.is_completed).length
+					"
+					:goalsTotal="plan.objectives?.length"
+					:journalsCount="0"
+					:is-completed="plan.status === 'completed'"
+					:completation-date="plan.completion_date"
 					:to="getPlanRoute(plan.id)"
 				/>
 			</div>
@@ -95,14 +65,16 @@
 					v-for="plan in completedPlans"
 					:key="plan.id"
 					class="snap-start shrink-0"
-					:icon="plan.icon"
-					:title="plan.title"
-					:dateRange="plan.dateRange"
-					:goalsCompleted="plan.goalsCompleted"
-					:goalsTotal="plan.goalsTotal"
-					:journalsCount="plan.journalsCount"
-					:is-completed="plan.isCompleted"
-					:completation-date="plan.completationDate"
+					icon="i-lucide:music-2"
+					:title="plan.name"
+					:dateRange="`${formatDate(plan.start_date)} - ${formatDate(plan.end_date)}`"
+					:goalsCompleted="
+						plan.objectives?.filter((o) => o.is_completed).length
+					"
+					:goalsTotal="plan.objectives?.length"
+					:journalsCount="0"
+					:is-completed="plan.status === 'completed'"
+					:completation-date="plan.completion_date"
 					:to="getPlanRoute(plan.id)"
 				/>
 			</div>
