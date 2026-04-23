@@ -1,4 +1,6 @@
 <script setup lang="ts">
+	import type { JournalType } from "~/types/common";
+
 	const plansStore = usePlanStore();
 	const journalStore = useJournalStore();
 
@@ -6,6 +8,8 @@
 	const router = useRouter();
 	const planId = parseInt(route.params.id as string);
 	const plan = plansStore.getPlanById(planId);
+
+	const types = ref(["Core Concepts", "Application", "Creativity"]);
 
 	const newGoal = ref("");
 
@@ -16,8 +20,8 @@
 		}
 	};
 
-	const addJorunal = () => {
-		const journal = journalStore.addJournal(planId, "Core Concepts");
+	const addJorunal = (type: JournalType) => {
+		const journal = journalStore.addJournal(planId, type);
 		router.push(getJournalRoute(planId, journal.id));
 	};
 </script>
@@ -46,12 +50,25 @@
 			<div class="space-y-2 lg:space-y-6">
 				<div class="flex items-center justify-between gap-5">
 					<h2>Your Journals</h2>
-					<UButton
-						icon="i-lucide-plus"
-						label="New Entry"
-						class="w-fit rounded-xl px-8! py-2! font-semibold"
-						@click="addJorunal"
-					/>
+					<UPopover :ui="{ content: 'ring-0' }">
+						<UButton
+							icon="i-lucide-plus"
+							label="New Entry"
+							class="w-fit rounded-xl px-8! py-2! font-semibold"
+						/>
+
+						<template #content>
+							<div class="flex flex-col gap-2">
+								<UButton
+									v-for="type in types"
+									:key="type"
+									:label="type"
+									class="w-full px-8! py-2! font-semibold"
+									@click="addJorunal(type as JournalType)"
+								/>
+							</div>
+						</template>
+					</UPopover>
 				</div>
 
 				<div class="flex flex-col gap-4">
