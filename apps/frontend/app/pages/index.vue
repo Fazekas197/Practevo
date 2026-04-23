@@ -1,32 +1,6 @@
 <script setup lang="ts">
 	const planStore = usePlanStore();
-
-	const recentSessions = [
-		{
-			id: 1,
-			month: "OCT",
-			day: 24,
-			title: "Core Concepts",
-			instrument: "Guitar",
-			time: "45m",
-		},
-		{
-			id: 2,
-			month: "OCT",
-			day: 22,
-			title: "Applications",
-			instrument: "Piano",
-			time: "120m",
-		},
-		{
-			id: 3,
-			month: "OCT",
-			day: 21,
-			title: "Creativity",
-			instrument: "Guitar",
-			time: "30m",
-		},
-	];
+	const journalStore = useJournalStore();
 </script>
 
 <template>
@@ -62,7 +36,9 @@
 								.length
 						"
 						:goalsTotal="plan.objectives?.length"
-						:journalsCount="0"
+						:journalsCount="
+							journalStore.getJournalsByPlanId(plan.id).length
+						"
 						:is-completed="plan.status === 'completed'"
 						:completation-date="plan.completion_date"
 						:to="getPlanRoute(plan.id)"
@@ -76,14 +52,16 @@
 
 				<div class="flex flex-col gap-4">
 					<SessionCard
-						v-for="session in recentSessions"
-						:key="session.id"
-						:month="session.month"
-						:day="session.day"
-						:title="session.title"
-						:instrument="session.instrument"
-						:time="session.time"
-						:to="getJournalRoute(1, session.id)"
+						v-for="(journal, index) in journalStore.journals"
+						:key="index"
+						:created_at="journal.created_at"
+						:title="journal.journal_type"
+						:instrument="
+							planStore.getPlanById(journal.plan_id)?.instrument
+								?.name
+						"
+						:total_time="journal.total_time"
+						:to="getJournalRoute(journal.plan_id, journal.id)"
 					/>
 				</div>
 			</div>

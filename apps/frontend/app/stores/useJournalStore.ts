@@ -1,0 +1,48 @@
+import type { Journal, JournalExercise } from "~/types/journals";
+import type { JournalType } from "~/types/common";
+
+export const useJournalStore = defineStore("journal", () => {
+	const journals = ref<Journal[]>([]);
+
+	const addJournal = (plan_id: number, journal_type: JournalType) => {
+		const newJournal: Journal = {
+			id: journals.value.length + 1,
+			plan_id,
+			journal_type,
+			total_time: 0,
+			journal_exercises: [],
+			created_at: formatDate(new Date()),
+		};
+		journals.value.push(newJournal);
+		return newJournal;
+	};
+
+	const addJournalExercise = (
+		journalId: number,
+		exercise: Omit<JournalExercise, "id" | "created_at">,
+	) => {
+		const journal = getJournalById(journalId);
+		if (journal) {
+			journal.journal_exercises.push({
+				...exercise,
+			});
+			journal.total_time += Number(exercise.study_time);
+		}
+	};
+
+	const getJournalById = (id: number) => {
+		return journals.value.find((j) => j.id === id);
+	};
+
+	const getJournalsByPlanId = (id: number) => {
+		return journals.value.filter((j) => j.plan_id === id);
+	};
+
+	return {
+		journals,
+		addJournal,
+		getJournalsByPlanId,
+		getJournalById,
+		addJournalExercise,
+	};
+});

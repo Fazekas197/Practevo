@@ -1,21 +1,52 @@
 <script setup lang="ts">
 	const props = withDefaults(
 		defineProps<{
-			month?: string;
-			day?: number;
+			created_at?: string;
+			total_time?: number;
 			title?: string;
 			instrument?: string;
-			time?: string;
 			to: string | object;
 		}>(),
 		{
-			month: "OCT",
-			day: 24,
+			created_at: "23.04.2026",
 			title: "Core Concepts",
 			instrument: "Guitar",
-			time: "45m",
+			total_time: 45,
 		},
 	);
+
+	// 1. Safely parse the date string into a Date object
+	const parsedDate = computed(() => {
+		if (!props.created_at) return null;
+
+		// Handle "DD.MM.YYYY" format (like your default value)
+		if (props.created_at.includes(".")) {
+			const [d, m, y] = props.created_at.split(".");
+			return new Date(`${y}-${m}-${d}`);
+		}
+
+		// Handle standard "YYYY-MM-DD" format just in case your real data uses it
+		return new Date(props.created_at);
+	});
+
+	// 2. Format the Month to a 3-letter uppercase string (e.g., "OCT")
+	const month = computed(() => {
+		if (!parsedDate.value || isNaN(parsedDate.value.getTime())) return "";
+
+		// 'short' returns "Oct", so we chain .toUpperCase() to get "OCT"
+		return parsedDate.value
+			.toLocaleString("en-US", { month: "short" })
+			.toUpperCase();
+	});
+
+	// 3. Extract the Day
+	const day = computed(() => {
+		if (!parsedDate.value || isNaN(parsedDate.value.getTime())) return "";
+
+		// '2-digit' ensures days 1-9 have a leading zero (e.g., "05").
+		// Change to 'numeric' if you just want "5".
+		return parsedDate.value.toLocaleString("en-US", { day: "2-digit" });
+	});
 </script>
 
 <template>
@@ -36,7 +67,7 @@
 
 		<div>
 			<h3>{{ title }}</h3>
-			<p class="text-text-grey">{{ instrument }} • {{ time }}</p>
+			<p class="text-text-grey">{{ instrument }} • {{ total_time }}m</p>
 		</div>
 	</NuxtLink>
 </template>

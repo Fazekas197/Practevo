@@ -1,5 +1,6 @@
 <script setup lang="ts">
 	const planStore = usePlanStore();
+	const journalStore = useJournalStore();
 
 	const activePlans = computed(() =>
 		planStore.plans.filter((plan) => plan.status === "active"),
@@ -36,14 +37,15 @@
 					v-for="plan in activePlans"
 					:key="plan.id"
 					class="snap-start shrink-0"
-					icon="i-lucide:music-2"
 					:title="plan.instrument.name"
 					:dateRange="`${formatDate(plan.start_date)} - ${formatDate(plan.end_date)}`"
 					:goalsCompleted="
 						plan.objectives?.filter((o) => o.is_completed).length
 					"
 					:goalsTotal="plan.objectives?.length"
-					:journalsCount="0"
+					:journalsCount="
+						journalStore.getJournalsByPlanId(plan.id).length
+					"
 					:is-completed="plan.status === 'completed'"
 					:completation-date="plan.completion_date"
 					:to="getPlanRoute(plan.id)"

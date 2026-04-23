@@ -1,32 +1,11 @@
 <script setup lang="ts">
 	const plansStore = usePlanStore();
+	const journalStore = useJournalStore();
+
 	const route = useRoute();
+	const router = useRouter();
 	const planId = parseInt(route.params.id as string);
 	const plan = plansStore.getPlanById(planId);
-
-	const journals = [
-		{
-			month: "OCT",
-			day: 24,
-			title: "Core Concepts",
-			instrument: "Guitar",
-			time: "45m",
-		},
-		{
-			month: "OCT",
-			day: 22,
-			title: "Applications",
-			instrument: "Piano",
-			time: "120m",
-		},
-		{
-			month: "OCT",
-			day: 21,
-			title: "Creativity",
-			instrument: "Guitar",
-			time: "30m",
-		},
-	];
 
 	const newGoal = ref("");
 
@@ -35,6 +14,11 @@
 			plansStore.addObjective(planId, newGoal.value.trim());
 			newGoal.value = "";
 		}
+	};
+
+	const addJorunal = () => {
+		const journal = journalStore.addJournal(planId, "Core Concepts");
+		router.push(getJournalRoute(planId, journal.id));
 	};
 </script>
 
@@ -66,18 +50,20 @@
 						icon="i-lucide-plus"
 						label="New Entry"
 						class="w-fit rounded-xl px-8! py-2! font-semibold"
+						@click="addJorunal"
 					/>
 				</div>
 
 				<div class="flex flex-col gap-4">
 					<SessionCard
-						v-for="(journal, index) in journals"
+						v-for="(
+							journal, index
+						) in journalStore.getJournalsByPlanId(planId)"
 						:key="index"
-						:month="journal.month"
-						:day="journal.day"
-						:title="journal.title"
-						:instrument="journal.instrument"
-						:time="journal.time"
+						:created_at="journal.created_at"
+						:title="journal.journal_type"
+						:instrument="plan?.instrument?.name ?? ''"
+						:total_time="journal.total_time"
 						:to="getJournalRoute($route.params.id as string, index)"
 						class="w-full max-w-none lg:max-w-none"
 					/>

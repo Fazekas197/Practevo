@@ -1,24 +1,45 @@
 <script setup lang="ts">
-	const journalInfo = {
-		planTitle: "Guitar Plan",
-		date: "October 24, 2026",
-		concept: "Core Concepts",
-		totalDuration: "45m",
-	};
+	import type { Exercise } from "~/types/exercises";
 
-	const exercises = [{ id: 1 }, { id: 2 }];
+	const journalStore = useJournalStore();
+	const exerciseStore = useExerciseStore();
+	const planStore = usePlanStore();
+	const route = useRoute();
 
-	const exercisesDB = ["Two on Two off", "Fret Finder"];
+	const plan = planStore.getPlanById(parseInt(route.params.id as string));
+
+	const journal = computed(() =>
+		journalStore.getJournalById(parseInt(route.params.journalId as string)),
+	);
+
+	const isModalOpen = ref(false);
 
 	const state = reactive({
-		exercise: "",
+		exercise: undefined as Exercise | undefined,
 		duration: 0,
-		BPM: 0,
+		bpm: 0,
 		notes: "",
 	});
 
-	const onSubmit = (event: any) => {
-		console.log("Form submitted", event.data);
+	const resetState = () => {
+		state.exercise = undefined;
+		state.duration = 0;
+		state.bpm = 0;
+		state.notes = "";
+	};
+
+	const onSubmit = () => {
+		journalStore.addJournalExercise(
+			parseInt(route.params.journalId as string),
+			{
+				exercise: state.exercise!,
+				notes: state.notes,
+				study_time: state.duration,
+				bpm: state.bpm,
+			},
+		);
+		isModalOpen.value = false;
+		resetState();
 	};
 </script>
 
@@ -29,17 +50,17 @@
 			<p
 				class="font-extrabold lg:font-bold text-secondary uppercase tracking-[0.15em]"
 			>
-				Current Plan: {{ journalInfo.planTitle }}
+				Current Plan: {{ plan?.instrument?.name }} Plan
 			</p>
-			<h1 class="text-text">{{ journalInfo.date }}</h1>
+			<h1 class="text-text">Session: {{ journal?.created_at }}</h1>
 
 			<div class="flex items-center gap-2 lg:gap-3">
-				<Label :type="journalInfo.concept" />
+				<Label :type="journal?.journal_type ?? ''" />
 
 				<div class="flex items-center gap-1 text-text-grey">
 					<UIcon name="i-lucide-clock" class="size-4.5 shrink-0" />
 					<p class="text-text-grey">
-						Total Duration: {{ journalInfo.totalDuration }}
+						Total Duration: {{ journal?.total_time }}
 					</p>
 				</div>
 			</div>
@@ -52,7 +73,11 @@
 			>
 				<h2>Your Exercises</h2>
 				<!-- Add Entry Form -->
-				<UModal title="Add Exercise in Session" close-icon="i-lucide-x">
+				<UModal
+					title="Add Exercise in Session"
+					close-icon="i-lucide-x"
+					v-model:open="isModalOpen"
+				>
 					<UButton
 						icon="i-lucide-plus"
 						label="New Entry"
@@ -72,7 +97,8 @@
 							>
 								<USelectMenu
 									v-model="state.exercise"
-									:items="exercisesDB"
+									:items="exerciseStore.exercises"
+									label-key="name"
 									placeholder="Choose an exercise..."
 									class="w-full"
 									:ui="{ base: 'bg-bg-tertiary!' }"
@@ -97,7 +123,7 @@
 									label="BPM"
 								>
 									<UInputNumber
-										v-model="state.BPM"
+										v-model="state.bpm"
 										class="w-full"
 									/>
 								</UFormField>
@@ -119,12 +145,7 @@
 
 							<!-- Form Actions -->
 							<div class="flex items-center gap-4">
-								<UButton
-									type="button"
-									label="Cancel"
-									variant="soft"
-								/>
-								<UButton type="submit" label="Save Plan" />
+								<UButton type="submit" label="Add Exercise" />
 							</div>
 						</UForm>
 					</template>
@@ -133,10 +154,15 @@
 
 			<div class="space-y-4 lg:space-y-6 max-w-4xl">
 				<ExerciseJournalCard
-					v-for="(exercise, index) in exercises"
+					v-for="(exercise, index) in journal?.journal_exercises"
 					:key="index"
-					v-bind="exercise"
-					:to="getExerciseRoute(exercise.id)"
+					:title="exercise.exercise.name"
+					:type="exercise.exercise.study_area.name"
+					:description="exercise.exercise.description"
+					:duration="exercise.study_time"
+					:bpm="exercise.bpm"
+					:notes="exercise.notes"
+					:to="getExerciseRoute(exercise.exercise.id)"
 				/>
 			</div>
 		</div>
