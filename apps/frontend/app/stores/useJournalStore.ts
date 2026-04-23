@@ -3,6 +3,7 @@ import type { JournalType } from "~/types/common";
 
 export const useJournalStore = defineStore("journal", () => {
 	const journals = ref<Journal[]>([]);
+	let nextId = 1;
 
 	const addJournal = (plan_id: number, journal_type: JournalType) => {
 		const newJournal: Journal = {
@@ -25,8 +26,25 @@ export const useJournalStore = defineStore("journal", () => {
 		if (journal) {
 			journal.journal_exercises.push({
 				...exercise,
+				id: nextId++,
+				created_at: formatDate(new Date()),
 			});
 			journal.total_time += Number(exercise.study_time);
+		}
+	};
+
+	const removeJournalExercise = (journalId: number, id: number) => {
+		const journal = getJournalById(journalId);
+		if (journal) {
+			const exerciseToRemove = journal.journal_exercises.find(
+				(j) => j.id === id,
+			);
+			if (exerciseToRemove) {
+				journal.total_time -= Number(exerciseToRemove.study_time);
+			}
+			journal.journal_exercises = journal.journal_exercises.filter(
+				(j) => j.id !== id,
+			);
 		}
 	};
 
@@ -44,5 +62,6 @@ export const useJournalStore = defineStore("journal", () => {
 		getJournalsByPlanId,
 		getJournalById,
 		addJournalExercise,
+		removeJournalExercise,
 	};
 });

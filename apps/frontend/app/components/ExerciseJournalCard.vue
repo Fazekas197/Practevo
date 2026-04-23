@@ -25,14 +25,25 @@
 	<div class="w-full space-y-4 p-4 lg:p-6 rounded-2xl bg-bg-secondary">
 		<!-- TOP SECTION -->
 		<div class="space-y-2">
-			<NuxtLink :to="to">
-				<div class="flex items-center gap-x-2">
-					<h3>
-						{{ title }}
-					</h3>
-					<UIcon name="i-lucide-arrow-right" class="size-4 my-auto" />
-				</div>
-			</NuxtLink>
+			<div class="flex justify-between">
+				<NuxtLink :to="to">
+					<div class="flex items-center gap-x-2">
+						<h3>
+							{{ title }}
+						</h3>
+						<UIcon
+							name="i-lucide-arrow-right"
+							class="size-4 my-auto"
+						/>
+					</div>
+				</NuxtLink>
+				<UButton
+					variant="ghost"
+					icon="i-lucide-trash-2"
+					class="text-text-grey hover:text-red-400"
+					@click="$emit('remove')"
+				/>
+			</div>
 			<div class="flex items-center gap-x-2 text-text-grey">
 				<Label :type="type" />
 				<span class="text-xs lg:text-sm">•</span>

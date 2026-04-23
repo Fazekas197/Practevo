@@ -8,7 +8,7 @@ export interface Journal extends BaseEntity {
 	journal_exercises: JournalExercise[];
 }
 
-export interface JournalExercise {
+export interface JournalExercise extends BaseEntity {
 	exercise: Exercise;
 	bpm?: number;
 	notes?: string;

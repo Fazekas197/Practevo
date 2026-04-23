@@ -160,7 +160,7 @@
 			<div class="space-y-4 lg:space-y-6 max-w-4xl">
 				<ExerciseJournalCard
 					v-for="(exercise, index) in reversedExercises"
-					:key="index"
+					:key="exercise.id"
 					:title="exercise.exercise.name"
 					:type="exercise.exercise.study_area.name"
 					:description="exercise.exercise.description"
@@ -168,6 +168,12 @@
 					:bpm="exercise.bpm"
 					:notes="exercise.notes"
 					:to="getExerciseRoute(exercise.exercise.id)"
+					@remove="
+						journalStore.removeJournalExercise(
+							parseInt(route.params.journalId as string),
+							exercise.id,
+						)
+					"
 				/>
 			</div>
 		</div>
