@@ -41,6 +41,10 @@
 		isModalOpen.value = false;
 		resetState();
 	};
+
+	const reversedExercises = computed(() => {
+		return [...(journal.value?.journal_exercises ?? [])].reverse();
+	});
 </script>
 
 <template>
@@ -73,17 +77,18 @@
 			>
 				<h2>Your Exercises</h2>
 				<!-- Add Entry Form -->
+				<UButton
+					icon="i-lucide-plus"
+					label="New Entry"
+					class="w-fit rounded-xl px-8! py-2! font-semibold"
+					@click="isModalOpen = true"
+				/>
+
 				<UModal
 					title="Add Exercise in Session"
 					close-icon="i-lucide-x"
 					v-model:open="isModalOpen"
 				>
-					<UButton
-						icon="i-lucide-plus"
-						label="New Entry"
-						class="w-fit rounded-xl px-8! py-2! font-semibold"
-					/>
-
 					<template #body>
 						<UForm
 							:state="state"
@@ -154,9 +159,7 @@
 
 			<div class="space-y-4 lg:space-y-6 max-w-4xl">
 				<ExerciseJournalCard
-					v-for="(
-						exercise, index
-					) in journal?.journal_exercises.reverse()"
+					v-for="(exercise, index) in reversedExercises"
 					:key="index"
 					:title="exercise.exercise.name"
 					:type="exercise.exercise.study_area.name"
