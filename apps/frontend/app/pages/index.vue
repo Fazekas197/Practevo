@@ -1,24 +1,5 @@
 <script setup lang="ts">
-	const studyPlans = [
-		{
-			id: 1,
-			icon: "i-lucide-music",
-			title: "Guitar Plan",
-			dateRange: "12.03.2026 - 12.07.2026",
-			goalsCompleted: 0,
-			goalsTotal: 10,
-			journalsCount: 10,
-		},
-		{
-			id: 2,
-			icon: "i-lucide-piano",
-			title: "Piano Plan",
-			dateRange: "12.03.2026 - 12.07.2026",
-			goalsCompleted: 4,
-			goalsTotal: 12,
-			journalsCount: 24,
-		},
-	];
+	const planStore = usePlanStore();
 
 	const recentSessions = [
 		{
@@ -66,18 +47,24 @@
 				</div>
 
 				<div
-					class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 lg:gap-6"
+					class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 lg:gap-6 lg:min-w-md"
 				>
 					<PlanCard
-						v-for="plan in studyPlans"
+						v-for="plan in planStore.plans
+							.slice(0, 2)
+							.filter((plan) => plan.status === 'active')"
 						:key="plan.id"
 						class="snap-start shrink-0"
-						:icon="plan.icon"
-						:title="plan.title"
-						:dateRange="plan.dateRange"
-						:goalsCompleted="plan.goalsCompleted"
-						:goalsTotal="plan.goalsTotal"
-						:journalsCount="plan.journalsCount"
+						:title="plan.instrument.name"
+						:dateRange="`${formatDate(plan.start_date)} - ${formatDate(plan.end_date)}`"
+						:goalsCompleted="
+							plan.objectives?.filter((o) => o.is_completed)
+								.length
+						"
+						:goalsTotal="plan.objectives?.length"
+						:journalsCount="0"
+						:is-completed="plan.status === 'completed'"
+						:completation-date="plan.completion_date"
 						:to="getPlanRoute(plan.id)"
 					/>
 				</div>
