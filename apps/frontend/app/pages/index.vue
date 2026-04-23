@@ -52,7 +52,10 @@
 
 				<div class="flex flex-col gap-4">
 					<SessionCard
-						v-for="(journal, index) in journalStore.journals"
+						v-for="(journal, index) in journalStore.journals.slice(
+							0,
+							3,
+						)"
 						:key="index"
 						:created_at="journal.created_at"
 						:title="journal.journal_type"
