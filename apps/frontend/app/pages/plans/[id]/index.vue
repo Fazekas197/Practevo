@@ -1,9 +1,8 @@
 <script setup lang="ts">
-	const plan = {
-		title: "Guitar Plan",
-		labels: ["TECHNIQUE", "CREATIVITY", "RHYTHM"],
-		dateRange: "01.01.2026 - 01.03.2026",
-	};
+	const plansStore = usePlanStore();
+	const route = useRoute();
+	const planId = parseInt(route.params.id as string);
+	const plan = plansStore.getPlanById(planId);
 
 	const journals = [
 		{
@@ -29,23 +28,11 @@
 		},
 	];
 
-	const goals = ref([
-		{ label: "Improve Rhythm", done: true },
-		{ label: "Learn Major Scale", done: false },
-		{ label: "Learn Minor Scale", done: false },
-		{ label: "Learn Pentatonic Scale", done: false },
-		{ label: "Practice Arpeggios", done: false },
-		{ label: "Ear Training", done: false },
-	]);
-
 	const newGoal = ref("");
 
 	const addGoal = () => {
 		if (newGoal.value.trim()) {
-			goals.value.push({
-				label: newGoal.value.trim(),
-				done: false,
-			});
+			plansStore.addObjective(planId, newGoal.value.trim());
 			newGoal.value = "";
 		}
 	};
@@ -55,16 +42,17 @@
 	<div class="space-y-7 lg:space-y-10">
 		<!-- Header Section -->
 		<div class="space-y-1 lg:space-y-3">
-			<h1>{{ plan.title }}</h1>
+			<h1>{{ plan?.instrument?.name }} Plan</h1>
 			<div class="flex items-center gap-2 lg:gap-3 flex-wrap">
 				<Label
-					v-for="label in plan.labels"
-					:key="label"
-					:type="label"
+					v-for="label in plan?.study_areas"
+					:key="label.name"
+					:type="label.name"
 				/>
 			</div>
 			<p class="text-text-grey">
-				{{ plan.dateRange }}
+				{{ plan?.start_date ? formatDate(plan.start_date) : "" }} -
+				{{ plan?.end_date ? formatDate(plan.end_date) : "" }}
 			</p>
 		</div>
 
@@ -102,11 +90,14 @@
 
 				<div class="space-y-2 lg:space-y-3 pt-1">
 					<div
-						v-for="(goal, index) in goals"
+						v-for="(goal, index) in plan?.objectives"
 						:key="index"
 						class="flex items-center gap-3"
 					>
-						<UCheckbox v-model="goal.done" :label="goal.label" />
+						<UCheckbox
+							v-model="goal.is_completed"
+							:label="goal.content"
+						/>
 					</div>
 
 					<div

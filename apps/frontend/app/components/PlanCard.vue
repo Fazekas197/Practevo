@@ -41,7 +41,9 @@
 				/>
 			</div>
 			<div>
-				<h3 :class="{ 'text-text-grey': isCompleted }">{{ title }}</h3>
+				<h3 :class="{ 'text-text-grey': isCompleted }">
+					{{ title }} Plan
+				</h3>
 				<p class="text-text-grey" v-if="!isCompleted">
 					{{ dateRange }}
 				</p>

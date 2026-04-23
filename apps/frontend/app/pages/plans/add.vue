@@ -1,35 +1,43 @@
 <script setup lang="ts">
-	import { reactive } from "vue";
 	import { CalendarDate } from "@internationalized/date";
+	import type { Instrument, StudyArea } from "~/types/common";
+	import type { Plan, PlanObjective } from "~/types/plans";
 
-	const categories = [
-		"Rhythm",
-		"Lead",
-		"Theory",
-		"Ear Training",
-		"Repertoire",
-	];
-
-	const instruments = ["Guitar", "Piano", "Bass", "Drums", "Vocals"];
+	const metadataStore = useMetadataStore();
+	const planStore = usePlanStore();
+	const router = useRouter();
 
 	const state = reactive({
-		instrument: "Guitar",
-		categories: ["Rhythm"],
+		instrument: undefined as Instrument | undefined,
+		categories: [] as StudyArea[],
 		startDate: new CalendarDate(2026, 11, 19) as any,
 		endDate: new CalendarDate(2026, 11, 12) as any,
-		objectives: ["Learn pentatonic scale"],
+		objectives: [] as PlanObjective[],
 	});
 
 	const addObjective = () => {
-		state.objectives.push("");
+		state.objectives?.push({
+			content: "",
+			is_completed: false,
+		} as PlanObjective);
 	};
 
 	const removeObjective = (index: number) => {
-		state.objectives.splice(index, 1);
+		state.objectives?.splice(index, 1);
 	};
 
-	const onSubmit = (event: any) => {
-		console.log("Form submitted", event.data);
+	const onSubmit = () => {
+		const planData: Omit<Plan, "id" | "created_at"> = {
+			start_date: state.startDate?.toString() || "",
+			end_date: state.endDate?.toString() || "",
+			status: "active",
+			objectives: state.objectives,
+			instrument: state.instrument as Instrument,
+			study_areas: state.categories as StudyArea[],
+		};
+
+		planStore.addPlan(planData);
+		router.push("/plans");
 	};
 </script>
 
@@ -51,7 +59,8 @@
 				>
 					<USelectMenu
 						v-model="state.instrument"
-						:items="instruments"
+						:items="metadataStore.instruments"
+						label-key="name"
 						class="w-full"
 					/>
 				</UFormField>
@@ -63,7 +72,8 @@
 				>
 					<USelectMenu
 						v-model="state.categories"
-						:items="categories"
+						:items="metadataStore.studyAreas"
+						label-key="name"
 						multiple
 						class="w-full"
 					/>
@@ -146,18 +156,18 @@
 						<span
 							class="text-2xl lg:text-3xl font-black text-bg-tertiary select-none"
 						>
-							{{ index > 9 ? index + 1 : "0" + (index + 1) }}
+							{{ String(Number(index) + 1).padStart(2, "0") }}
 						</span>
 
 						<input
-							v-model="state.objectives[index]"
+							v-model="obj.content"
 							placeholder="Enter objective"
 						/>
 
 						<UButton
 							variant="ghost"
 							icon="i-lucide-trash-2"
-							@click="removeObjective(index)"
+							@click="removeObjective(Number(index))"
 							class="text-text-grey hover:text-red-400"
 						/>
 					</div>

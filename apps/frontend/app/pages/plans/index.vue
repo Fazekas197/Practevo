@@ -37,7 +37,7 @@
 					:key="plan.id"
 					class="snap-start shrink-0"
 					icon="i-lucide:music-2"
-					:title="plan.name"
+					:title="plan.instrument.name"
 					:dateRange="`${formatDate(plan.start_date)} - ${formatDate(plan.end_date)}`"
 					:goalsCompleted="
 						plan.objectives?.filter((o) => o.is_completed).length
@@ -66,7 +66,7 @@
 					:key="plan.id"
 					class="snap-start shrink-0"
 					icon="i-lucide:music-2"
-					:title="plan.name"
+					:title="plan.instrument.name"
 					:dateRange="`${formatDate(plan.start_date)} - ${formatDate(plan.end_date)}`"
 					:goalsCompleted="
 						plan.objectives?.filter((o) => o.is_completed).length

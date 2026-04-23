@@ -13,6 +13,18 @@ export const usePlanStore = defineStore("plan", () => {
 		return newPlan;
 	};
 
+	const addObjective = (id: number, content: string) => {
+		const plan = getPlanById(id);
+		if (plan) {
+			plan.objectives?.push({
+				id: plan.objectives?.length + 1,
+				content,
+				is_completed: false,
+				created_at: formatDate(new Date()),
+			});
+		}
+	};
+
 	const getPlanById = (id: number) => {
 		return plans.value.find((p) => p.id === id);
 	};
@@ -21,5 +33,6 @@ export const usePlanStore = defineStore("plan", () => {
 		plans,
 		addPlan,
 		getPlanById,
+		addObjective,
 	};
 });
