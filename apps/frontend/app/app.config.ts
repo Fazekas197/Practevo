@@ -55,6 +55,7 @@ export default defineAppConfig({
 		inputDate: {
 			slots: {
 				base: "p-4! lg:px-5! lg:py-4! text-sm! lg:text-base! bg-bg-secondary! text-text! border-none ring-0!",
+				segment: "focus:bg-bg-tertiary!",
 			},
 		},
 		inputNumber: {

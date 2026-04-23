@@ -15,8 +15,8 @@
 	const state = reactive({
 		instrument: "Guitar",
 		categories: ["Rhythm"],
-		startDate: new CalendarDate(2024, 11, 19) as any,
-		endDate: new CalendarDate(2024, 11, 12) as any,
+		startDate: new CalendarDate(2026, 11, 19) as any,
+		endDate: new CalendarDate(2026, 11, 12) as any,
 		objectives: ["Learn pentatonic scale"],
 	});
 
@@ -73,11 +73,51 @@
 			<!-- Row 2: Dates -->
 			<div class="flex gap-4 md:gap-6">
 				<UFormField name="startDate" class="flex-1" label="Start Date">
-					<UInputDate v-model="state.startDate" class="w-full" />
+					<UInputDate v-model="state.startDate" class="w-full">
+						<template #trailing>
+							<UPopover>
+								<UButton
+									color="neutral"
+									variant="link"
+									size="sm"
+									icon="i-lucide-calendar"
+									aria-label="Select a date"
+									class="px-0"
+								/>
+
+								<template #content>
+									<UCalendar
+										v-model="state.startDate"
+										class="p-2"
+									/>
+								</template>
+							</UPopover>
+						</template>
+					</UInputDate>
 				</UFormField>
 
 				<UFormField name="endDate" class="flex-1" label="End Date">
-					<UInputDate v-model="state.endDate" class="w-full" />
+					<UInputDate v-model="state.endDate" class="w-full">
+						<template #trailing>
+							<UPopover>
+								<UButton
+									color="neutral"
+									variant="link"
+									size="sm"
+									icon="i-lucide-calendar"
+									aria-label="Select a date"
+									class="px-0"
+								/>
+
+								<template #content>
+									<UCalendar
+										v-model="state.endDate"
+										class="p-2"
+									/>
+								</template>
+							</UPopover>
+						</template>
+					</UInputDate>
 				</UFormField>
 			</div>
 
