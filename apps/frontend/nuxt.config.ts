@@ -11,4 +11,9 @@ export default defineNuxtConfig({
 	ui: {
 		colorMode: false,
 	},
+	vite: {
+		ssr: {
+			noExternal: ["vue", "vue-router", "@vue/runtime-core", "@vue/reactivity", "@vue/shared"],
+		},
+	},
 });
