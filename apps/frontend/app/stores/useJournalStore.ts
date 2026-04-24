@@ -22,6 +22,10 @@ export const useJournalStore = defineStore("journal", () => {
 		journals.value = journals.value.filter((j) => j.id !== journalId);
 	};
 
+	const deletePlanJournals = (planId: number) => {
+		journals.value = journals.value.filter((j) => j.plan_id !== planId);
+	};
+
 	const addJournalExercise = (
 		journalId: number,
 		exercise: Omit<JournalExercise, "id" | "created_at">,
@@ -68,5 +72,6 @@ export const useJournalStore = defineStore("journal", () => {
 		addJournalExercise,
 		removeJournalExercise,
 		deleteJournal,
+		deletePlanJournals,
 	};
 });

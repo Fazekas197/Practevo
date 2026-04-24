@@ -14,8 +14,9 @@ export const usePlanStore = defineStore("plan", () => {
 	};
 
 	const deletePlan = (id: number) => {
+		const journalStore = useJournalStore();
 		plans.value = plans.value.filter((p) => p.id !== id);
-		// must also delete all associated journals
+		journalStore.deletePlanJournals(id);
 	};
 
 	const addObjective = (id: number, content: string) => {
