@@ -1,6 +1,7 @@
 <script setup lang="ts">
 	import type { Exercise } from "~/types/exercises";
 
+	const open = ref(false);
 	const journalStore = useJournalStore();
 	const exerciseStore = useExerciseStore();
 	const planStore = usePlanStore();
@@ -177,5 +178,37 @@
 				/>
 			</div>
 		</div>
+
+		<UModal
+			v-model:open="open"
+			close-icon="i-lucide-x"
+			title="Delete exercise"
+		>
+			<UButton
+				color="error"
+				class="lg:w-fit px-15"
+				icon="i-lucide:trash-2"
+				>Delete</UButton
+			>
+			<template #body>
+				<div class="text-center">
+					<h2>Are you sure you want to delete this exercise?</h2>
+					<h3 class="text-text-grey">This action can't be undone.</h3>
+				</div>
+				<div class="flex items-center gap-4 mt-8">
+					<UButton label="Cancel" @click="open = false" />
+					<UButton
+						label="Delete"
+						color="error"
+						@click="
+							journalStore.deleteJournal(
+								parseInt(route.params.journalId as string),
+							);
+							navigateTo(`/plans/${route.params.id}`);
+						"
+					/>
+				</div>
+			</template>
+		</UModal>
 	</div>
 </template>
