@@ -74,15 +74,13 @@
 
 				<div class="flex flex-col gap-4">
 					<SessionCard
-						v-for="(
-							journal, index
-						) in journalStore.getJournalsByPlanId(planId)"
-						:key="index"
+						v-for="journal in journalStore.getJournalsByPlanId(planId)"
+						:key="journal.id"
 						:created_at="journal.created_at"
 						:title="journal.journal_type"
 						:instrument="plan?.instrument?.name ?? ''"
 						:total_time="journal.total_time"
-						:to="getJournalRoute($route.params.id as string, index)"
+						:to="getJournalRoute($route.params.id as string, journal.id)"
 						class="w-full max-w-none lg:max-w-none"
 					/>
 				</div>
