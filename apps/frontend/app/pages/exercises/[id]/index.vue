@@ -99,6 +99,7 @@
 		<!-- Buttons -->
 		<div class="space-x-4 space-y-2 md:space-y-0 md:flex">
 			<UButton
+				:to="`/exercises/${exerciseId}/edit`"
 				color="primary"
 				class="lg:w-fit px-15"
 				icon="i-lucide:pen-line"

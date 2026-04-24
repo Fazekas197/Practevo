@@ -13,6 +13,24 @@ export const useExerciseStore = defineStore("exercise", () => {
 		return newExercise;
 	};
 
+	const updateExercise = (
+		id: number,
+		data: Omit<Exercise, "id" | "created_at">,
+	) => {
+		const index = exercises.value.findIndex((e) => e.id === id);
+		const existing = exercises.value[index];
+		if (!existing) return;
+
+		exercises.value[index] = {
+			...existing,
+			...data,
+			id: existing.id,
+			created_at: existing.created_at,
+		};
+
+		return exercises.value[index];
+	};
+
 	const deleteExercise = (id: number) => {
 		exercises.value = exercises.value.filter((e) => e.id !== id);
 	};
@@ -24,6 +42,7 @@ export const useExerciseStore = defineStore("exercise", () => {
 	return {
 		exercises,
 		addExercise,
+		updateExercise,
 		getExerciseById,
 		deleteExercise,
 	};
