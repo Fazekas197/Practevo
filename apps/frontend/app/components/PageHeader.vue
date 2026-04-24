@@ -6,8 +6,7 @@
 
 	const props = withDefaults(defineProps<Props>(), {
 		title: "Good morning, Alex 👋",
-		description:
-			"Ready to hit your flow state? You've got 3 active plans today.",
+		description: "Ready to hit your flow state?",
 	});
 </script>
 
