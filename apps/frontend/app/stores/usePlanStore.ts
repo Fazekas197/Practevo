@@ -13,11 +13,19 @@ export const usePlanStore = defineStore("plan", () => {
 		return newPlan;
 	};
 
+	const deletePlan = (id: number) => {
+		plans.value = plans.value.filter((p) => p.id !== id);
+		// must also delete all associated journals
+	};
+
 	const addObjective = (id: number, content: string) => {
 		const plan = getPlanById(id);
 		if (plan) {
 			if (!plan.objectives) plan.objectives = [];
-			const maxId = plan.objectives.reduce((max, obj) => Math.max(max, obj.id), 0);
+			const maxId = plan.objectives.reduce(
+				(max, obj) => Math.max(max, obj.id),
+				0,
+			);
 			plan.objectives.push({
 				id: maxId + 1,
 				content,
@@ -30,7 +38,9 @@ export const usePlanStore = defineStore("plan", () => {
 	const removeObjective = (planId: number, objectiveId: number) => {
 		const plan = getPlanById(planId);
 		if (plan && plan.objectives) {
-			plan.objectives = plan.objectives.filter((obj) => obj.id !== objectiveId);
+			plan.objectives = plan.objectives.filter(
+				(obj) => obj.id !== objectiveId,
+			);
 		}
 	};
 
@@ -44,5 +54,6 @@ export const usePlanStore = defineStore("plan", () => {
 		getPlanById,
 		addObjective,
 		removeObjective,
+		deletePlan,
 	};
 });

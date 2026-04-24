@@ -4,6 +4,7 @@
 	const plansStore = usePlanStore();
 	const journalStore = useJournalStore();
 
+	const open = ref(false);
 	const route = useRoute();
 	const router = useRouter();
 	const planId = parseInt(route.params.id as string);
@@ -124,6 +125,41 @@
 					</div>
 				</div>
 			</div>
+		</div>
+
+		<!-- Buttons -->
+		<div class="space-x-4 space-y-2 md:space-y-0 md:flex">
+			<UModal
+				v-model:open="open"
+				close-icon="i-lucide-x"
+				title="Delete exercise"
+			>
+				<UButton
+					color="error"
+					class="lg:w-fit px-15"
+					icon="i-lucide:trash-2"
+					>Delete</UButton
+				>
+				<template #body>
+					<div class="text-center">
+						<h2>Are you sure you want to delete this exercise?</h2>
+						<h3 class="text-text-grey">
+							This action can't be undone.
+						</h3>
+					</div>
+					<div class="flex items-center gap-4 mt-8">
+						<UButton label="Cancel" @click="open = false" />
+						<UButton
+							label="Delete"
+							color="error"
+							@click="
+								plansStore.deletePlan(planId);
+								navigateTo('/plans');
+							"
+						/>
+					</div>
+				</template>
+			</UModal>
 		</div>
 	</div>
 </template>
