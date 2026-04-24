@@ -16,12 +16,21 @@ export const usePlanStore = defineStore("plan", () => {
 	const addObjective = (id: number, content: string) => {
 		const plan = getPlanById(id);
 		if (plan) {
-			plan.objectives?.push({
-				id: plan.objectives?.length + 1,
+			if (!plan.objectives) plan.objectives = [];
+			const maxId = plan.objectives.reduce((max, obj) => Math.max(max, obj.id), 0);
+			plan.objectives.push({
+				id: maxId + 1,
 				content,
 				is_completed: false,
 				created_at: formatDate(new Date()),
 			});
+		}
+	};
+
+	const removeObjective = (planId: number, objectiveId: number) => {
+		const plan = getPlanById(planId);
+		if (plan && plan.objectives) {
+			plan.objectives = plan.objectives.filter((obj) => obj.id !== objectiveId);
 		}
 	};
 
@@ -34,5 +43,6 @@ export const usePlanStore = defineStore("plan", () => {
 		addPlan,
 		getPlanById,
 		addObjective,
+		removeObjective,
 	};
 });

@@ -91,15 +91,22 @@
 			<div class="space-y-2 lg:space-y-6">
 				<h2>Your Goals</h2>
 
-				<div class="space-y-2 lg:space-y-3 pt-1">
+				<div class="space-y-2 lg:space-y-3 pt-1 w-fit">
 					<div
 						v-for="(goal, index) in plan?.objectives"
 						:key="index"
-						class="flex items-center gap-3"
+						class="flex items-center justify-between w-full gap-2"
 					>
 						<UCheckbox
 							v-model="goal.is_completed"
 							:label="goal.content"
+						/>
+						<UButton
+							icon="i-lucide-x"
+							color="neutral"
+							variant="ghost"
+							class="text-text-grey hover:text-error hover:bg-error/10 size-9 place-self-start"
+							@click="plansStore.removeObjective(planId, goal.id)"
 						/>
 					</div>
 
