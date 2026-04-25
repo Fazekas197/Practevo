@@ -13,10 +13,7 @@ export const usePlanStore = defineStore("plan", () => {
 		return newPlan;
 	};
 
-	const updatePlan = (
-		id: number,
-		data: Omit<Plan, "id" | "created_at">,
-	) => {
+	const updatePlan = (id: number, data: Omit<Plan, "id" | "created_at">) => {
 		const index = plans.value.findIndex((p) => p.id === id);
 		const existing = plans.value[index];
 		if (!existing) return;
