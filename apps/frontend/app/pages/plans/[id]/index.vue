@@ -154,7 +154,7 @@
 				>
 				<template #body>
 					<div class="text-center">
-						<h2>Are you sure you want to delete this exercise?</h2>
+						<h2>Are you sure you want to delete this plan?</h2>
 						<h3 class="text-text-grey">
 							This action can't be undone.
 						</h3>
