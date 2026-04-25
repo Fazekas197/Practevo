@@ -24,18 +24,21 @@
 	const toCalendarDate = (dateStr?: string) => {
 		if (!dateStr) return undefined;
 		const d = new Date(dateStr);
-		return new CalendarDate(
-			d.getFullYear(),
-			d.getMonth() + 1,
-			d.getDate(),
-		);
+		return new CalendarDate(d.getFullYear(), d.getMonth() + 1, d.getDate());
 	};
+
+	const today = new Date();
+	const defaultDate = new CalendarDate(
+		today.getFullYear(),
+		today.getMonth() + 1,
+		today.getDate(),
+	);
 
 	const state = reactive<PlanFormState>({
 		instrument: props.plan?.instrument ?? undefined,
 		categories: props.plan?.study_areas ?? [],
-		startDate: toCalendarDate(props.plan?.start_date) ?? new CalendarDate(2026, 11, 19),
-		endDate: toCalendarDate(props.plan?.end_date) ?? new CalendarDate(2026, 11, 12),
+		startDate: toCalendarDate(props.plan?.start_date) ?? defaultDate,
+		endDate: toCalendarDate(props.plan?.end_date) ?? defaultDate,
 		objectives: props.plan?.objectives?.length
 			? props.plan.objectives.map((o) => ({
 					content: o.content,
@@ -62,6 +65,8 @@
 		},
 	);
 
+	const toast = useToast();
+
 	const addObjective = () => {
 		state.objectives.push({
 			content: "",
@@ -74,6 +79,46 @@
 	};
 
 	const onSubmit = () => {
+		if (!state.instrument) {
+			toast.add({
+				title: "Missing instrument",
+				description: "Select an instrument before saving.",
+				color: "error",
+				icon: "i-lucide-alert-circle",
+			});
+			return;
+		}
+		if (state.categories.length === 0) {
+			toast.add({
+				title: "Missing categories",
+				description: "Select at least one category before saving.",
+				color: "error",
+				icon: "i-lucide-alert-circle",
+			});
+			return;
+		}
+		if (state.endDate.compare(state.startDate) < 0) {
+			toast.add({
+				title: "Invalid dates",
+				description: "End date cannot be before start date.",
+				color: "error",
+				icon: "i-lucide-alert-circle",
+			});
+			return;
+		}
+		if (
+			state.objectives.length === 0 ||
+			state.objectives.some((o) => !o.content.trim())
+		) {
+			toast.add({
+				title: "Invalid objectives",
+				description:
+					"Add at least one objective and make sure none are empty.",
+				color: "error",
+				icon: "i-lucide-alert-circle",
+			});
+			return;
+		}
 		emit("submit", state);
 	};
 </script>

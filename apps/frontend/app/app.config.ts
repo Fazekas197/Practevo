@@ -78,5 +78,12 @@ export default defineAppConfig({
 				},
 			},
 		},
+		toast: {
+			slots: {
+				title: "lg:text-base text-text",
+				description: "lg:text-base text-text-grey",
+				icon: "lg:size-6",
+			},
+		},
 	},
 });
