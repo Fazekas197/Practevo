@@ -7,7 +7,7 @@
 			bpm?: number;
 			description?: string;
 			notes?: string;
-			to: string | object;
+			to?: string | object | null;
 		}>(),
 		{
 			type: "Theory",
@@ -26,17 +26,16 @@
 		<!-- TOP SECTION -->
 		<div class="space-y-2">
 			<div class="flex justify-between">
-				<NuxtLink :to="to">
+				<component :is="to ? 'NuxtLink' : 'div'" :to="to ?? undefined">
 					<div class="flex items-center gap-x-2">
-						<h3>
-							{{ title }}
-						</h3>
+						<h3>{{ title }}</h3>
 						<UIcon
+							v-if="to"
 							name="i-lucide-arrow-right"
 							class="size-4 my-auto"
 						/>
 					</div>
-				</NuxtLink>
+				</component>
 				<UButton
 					variant="ghost"
 					icon="i-lucide-trash-2"

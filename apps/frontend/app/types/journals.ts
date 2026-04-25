@@ -9,7 +9,9 @@ export interface Journal extends BaseEntity {
 }
 
 export interface JournalExercise extends BaseEntity {
-	exercise: Exercise;
+	exercise?: Exercise;
+	custom_name?: string;
+	custom_description?: string;
 	bpm?: number;
 	notes?: string;
 	study_time: number;

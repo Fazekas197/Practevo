@@ -15,8 +15,15 @@
 
 	const isModalOpen = ref(false);
 
+	const isCustomEntry = computed(() => {
+		const type = journal.value?.journal_type;
+		return type === "Application" || type === "Creativity";
+	});
+
 	const state = reactive({
 		exercise: undefined as Exercise | undefined,
+		custom_name: "",
+		custom_description: "",
 		duration: 1,
 		bpm: 0,
 		notes: "",
@@ -24,6 +31,8 @@
 
 	const resetState = () => {
 		state.exercise = undefined;
+		state.custom_name = "";
+		state.custom_description = "";
 		state.duration = 0;
 		state.bpm = 0;
 		state.notes = "";
@@ -32,14 +41,26 @@
 	const toast = useToast();
 
 	const onSubmit = () => {
-		if (!state.exercise) {
-			toast.add({
-				title: "Missing exercise",
-				description: "Choose an exercise before adding.",
-				color: "error",
-				icon: "i-lucide-alert-circle",
-			});
-			return;
+		if (isCustomEntry.value) {
+			if (!state.custom_name.trim()) {
+				toast.add({
+					title: "Missing entry name",
+					description: "Enter a name for the entry.",
+					color: "error",
+					icon: "i-lucide-alert-circle",
+				});
+				return;
+			}
+		} else {
+			if (!state.exercise) {
+				toast.add({
+					title: "Missing exercise",
+					description: "Choose an exercise before adding.",
+					color: "error",
+					icon: "i-lucide-alert-circle",
+				});
+				return;
+			}
 		}
 		if (!state.duration || state.duration <= 0) {
 			toast.add({
@@ -53,7 +74,12 @@
 		journalStore.addJournalExercise(
 			parseInt(route.params.journalId as string),
 			{
-				exercise: state.exercise!,
+				...(isCustomEntry.value
+					? {
+							custom_name: state.custom_name,
+							custom_description: state.custom_description,
+						}
+					: { exercise: state.exercise! }),
 				notes: state.notes,
 				study_time: state.duration,
 				bpm: state.bpm,
@@ -66,6 +92,22 @@
 	const reversedExercises = computed(() => {
 		return [...(journal.value?.journal_exercises ?? [])].reverse();
 	});
+
+	const displayEntries = computed(() =>
+		reversedExercises.value.map((entry) => ({
+			title: entry.exercise?.name ?? entry.custom_name ?? "Untitled",
+			description:
+				entry.exercise?.description ??
+				entry.custom_description ??
+				"No description",
+			type: entry.exercise?.study_area?.name ?? "Custom Entry",
+			to: entry.exercise?.id ? getExerciseRoute(entry.exercise.id) : null,
+			duration: entry.study_time,
+			bpm: entry.bpm,
+			notes: entry.notes,
+			id: entry.id,
+		})),
+	);
 </script>
 
 <template>
@@ -116,7 +158,39 @@
 							@submit="onSubmit"
 							class="space-y-5 lg:space-y-6"
 						>
+							<!-- Custom entry fields for Application/Creativity -->
+							<template v-if="isCustomEntry">
+								<UFormField
+									name="custom_name"
+									class="w-full"
+									label="Entry Name"
+								>
+									<UInput
+										v-model="state.custom_name"
+										placeholder="e.g. Improvisation over jazz standards"
+										class="w-full"
+										:ui="{ base: 'bg-bg-tertiary!' }"
+									/>
+								</UFormField>
+
+								<UFormField
+									name="custom_description"
+									class="w-full"
+									label="Description"
+								>
+									<UTextarea
+										v-model="state.custom_description"
+										autoresize
+										placeholder="Describe what you worked on..."
+										class="w-full"
+										:ui="{ base: 'bg-bg-tertiary!' }"
+									/>
+								</UFormField>
+							</template>
+
+							<!-- Exercise select for other journal types -->
 							<UFormField
+								v-else
 								name="exercise"
 								class="w-full md:flex-2"
 								label="Exercise"
@@ -157,9 +231,9 @@
 							</div>
 
 							<UFormField
-								name="description"
+								name="notes"
 								class="w-full"
-								label="Description"
+								label="Notes"
 							>
 								<UTextarea
 									v-model="state.notes"
@@ -181,19 +255,13 @@
 
 			<div class="space-y-4 lg:space-y-6 max-w-4xl">
 				<ExerciseJournalCard
-					v-for="(exercise, index) in reversedExercises"
-					:key="exercise.id"
-					:title="exercise.exercise.name"
-					:type="exercise.exercise.study_area.name"
-					:description="exercise.exercise.description"
-					:duration="exercise.study_time"
-					:bpm="exercise.bpm"
-					:notes="exercise.notes"
-					:to="getExerciseRoute(exercise.exercise.id)"
+					v-for="(entry, index) in displayEntries"
+					:key="entry.id"
+					v-bind="entry"
 					@remove="
 						journalStore.removeJournalExercise(
 							parseInt(route.params.journalId as string),
-							exercise.id,
+							entry.id,
 						)
 					"
 				/>
