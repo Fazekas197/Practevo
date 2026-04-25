@@ -13,6 +13,24 @@ export const usePlanStore = defineStore("plan", () => {
 		return newPlan;
 	};
 
+	const updatePlan = (
+		id: number,
+		data: Omit<Plan, "id" | "created_at">,
+	) => {
+		const index = plans.value.findIndex((p) => p.id === id);
+		const existing = plans.value[index];
+		if (!existing) return;
+
+		plans.value[index] = {
+			...existing,
+			...data,
+			id: existing.id,
+			created_at: existing.created_at,
+		};
+
+		return plans.value[index];
+	};
+
 	const deletePlan = (id: number) => {
 		const journalStore = useJournalStore();
 		plans.value = plans.value.filter((p) => p.id !== id);
@@ -52,6 +70,7 @@ export const usePlanStore = defineStore("plan", () => {
 	return {
 		plans,
 		addPlan,
+		updatePlan,
 		getPlanById,
 		addObjective,
 		removeObjective,

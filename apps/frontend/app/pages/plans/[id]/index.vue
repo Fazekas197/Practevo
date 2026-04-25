@@ -138,6 +138,7 @@
 				color="primary"
 				class="lg:w-fit px-15"
 				icon="i-lucide:pen-line"
+				:to="`/plans/${planId}/edit`"
 				>Edit</UButton
 			>
 			<UModal
