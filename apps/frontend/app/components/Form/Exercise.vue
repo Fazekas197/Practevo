@@ -120,7 +120,49 @@
 		}
 	};
 
+	const toast = useToast();
+
 	const onSubmit = () => {
+		if (!state.name.trim()) {
+			toast.add({
+				title: "Missing name",
+				description: "Enter a name for the exercise.",
+				color: "error",
+				icon: "i-lucide-alert-circle",
+			});
+			return;
+		}
+		if (!state.studyArea) {
+			toast.add({
+				title: "Missing category",
+				description: "Select a category before saving.",
+				color: "error",
+				icon: "i-lucide-alert-circle",
+			});
+			return;
+		}
+		if (!state.description.trim()) {
+			toast.add({
+				title: "Missing description",
+				description: "Add a description for the exercise.",
+				color: "error",
+				icon: "i-lucide-alert-circle",
+			});
+			return;
+		}
+		if (
+			state.steps.length === 0 ||
+			state.steps.some((s) => !s.content.trim())
+		) {
+			toast.add({
+				title: "Invalid steps",
+				description:
+					"Add at least one step and make sure none are empty.",
+				color: "error",
+				icon: "i-lucide-alert-circle",
+			});
+			return;
+		}
 		emit("submit", state);
 	};
 </script>
