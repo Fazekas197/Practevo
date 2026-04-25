@@ -17,7 +17,7 @@
 
 	const state = reactive({
 		exercise: undefined as Exercise | undefined,
-		duration: 0,
+		duration: 1,
 		bpm: 0,
 		notes: "",
 	});
@@ -29,7 +29,27 @@
 		state.notes = "";
 	};
 
+	const toast = useToast();
+
 	const onSubmit = () => {
+		if (!state.exercise) {
+			toast.add({
+				title: "Missing exercise",
+				description: "Choose an exercise before adding.",
+				color: "error",
+				icon: "i-lucide-alert-circle",
+			});
+			return;
+		}
+		if (!state.duration || state.duration <= 0) {
+			toast.add({
+				title: "Invalid duration",
+				description: "Duration must be greater than 0.",
+				color: "error",
+				icon: "i-lucide-alert-circle",
+			});
+			return;
+		}
 		journalStore.addJournalExercise(
 			parseInt(route.params.journalId as string),
 			{
@@ -118,6 +138,7 @@
 									label="DURATION (MIN)"
 								>
 									<UInputNumber
+										:min="1"
 										v-model="state.duration"
 										class="w-full"
 									/>
