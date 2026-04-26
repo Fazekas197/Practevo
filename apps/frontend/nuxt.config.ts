@@ -10,7 +10,7 @@ export default defineNuxtConfig({
 	supabase: {
 		redirectOptions: {
 			login: "/auth", // Send unauthenticated users here
-			callback: "/confirm", // Supabase OAuth callback route
+			callback: "/auth/confirm", // Supabase OAuth callback route
 			exclude: ["/auth", "/auth/*"], // DO NOT redirect if they are already on the auth pages!
 		},
 	},
