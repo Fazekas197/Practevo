@@ -144,7 +144,7 @@
 			<UModal
 				v-model:open="open"
 				close-icon="i-lucide-x"
-				title="Delete exercise"
+				title="Delete plan"
 			>
 				<UButton
 					color="error"
