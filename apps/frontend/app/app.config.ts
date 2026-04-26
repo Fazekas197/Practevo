@@ -85,5 +85,10 @@ export default defineAppConfig({
 				icon: "lg:size-6",
 			},
 		},
+		authForm: {
+			slots: {
+				title: "text-text",
+			},
+		},
 	},
 });
