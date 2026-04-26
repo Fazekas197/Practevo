@@ -7,14 +7,6 @@ export default defineNuxtConfig({
 	srcDir: "app",
 	devtools: { enabled: true },
 	modules: ["@nuxt/ui", "@pinia/nuxt", "@nuxtjs/supabase"],
-	build: {
-		transpile: ["@internationalized/date"],
-	},
-	vite: {
-		ssr: {
-			noExternal: ["vue", "vue-router", "@vue/runtime-core", "@vue/reactivity", "@vue/shared"],
-		},
-	},
 	supabase: {
 		redirectOptions: {
 			login: "/auth", // Send unauthenticated users here
@@ -25,5 +17,16 @@ export default defineNuxtConfig({
 	css: ["~/assets/css/main.css"],
 	ui: {
 		colorMode: false,
+	},
+	vite: {
+		ssr: {
+			noExternal: [
+				"vue",
+				"vue-router",
+				"@vue/runtime-core",
+				"@vue/reactivity",
+				"@vue/shared",
+			],
+		},
 	},
 });
