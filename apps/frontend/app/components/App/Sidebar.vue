@@ -1,5 +1,11 @@
 <script setup lang="ts">
 	const { items } = useNavItems();
+	const supabase = useSupabaseClient();
+
+	async function handleLogout() {
+		await supabase.auth.signOut();
+		navigateTo("/auth");
+	}
 </script>
 
 <template>
@@ -25,24 +31,39 @@
 		</template>
 
 		<template #footer>
-			<div
-				class="flex items-center gap-x-3 p-3 rounded-2xl my-6 w-full bg-bg-tertiary/30"
-			>
-				<UAvatar
-					icon="i-lucide-user"
-					class="bg-bg-tertiary"
-					size="xl"
-				/>
-				<div class="flex-1 min-w-0">
-					<p class="text-base font-bold text-text truncate">
-						Alex Rivers
-					</p>
+			<UPopover>
+				<div
+					class="flex items-center gap-x-3 p-3 rounded-2xl my-6 w-full bg-bg-tertiary/30"
+				>
+					<UAvatar
+						icon="i-lucide-user"
+						class="bg-bg-tertiary"
+						size="xl"
+					/>
+					<div class="flex-1 min-w-0">
+						<p class="text-base font-bold text-text truncate">
+							Alex Rivers
+						</p>
+					</div>
+					<UIcon
+						name="i-lucide-settings"
+						class="size-5 text-text-grey hover:text-text cursor-pointer transition-colors"
+					/>
 				</div>
-				<UIcon
-					name="i-lucide-settings"
-					class="size-5 text-text-grey hover:text-text cursor-pointer transition-colors"
-				/>
-			</div>
+
+				<template #content>
+					<div class="p-1 w-full min-w-48">
+						<UButton
+							color="error"
+							variant="ghost"
+							icon="i-lucide-log-out"
+							label="Log out"
+							class="w-full justify-start"
+							@click="handleLogout"
+						/>
+					</div>
+				</template>
+			</UPopover>
 		</template>
 	</UDashboardSidebar>
 </template>
