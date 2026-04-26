@@ -13,6 +13,7 @@
 		"@internationalized/date": "^3.12.1",
 		"@nuxt/ui": "^4.6.1",
 		"@pinia/nuxt": "0.11.3",
+		"cookie-es": "^3.1.1",
 		"nuxt": "^4.4.2",
 		"pinia": "^3.0.3",
 		"tailwindcss": "^4.2.2",
@@ -21,6 +22,8 @@
 		"zod": "^4.3.6"
 	},
 	"devDependencies": {
+		"@iconify-json/lucide": "^1.2.103",
+		"@iconify-json/simple-icons": "^1.2.79",
 		"@nuxtjs/supabase": "^2.0.6"
 	}
 }

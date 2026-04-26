@@ -21,7 +21,13 @@ export default defineNuxtConfig({
 	build: {
 		transpile: ["@internationalized/date"],
 	},
+	alias: {
+		cookie: "cookie-es",
+	},
 	nitro: {
+		alias: {
+			cookie: "cookie-es",
+		},
 		externals: {
 			inline: [
 				"vue",
