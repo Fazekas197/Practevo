@@ -23,7 +23,14 @@ export default defineNuxtConfig({
 	},
 	nitro: {
 		externals: {
-			inline: ["vue", "vue-router", "@vue/runtime-core", "@vue/reactivity", "@vue/shared", "pinia"],
+			inline: [
+				"vue",
+				"vue-router",
+				"@vue/runtime-core",
+				"@vue/reactivity",
+				"@vue/shared",
+				"pinia",
+			],
 		},
 	},
 	vite: {
@@ -31,7 +38,14 @@ export default defineNuxtConfig({
 			include: ["vue", "vue-router", "pinia"],
 		},
 		ssr: {
-			noExternal: ["vue", "vue-router", "@vue/runtime-core", "@vue/reactivity", "@vue/shared", "pinia"],
+			noExternal: [
+				"vue",
+				"vue-router",
+				"@vue/runtime-core",
+				"@vue/reactivity",
+				"@vue/shared",
+				"pinia",
+			],
 		},
 	},
 });
