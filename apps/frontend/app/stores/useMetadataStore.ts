@@ -1,19 +1,38 @@
 import type { Instrument, StudyArea } from "~/types/common";
 
 export const useMetadataStore = defineStore("metadata", () => {
-	const instruments = ref<Instrument[]>([
-		{ id: 1, name: "Guitar" },
-		{ id: 2, name: "Piano" },
-		{ id: 3, name: "Drums" },
-		{ id: 4, name: "Bass" },
-	]);
+	const supabase = useSupabaseClient();
 
-	const studyAreas = ref<StudyArea[]>([
-		{ id: 1, name: "Technique" },
-		{ id: 2, name: "Rhythm" },
-		{ id: 3, name: "Theory" },
-		{ id: 4, name: "Fretboard Knowledge" },
-	]);
+	const instruments = ref<Instrument[]>([]);
+	const studyAreas = ref<StudyArea[]>([]);
+
+	const fetchMetadata = async () => {
+		if (instruments.value.length > 0 && studyAreas.value.length > 0) return;
+
+		const { data, error } = await useAsyncData("app-metadata", async () => {
+			const [instRes, areasRes] = await Promise.all([
+				supabase.from("instruments").select("id, name"),
+				supabase.from("study_areas").select("id, name"),
+			]);
+
+			if (instRes.error) throw instRes.error;
+			if (areasRes.error) throw areasRes.error;
+
+			return {
+				instruments: instRes.data as Instrument[],
+				studyAreas: areasRes.data as StudyArea[],
+			};
+		});
+
+		if (data.value) {
+			instruments.value = data.value.instruments;
+			studyAreas.value = data.value.studyAreas;
+		}
+
+		if (error.value) {
+			console.error("Failed to fetch metadata:", error.value);
+		}
+	};
 
 	const getInstrumentName = computed(() => {
 		return (id: number) =>
@@ -31,5 +50,6 @@ export const useMetadataStore = defineStore("metadata", () => {
 		studyAreas,
 		getInstrumentName,
 		getStudyAreaName,
+		fetchMetadata,
 	};
 });
