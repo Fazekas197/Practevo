@@ -7,13 +7,25 @@ export default defineNuxtConfig({
 	srcDir: "app",
 	devtools: { enabled: true },
 	modules: ["@nuxt/ui", "@pinia/nuxt"],
+	runtimeConfig: {
+		public: {
+			supabaseUrl: process.env.SUPABASE_URL,
+			supabaseKey: process.env.SUPABASE_KEY,
+		},
+	},
 	css: ["~/assets/css/main.css"],
 	ui: {
 		colorMode: false,
 	},
 	vite: {
 		ssr: {
-			noExternal: ["vue", "vue-router", "@vue/runtime-core", "@vue/reactivity", "@vue/shared"],
+			noExternal: [
+				"vue",
+				"vue-router",
+				"@vue/runtime-core",
+				"@vue/reactivity",
+				"@vue/shared",
+			],
 		},
 	},
 });
