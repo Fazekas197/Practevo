@@ -6,13 +6,7 @@ export default defineNuxtConfig({
 	},
 	srcDir: "app",
 	devtools: { enabled: true },
-	modules: ["@nuxt/ui", "@pinia/nuxt"],
-	runtimeConfig: {
-		public: {
-			supabaseUrl: process.env.SUPABASE_URL,
-			supabaseKey: process.env.SUPABASE_KEY,
-		},
-	},
+	modules: ["@nuxt/ui", "@pinia/nuxt", "@nuxtjs/supabase"],
 	css: ["~/assets/css/main.css"],
 	ui: {
 		colorMode: false,

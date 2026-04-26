@@ -2,6 +2,8 @@
 	import * as z from "zod";
 	import type { FormSubmitEvent, AuthFormField, ButtonProps } from "@nuxt/ui";
 
+	const supabase = useSupabaseClient();
+
 	definePageMeta({
 		layout: "auth",
 	});
@@ -17,11 +19,23 @@
 			label: "Google",
 			icon: "i-simple-icons-google",
 			variant: "soft",
-			onClick: () => {
-				toast.add({
-					title: "Google",
-					description: "Login with Google",
+			onClick: async () => {
+				const { error } = await supabase.auth.signInWithOAuth({
+					provider: "google",
+					options: {
+						// Redirect the user back to your app after Google auth
+						// You can change this to `${window.location.origin}/dashboard` etc.
+						redirectTo: window.location.origin,
+					},
 				});
+
+				// Supabase redirects the page on success, so we only need to handle errors
+				if (error) {
+					toast.add({
+						title: "Authentication Failed",
+						description: error.message,
+					});
+				}
 			},
 		},
 	];
