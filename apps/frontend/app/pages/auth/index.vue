@@ -24,17 +24,6 @@
 				});
 			},
 		},
-		{
-			label: "Facebook",
-			icon: "i-simple-icons-facebook",
-			variant: "soft",
-			onClick: () => {
-				toast.add({
-					title: "Facebook",
-					description: "Login with Facebook",
-				});
-			},
-		},
 	];
 
 	// Login fields
