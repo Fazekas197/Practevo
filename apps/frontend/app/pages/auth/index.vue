@@ -23,9 +23,8 @@
 				const { error } = await supabase.auth.signInWithOAuth({
 					provider: "google",
 					options: {
-						// Redirect the user back to your app after Google auth
-						// You can change this to `${window.location.origin}/dashboard` etc.
-						redirectTo: window.location.origin,
+						// Redirect the user to /confirm to process the auth token before redirecting to the app
+						redirectTo: `${window.location.origin}/auth/confirm`,
 					},
 				});
 
@@ -137,12 +136,45 @@
 		isRegister.value ? "Get Started" : "Log In",
 	);
 
-	function onSubmit(payload: FormSubmitEvent<any>) {
-		console.log("Submitted", payload.data);
-		toast.add({
-			title: isRegister.value ? "Account Created" : "Logged In",
-			description: `Welcome, ${payload.data.email}!`,
-		});
+	async function onSubmit(payload: FormSubmitEvent<any>) {
+		const { email, password } = payload.data;
+		let authError = null;
+
+		if (isRegister.value) {
+			const { error } = await supabase.auth.signUp({
+				email,
+				password,
+				options: {
+					emailRedirectTo: `${window.location.origin}/auth/confirm`,
+				},
+			});
+			authError = error;
+		} else {
+			const { error } = await supabase.auth.signInWithPassword({
+				email,
+				password,
+			});
+			authError = error;
+		}
+
+		if (authError) {
+			toast.add({
+				title: isRegister.value
+					? "Registration Failed"
+					: "Login Failed",
+				description: authError.message,
+			});
+		} else {
+			toast.add({
+				title: isRegister.value ? "Account Created" : "Logged In",
+				description: isRegister.value
+					? "Check your email for the confirmation link!"
+					: "Welcome back!",
+			});
+			if (!isRegister.value) {
+				navigateTo("/");
+			}
+		}
 	}
 
 	function toggleMode() {

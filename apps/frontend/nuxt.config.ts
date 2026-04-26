@@ -7,19 +7,15 @@ export default defineNuxtConfig({
 	srcDir: "app",
 	devtools: { enabled: true },
 	modules: ["@nuxt/ui", "@pinia/nuxt", "@nuxtjs/supabase"],
+	supabase: {
+		redirectOptions: {
+			login: "/auth", // Send unauthenticated users here
+			callback: "/confirm", // Supabase OAuth callback route
+			exclude: ["/auth", "/auth/*"], // DO NOT redirect if they are already on the auth pages!
+		},
+	},
 	css: ["~/assets/css/main.css"],
 	ui: {
 		colorMode: false,
-	},
-	vite: {
-		ssr: {
-			noExternal: [
-				"vue",
-				"vue-router",
-				"@vue/runtime-core",
-				"@vue/reactivity",
-				"@vue/shared",
-			],
-		},
 	},
 });
