@@ -18,15 +18,20 @@ export default defineNuxtConfig({
 	ui: {
 		colorMode: false,
 	},
+	build: {
+		transpile: ["@internationalized/date"],
+	},
+	nitro: {
+		externals: {
+			inline: ["vue", "vue-router", "@vue/runtime-core", "@vue/reactivity", "@vue/shared", "pinia"],
+		},
+	},
 	vite: {
+		optimizeDeps: {
+			include: ["vue", "vue-router", "pinia"],
+		},
 		ssr: {
-			noExternal: [
-				"vue",
-				"vue-router",
-				"@vue/runtime-core",
-				"@vue/reactivity",
-				"@vue/shared",
-			],
+			noExternal: ["vue", "vue-router", "@vue/runtime-core", "@vue/reactivity", "@vue/shared", "pinia"],
 		},
 	},
 });
