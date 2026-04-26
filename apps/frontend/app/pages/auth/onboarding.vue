@@ -1,1 +1,123 @@
-<template></template>
+<script lang="ts" setup>
+	import { z } from "zod";
+	import type { FormSubmitEvent } from "@nuxt/ui";
+
+	const toast = useToast();
+	const metadataStore = useMetadataStore();
+
+	definePageMeta({
+		layout: "auth",
+	});
+
+	const state = reactive({
+		firstName: "",
+		lastName: "",
+		practiceHours: 1,
+		instruments: [],
+		newsletter: false,
+		terms: false,
+	});
+
+	const schema = z.object({
+		firstName: z.string().min(1, "First name is required"),
+		lastName: z.string().min(1, "Last name is required"),
+		practiceHours: z.number().min(1, "Practice hours cannot be negative"),
+		instruments: z.array(z.any()).min(1, "Select at least one instrument"),
+		newsletter: z.boolean(),
+		terms: z.boolean().refine((val) => val === true, {
+			message: "You must agree to the Terms and Conditions",
+		}),
+	});
+
+	type Schema = z.output<typeof schema>;
+
+	function onSubmit(event: FormSubmitEvent<Schema>) {
+		console.log("Submitted onboarding form:", event.data);
+		toast.add({
+			title: "Onboarding Successful",
+			description: `Welcome, ${event.data.firstName}!`,
+		});
+	}
+</script>
+
+<template>
+	<div class="flex flex-col items-center justify-center gap-4 p-4 w-full">
+		<UPageCard class="w-full max-w-lg">
+			<div class="mb-6 text-center">
+				<h1 class="text-2xl font-bold">Complete your profile</h1>
+				<p class="text-gray-500 mt-1">Tell us a bit about yourself.</p>
+			</div>
+
+			<UForm
+				:state="state"
+				:schema="schema"
+				@submit="onSubmit"
+				class="space-y-6"
+			>
+				<div class="flex flex-col md:flex-row gap-6">
+					<UFormField
+						name="firstName"
+						label="First Name"
+						class="flex-1"
+					>
+						<UInput
+							v-model="state.firstName"
+							placeholder="Enter your first name"
+							class="w-full"
+						/>
+					</UFormField>
+
+					<UFormField
+						name="lastName"
+						label="Last Name"
+						class="flex-1"
+					>
+						<UInput
+							v-model="state.lastName"
+							placeholder="Enter your last name"
+							class="w-full"
+						/>
+					</UFormField>
+				</div>
+
+				<UFormField name="practiceHours" label="Weekly Practice Hours">
+					<UInputNumber
+						v-model="state.practiceHours"
+						:min="1"
+						class="w-full"
+						:ui="{ base: 'bg-bg-secondary!' }"
+					/>
+				</UFormField>
+
+				<UFormField name="instruments" label="Instruments Played">
+					<USelectMenu
+						v-model="state.instruments"
+						:items="metadataStore.instruments"
+						label-key="name"
+						multiple
+						placeholder="Select instruments"
+						class="w-full"
+					/>
+				</UFormField>
+
+				<div class="space-y-2">
+					<UFormField name="newsletter">
+						<UCheckbox
+							v-model="state.newsletter"
+							label="I agree to receive newsletter and marketing emails"
+						/>
+					</UFormField>
+
+					<UFormField name="terms">
+						<UCheckbox
+							v-model="state.terms"
+							label="I agree to the Terms and Conditions"
+						/>
+					</UFormField>
+				</div>
+
+				<UButton type="submit" label="Complete Onboarding" block />
+			</UForm>
+		</UPageCard>
+	</div>
+</template>
