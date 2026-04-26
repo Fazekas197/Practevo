@@ -6,6 +6,17 @@
 
 	definePageMeta({
 		layout: "auth",
+		middleware: [
+			function () {
+				// Get the current user state
+				const user = useSupabaseUser();
+
+				// If a user exists, redirect them away from the auth page
+				if (user.value) {
+					return navigateTo("/"); // Change "/" to your actual logged-in route (e.g., "/dashboard")
+				}
+			},
+		],
 	});
 
 	const toast = useToast();
