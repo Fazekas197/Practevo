@@ -300,3 +300,37 @@ workbox-*.js
 # Wrangler (Cloudflare Workers)
 .wrangler/
 .dev.vars
+
+
+# ============================================================================
+# .NET / C# / BACKEND
+# ============================================================================
+
+# Build and Publish outputs
+[Bb]in/
+[Oo]bj/
+out/
+
+# Visual Studio / IDE specific files
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+
+# Local configuration & Secrets
+# Note: It's best practice to use .NET User Secrets for real passwords,
+# but if you use these files for local overrides, ignore them.
+appsettings.Local.json
+*secret*.json
+
+# .NET Test results
+[Tt]est[Rr]esults/
+*.coverage
+*.coveragexml
+*.trx
+
+# SQLite databases (if you ever use local SQLite for testing)
+*.db
+*.db-shm
+*.db-wal

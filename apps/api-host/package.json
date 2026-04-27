@@ -1,0 +1,6 @@
+{
+	"name": "@arete/api",
+	"scripts": {
+		"dev": "dotnet watch run"
+	}
+}
