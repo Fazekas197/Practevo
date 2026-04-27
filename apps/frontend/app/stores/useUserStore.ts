@@ -61,6 +61,59 @@ export const useUserStore = defineStore("user", () => {
 		}
 	};
 
+	const updateUserOnboarding = async (payload: {
+		first_name: string;
+		last_name: string;
+		disponibility: number;
+		marketing: boolean;
+		gdpr: boolean;
+		instruments: { id: number; name: string }[];
+	}) => {
+		const userId = authUser.value?.id || (authUser.value as any)?.sub;
+		if (!userId) return false;
+
+		// 1. Update profiles table
+		const { error: profileError } = await (supabase as any)
+			.from("profiles")
+			.update({
+				first_name: payload.first_name,
+				last_name: payload.last_name,
+				disponibility: payload.disponibility,
+				marketing: payload.marketing,
+				gdpr: payload.gdpr,
+				onboarded: true,
+			})
+			.eq("id", userId);
+
+		if (profileError) {
+			console.error("Error updating profile:", profileError);
+			return false;
+		}
+
+		// 2. Clear existing instruments to avoid duplicates, then insert new ones
+		await (supabase as any).from("user_instruments").delete().eq("user_id", userId);
+
+		if (payload.instruments.length > 0) {
+			const instrumentRows = payload.instruments.map((inst) => ({
+				user_id: userId,
+				instrument_id: inst.id,
+			}));
+
+			const { error: instrumentsError } = await (supabase as any)
+				.from("user_instruments")
+				.insert(instrumentRows);
+
+			if (instrumentsError) {
+				console.error("Error inserting instruments:", instrumentsError);
+				return false;
+			}
+		}
+
+		// 3. Re-fetch user to update the local state correctly
+		await fetchUser();
+		return true;
+	};
+
 	// Automatically sync the profile whenever the Supabase auth state changes
 	watch(
 		authUser,
@@ -78,5 +131,6 @@ export const useUserStore = defineStore("user", () => {
 		user,
 		authUser,
 		fetchUser,
+		updateUserOnboarding,
 	};
 });

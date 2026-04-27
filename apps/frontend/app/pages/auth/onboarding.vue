@@ -4,6 +4,7 @@
 
 	const toast = useToast();
 	const metadataStore = useMetadataStore();
+	const userStore = useUserStore();
 
 	definePageMeta({
 		layout: "auth",
@@ -31,12 +32,30 @@
 
 	type Schema = z.output<typeof schema>;
 
-	function onSubmit(event: FormSubmitEvent<Schema>) {
-		console.log("Submitted onboarding form:", event.data);
-		toast.add({
-			title: "Onboarding Successful",
-			description: `Welcome, ${event.data.firstName}!`,
+	async function onSubmit(event: FormSubmitEvent<Schema>) {
+		const success = await userStore.updateUserOnboarding({
+			first_name: event.data.firstName,
+			last_name: event.data.lastName,
+			disponibility: event.data.practiceHours,
+			marketing: event.data.newsletter,
+			gdpr: event.data.terms,
+			instruments: event.data.instruments,
 		});
+
+		if (success) {
+			toast.add({
+				title: "Onboarding Successful",
+				description: `Welcome, ${event.data.firstName}!`,
+			});
+			// Navigate to the dashboard. The middleware will also allow this now that onboarded is true.
+			navigateTo("/");
+		} else {
+			toast.add({
+				title: "Onboarding Failed",
+				description: "There was an error saving your profile. Please try again.",
+				color: "error",
+			});
+		}
 	}
 </script>
 
