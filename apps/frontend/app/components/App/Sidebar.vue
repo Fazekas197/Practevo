@@ -2,6 +2,8 @@
 	const { items } = useNavItems();
 	const supabase = useSupabaseClient();
 
+	const userStore = useUserStore();
+
 	async function handleLogout() {
 		await supabase.auth.signOut();
 		navigateTo("/auth");
@@ -42,7 +44,8 @@
 					/>
 					<div class="flex-1 min-w-0">
 						<p class="text-base font-bold text-text truncate">
-							Alex Rivers
+							{{ userStore.user?.first_name }}
+							{{ userStore.user?.last_name }}
 						</p>
 					</div>
 					<UIcon

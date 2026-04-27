@@ -3,11 +3,12 @@
 	const journalStore = useJournalStore();
 
 	const userStore = useUserStore();
+	const greeting = `Welcome, ${userStore.user?.first_name}!`;
 </script>
 
 <template>
 	<div class="space-y-7 lg:space-y-10">
-		<PageHeader />
+		<PageHeader :title="greeting" />
 
 		<div class="flex flex-col xl:flex-row gap-3 xl:gap-12 w-full">
 			<!-- Active Study Plans -->
