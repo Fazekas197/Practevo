@@ -1,6 +1,8 @@
 <script setup lang="ts">
 	const planStore = usePlanStore();
 	const journalStore = useJournalStore();
+
+	const userStore = useUserStore();
 </script>
 
 <template>
