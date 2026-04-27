@@ -21,9 +21,5 @@ public partial class Profile
 
     public DateTime CreatedAt { get; set; }
 
-    public virtual ICollection<Exercise> Exercises { get; set; } = new List<Exercise>();
-
-    public virtual ICollection<Plan> Plans { get; set; } = new List<Plan>();
-
     public virtual ICollection<UserInstrument> UserInstruments { get; set; } = new List<UserInstrument>();
 }

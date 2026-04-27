@@ -11,7 +11,5 @@ public partial class UserInstrument
 
     public long InstrumentId { get; set; }
 
-    public virtual Instrument Instrument { get; set; } = null!;
-
     public virtual Profile User { get; set; } = null!;
 }

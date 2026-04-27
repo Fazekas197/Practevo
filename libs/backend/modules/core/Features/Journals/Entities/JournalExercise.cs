@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
-namespace Backend.Modules.Core.Features.StudyPlans.Entities;
+namespace Backend.Modules.Core.Features.Journals.Entities;
 
 public partial class JournalExercise
 {

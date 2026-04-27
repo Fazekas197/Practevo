@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
-namespace Backend.Modules.Core._Staging;
+namespace Backend.Modules.Core.Features.Plans.Entities;
 
 public partial class Plan
 {
@@ -28,6 +28,4 @@ public partial class Plan
     public virtual ICollection<PlanArea> PlanAreas { get; set; } = new List<PlanArea>();
 
     public virtual PlanObjective? PlanObjective { get; set; }
-
-    public virtual Profile User { get; set; } = null!;
 }

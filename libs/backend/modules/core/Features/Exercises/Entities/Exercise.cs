@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Backend.Modules.Core.Exercises.Entities;
+namespace Backend.Modules.Core.Features.Exercises.Entities;
 
 public partial class Exercise
 {
@@ -26,6 +26,4 @@ public partial class Exercise
     public virtual ICollection<JournalExercise> JournalExercises { get; set; } = new List<JournalExercise>();
 
     public virtual StudyArea StudyArea { get; set; } = null!;
-
-    public virtual Profile User { get; set; } = null!;
 }

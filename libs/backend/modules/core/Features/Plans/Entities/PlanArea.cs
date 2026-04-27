@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
-namespace Backend.Modules.Core._Staging;
+namespace Backend.Modules.Core.Features.Plans.Entities;
 
 public partial class PlanArea
 {

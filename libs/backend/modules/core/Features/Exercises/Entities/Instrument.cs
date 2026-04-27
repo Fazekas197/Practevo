@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Backend.Modules.Core.Exercises.Entities;
+namespace Backend.Modules.Core.Features.Exercises.Entities;
 
 public partial class Instrument
 {
@@ -12,6 +12,4 @@ public partial class Instrument
     public DateTime CreatedAt { get; set; }
 
     public virtual ICollection<Plan> Plans { get; set; } = new List<Plan>();
-
-    public virtual ICollection<UserInstrument> UserInstruments { get; set; } = new List<UserInstrument>();
 }
