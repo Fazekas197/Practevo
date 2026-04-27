@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Backend.Modules.Core._Staging;
+namespace Backend.Modules.Core.Exercises.Entities;
 
 public partial class ExerciseTip
 {
