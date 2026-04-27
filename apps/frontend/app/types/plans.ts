@@ -1,4 +1,4 @@
-import type { BaseEntity, StudyArea, Instrument, PlanStatus } from "./common";
+import type { BaseEntity, StudyArea, Instrument } from "./common";
 
 export interface Plan extends BaseEntity {
 	start_date: string;
@@ -6,7 +6,7 @@ export interface Plan extends BaseEntity {
 	completion_date?: string;
 	study_areas: StudyArea[];
 	instrument: Instrument;
-	status: PlanStatus;
+	is_completed: boolean;
 	objectives?: PlanObjective[];
 }
 

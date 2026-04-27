@@ -29,7 +29,7 @@
 					<PlanCard
 						v-for="plan in planStore.plans
 							.slice(0, 2)
-							.filter((plan) => plan.status === 'active')"
+							.filter((plan) => !plan.is_completed)"
 						:key="plan.id"
 						class="snap-start shrink-0"
 						:title="plan.instrument.name"
@@ -42,7 +42,7 @@
 						:journalsCount="
 							journalStore.getJournalsByPlanId(plan.id).length
 						"
-						:is-completed="plan.status === 'completed'"
+						:is-completed="plan.is_completed"
 						:completation-date="plan.completion_date"
 						:to="getPlanRoute(plan.id)"
 					/>

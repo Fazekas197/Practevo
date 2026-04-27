@@ -10,8 +10,6 @@ export interface StudyArea {
 
 export type JournalType = "Core Concepts" | "Creativity" | "Application";
 
-export type PlanStatus = "active" | "completed";
-
 export interface BaseEntity {
 	id: number;
 	created_at: string;

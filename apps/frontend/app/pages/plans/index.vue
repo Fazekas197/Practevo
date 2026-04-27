@@ -3,10 +3,10 @@
 	const journalStore = useJournalStore();
 
 	const activePlans = computed(() =>
-		planStore.plans.filter((plan) => plan.status === "active"),
+		planStore.plans.filter((plan) => !plan.is_completed),
 	);
 	const completedPlans = computed(() =>
-		planStore.plans.filter((plan) => plan.status === "completed"),
+		planStore.plans.filter((plan) => plan.is_completed),
 	);
 </script>
 
@@ -46,7 +46,7 @@
 					:journalsCount="
 						journalStore.getJournalsByPlanId(plan.id).length
 					"
-					:is-completed="plan.status === 'completed'"
+					:is-completed="plan.is_completed"
 					:completation-date="plan.completion_date"
 					:to="getPlanRoute(plan.id)"
 				/>
@@ -75,7 +75,7 @@
 					"
 					:goalsTotal="plan.objectives?.length"
 					:journalsCount="0"
-					:is-completed="plan.status === 'completed'"
+					:is-completed="plan.is_completed"
 					:completation-date="plan.completion_date"
 					:to="getPlanRoute(plan.id)"
 				/>

@@ -10,7 +10,7 @@
 		const planData: Omit<Plan, "id" | "created_at"> = {
 			start_date: state.startDate?.toString() || "",
 			end_date: state.endDate?.toString() || "",
-			status: "active",
+			is_completed: false,
 			objectives: state.objectives.map((o, idx) => ({
 				...o,
 				id: idx + 1,
