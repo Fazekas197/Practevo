@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\libs\backend\modules\core\Backend.Modules.Core.csproj" />
+    <ProjectReference Include="..\..\libs\backend\modules\identity\Backend.Modules.Identity.csproj" />
+    <ProjectReference Include="..\..\libs\backend\modules\analytics\Backend.Modules.Analytics.csproj" />
+    <ProjectReference Include="..\..\libs\backend\modules\ai-assistant\Backend.Modules.AiAssistant.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>
