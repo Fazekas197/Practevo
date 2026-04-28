@@ -133,5 +133,30 @@ public static class ExerciseEndpoints
             // 3. Return the clean list!
             return Results.Ok(responseDtos);
         });
+
+        group.MapDelete("/{exerciseId}", async (ClaimsPrincipal user, CoreDbContext db, long exerciseId) =>
+        {
+            var userId = user.GetUserId();
+            if (userId == Guid.Empty) return Results.Unauthorized();
+
+            try
+            {
+                // Executes a direct SQL DELETE statement. 
+                // No ChangeTracker, no ExecutionStrategy delegate needed.
+                var rowsDeleted = await db.Exercises
+                    .Where(x => x.Id == exerciseId && x.UserId == userId)
+                    .ExecuteDeleteAsync();
+
+                return rowsDeleted > 0
+                    ? Results.Ok("Exercise deleted successfully")
+                    : Results.NotFound("Exercise not found");
+            }
+            catch (Exception)
+            {
+                // If a catastrophic timeout happens here, just return 500. 
+                // Do NOT use 'db' again in this block.
+                return Results.StatusCode(500);
+            }
+        });
     }
 }
