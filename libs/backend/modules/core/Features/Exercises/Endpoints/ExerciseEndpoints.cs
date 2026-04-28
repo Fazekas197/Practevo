@@ -158,5 +158,77 @@ public static class ExerciseEndpoints
                 return Results.StatusCode(500);
             }
         });
+
+        group.MapPut("/{exerciseId}",
+            async (ClaimsPrincipal user, CoreDbContext db, long exerciseId, CreateExerciseDto dto) =>
+            {
+                var userId = user.GetUserId();
+                if (userId == Guid.Empty) return Results.Unauthorized();
+
+                var strategy = db.Database.CreateExecutionStrategy();
+
+                try
+                {
+                    await strategy.ExecuteAsync(async () =>
+                    {
+                        await using var transaction = await db.Database.BeginTransactionAsync();
+
+                        try
+                        {
+                            var exercise = await db.Exercises
+                                .Include(e => e.ExerciseTips)
+                                .FirstOrDefaultAsync(x => x.Id == exerciseId && x.UserId == userId);
+
+                            if (exercise == null)
+                                throw new KeyNotFoundException("Exercise not found");
+
+                            // Update exercise fields
+                            exercise.Name = dto.Name;
+                            exercise.Description = dto.Description ?? "";
+                            exercise.Steps = JsonSerializer.Serialize(dto.Steps);
+                            exercise.StudyAreaId = dto.StudyAreaId;
+
+                            // Replace tips: remove old, add new
+                            db.ExerciseTips.RemoveRange(exercise.ExerciseTips);
+
+                            if (dto.Tips.Count != 0)
+                            {
+                                var tips = dto.Tips.Select((tipContent, index) => new ExerciseTip
+                                {
+                                    ExerciseId = exercise.Id,
+                                    OrderNr = index + 1,
+                                    Content = tipContent,
+                                    CreatedAt = DateTime.UtcNow
+                                }).ToList();
+
+                                db.ExerciseTips.AddRange(tips);
+                            }
+
+                            await db.SaveChangesAsync();
+                            await transaction.CommitAsync();
+                        }
+                        catch (KeyNotFoundException)
+                        {
+                            await transaction.RollbackAsync();
+                            throw;
+                        }
+                        catch (Exception)
+                        {
+                            await transaction.RollbackAsync();
+                            throw;
+                        }
+                    });
+
+                    return Results.Ok("Exercise updated successfully");
+                }
+                catch (KeyNotFoundException ex)
+                {
+                    return Results.NotFound(ex.Message);
+                }
+                catch (Exception)
+                {
+                    return Results.StatusCode(500);
+                }
+            });
     }
 }
