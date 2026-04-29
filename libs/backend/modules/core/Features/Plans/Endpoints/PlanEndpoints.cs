@@ -16,6 +16,7 @@ public static class PlanEndpoints
     {
         var group = builder.MapGroup("/plan").RequireAuthorization();
 
+        // ADD PLAN
         group.MapPost("/", async (CreatePlanDto dto, ClaimsPrincipal user, CoreDbContext db) =>
         {
             var userId = user.GetUserId();
@@ -81,13 +82,14 @@ public static class PlanEndpoints
             });
         });
 
+        // GET USER PLANS
         group.MapGet("/", async (ClaimsPrincipal user, CoreDbContext db) =>
         {
             var userId = user.GetUserId();
             if (userId == Guid.Empty) return Results.Unauthorized();
 
             var plans = await db.Plans
-                .Include(p => p.PlanObjective)
+                .Include(p => p.PlanObjectives)
                 .Include(p => p.Instrument)
                 .Include(p => p.PlanAreas)
                 .ThenInclude(pa => pa.StudyArea)
@@ -112,22 +114,18 @@ public static class PlanEndpoints
                     Id = pa.StudyArea.Id,
                     Name = pa.StudyArea.Name,
                 }).ToList(),
-                Objectives = p.PlanObjective != null
-                    ?
-                    [
-                        new PlanObjectiveResponseDto
-                        {
-                            Id = p.PlanObjective.Id,
-                            Objective = p.PlanObjective.Objective,
-                            IsCompleted = p.PlanObjective.IsCompleted,
-                        }
-                    ]
-                    : [],
+                Objectives = p.PlanObjectives.Select(o => new PlanObjectiveResponseDto
+                {
+                    Id = o.Id,
+                    Objective = o.Objective,
+                    IsCompleted = o.IsCompleted,
+                }).ToList(),
             }).ToList();
 
             return Results.Ok(response);
         });
 
+        // DELETE PLAN BY ID
         group.MapDelete("/{planId}", async (long planId, CoreDbContext db, ClaimsPrincipal user) =>
         {
             var userId = user.GetUserId();
@@ -145,6 +143,7 @@ public static class PlanEndpoints
             }
         });
 
+        // DELETE OBJECTIVE BY PLAN ID AND OBJECTIVE ID
         group.MapDelete("/{planId}/{objectiveId}", async (long planId, long objectiveId, CoreDbContext db) =>
         {
             try
@@ -162,5 +161,27 @@ public static class PlanEndpoints
                 return Results.StatusCode(500);
             }
         });
+
+        // MARK OBJECTIVE AS COMPLETED
+        group.MapPut("/{planId}/objective/{objectiveId}/complete",
+            async (long planId, long objectiveId, CoreDbContext db) =>
+            {
+                try
+                {
+                    var objective = await db.PlanObjectives.FirstOrDefaultAsync(p =>
+                        p.Id == objectiveId && p.PlanId == planId);
+
+                    if (objective == null) return Results.NotFound("Objective not found");
+
+                    objective.IsCompleted = !objective.IsCompleted;
+                    await db.SaveChangesAsync();
+
+                    return Results.Ok("Objective marked as completed successfully");
+                }
+                catch (Exception)
+                {
+                    return Results.StatusCode(500);
+                }
+            });
     }
 }

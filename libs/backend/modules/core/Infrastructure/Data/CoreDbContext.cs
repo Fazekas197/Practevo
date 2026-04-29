@@ -1,14 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 
 namespace Backend.Modules.Core.Infrastructure.Data;
 
-public class CoreDbContext : DbContext
+public class CoreDbContext(DbContextOptions<CoreDbContext> options) : DbContext(options)
 {
-    public CoreDbContext(DbContextOptions<CoreDbContext> options)
-        : base(options)
-    {
-    }
-
     public virtual DbSet<Exercise> Exercises { get; set; }
     public virtual DbSet<ExerciseTip> ExerciseTips { get; set; }
     public virtual DbSet<Instrument> Instruments { get; set; }
@@ -23,7 +18,7 @@ public class CoreDbContext : DbContext
     {
         // Kept necessary Postgres extensions for Supabase UUIDs
         modelBuilder
-            .HasPostgresEnum("Journal Type", new[] { "Core Concepts", "Application", "Creativity" })
+            .HasPostgresEnum("Journal Type", ["Core Concepts", "Application", "Creativity"])
             .HasPostgresExtension("extensions", "pg_stat_statements")
             .HasPostgresExtension("extensions", "pgcrypto")
             .HasPostgresExtension("extensions", "uuid-ossp")
@@ -166,8 +161,8 @@ public class CoreDbContext : DbContext
             entity.Property(e => e.Objective).HasColumnName("objective");
             entity.Property(e => e.PlanId).HasColumnName("plan_id");
 
-            entity.HasOne(d => d.Plan).WithOne(p => p.PlanObjective)
-                .HasForeignKey<PlanObjective>(d => d.PlanId)
+            entity.HasOne(d => d.Plan).WithMany(p => p.PlanObjectives)
+                .HasForeignKey(d => d.PlanId)
                 .HasConstraintName("plan_objectives_plan_id_fkey");
         });
 

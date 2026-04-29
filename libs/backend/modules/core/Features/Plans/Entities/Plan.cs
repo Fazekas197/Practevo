@@ -1,9 +1,6 @@
-using System;
-using System.Collections.Generic;
-
 namespace Backend.Modules.Core.Features.Plans.Entities;
 
-public partial class Plan
+public class Plan
 {
     public long Id { get; set; }
 
@@ -27,5 +24,5 @@ public partial class Plan
 
     public virtual ICollection<PlanArea> PlanAreas { get; set; } = new List<PlanArea>();
 
-    public virtual PlanObjective? PlanObjective { get; set; }
+    public virtual ICollection<PlanObjective> PlanObjectives { get; set; } = new List<PlanObjective>();
 }
