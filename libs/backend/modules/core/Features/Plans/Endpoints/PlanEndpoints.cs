@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.EntityFrameworkCore;
 using Backend.Modules.Core.Features.Plans.DTOs;
+using Backend.Modules.Core.Features.Exercises.DTOs;
 using Backend.Modules.Core.Infrastructure.Data;
 
 namespace Backend.Modules.Core.Features.Plans.Endpoints;
@@ -78,6 +79,53 @@ public static class PlanEndpoints
                 Message = "Plan created successfully!",
                 PlanId = result.Id
             });
+        });
+
+        group.MapGet("/", async (ClaimsPrincipal user, CoreDbContext db) =>
+        {
+            var userId = user.GetUserId();
+            if (userId == Guid.Empty) return Results.Unauthorized();
+
+            var plans = await db.Plans
+                .Include(p => p.PlanObjective)
+                .Include(p => p.Instrument)
+                .Include(p => p.PlanAreas)
+                .ThenInclude(pa => pa.StudyArea)
+                .Where(p => p.UserId == userId)
+                .OrderByDescending(e => e.CreatedAt)
+                .ToListAsync();
+
+            var response = plans.Select(p => new PlanResponseDto
+            {
+                Id = p.Id,
+                StartDate = p.StartDate,
+                EndDate = p.EndDate,
+                FinishDate = p.FinishDate,
+                IsCompleted = p.IsCompleted,
+                Instrument = new InstrumentResponseDto
+                {
+                    Id = p.Instrument.Id,
+                    Name = p.Instrument.Name,
+                },
+                StudyAreas = p.PlanAreas.Select(pa => new StudyAreaResponseDto
+                {
+                    Id = pa.StudyArea.Id,
+                    Name = pa.StudyArea.Name,
+                }).ToList(),
+                Objectives = p.PlanObjective != null
+                    ? new List<PlanObjectiveResponseDto>
+                    {
+                        new PlanObjectiveResponseDto
+                        {
+                            Id = p.PlanObjective.Id,
+                            Objective = p.PlanObjective.Objective,
+                            IsCompleted = p.PlanObjective.IsCompleted,
+                        }
+                    }
+                    : new List<PlanObjectiveResponseDto>(),
+            }).ToList();
+
+            return Results.Ok(response);
         });
     }
 }
