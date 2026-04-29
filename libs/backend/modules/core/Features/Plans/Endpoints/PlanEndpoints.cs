@@ -144,5 +144,23 @@ public static class PlanEndpoints
                 return Results.StatusCode(500);
             }
         });
+
+        group.MapDelete("/{planId}/{objectiveId}", async (long planId, long objectiveId, CoreDbContext db) =>
+        {
+            try
+            {
+                var rowsDeleted = await db.PlanObjectives.Where(p =>
+                    p.Id == objectiveId && p.PlanId == planId).ExecuteDeleteAsync();
+
+
+                return rowsDeleted > 0
+                    ? Results.Ok("Objective deleted successfully")
+                    : Results.NotFound("Objective not found");
+            }
+            catch (Exception)
+            {
+                return Results.StatusCode(500);
+            }
+        });
     }
 }
