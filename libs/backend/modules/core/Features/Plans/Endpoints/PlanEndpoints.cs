@@ -127,5 +127,22 @@ public static class PlanEndpoints
 
             return Results.Ok(response);
         });
+
+        group.MapDelete("/{planId}", async (long planId, CoreDbContext db, ClaimsPrincipal user) =>
+        {
+            var userId = user.GetUserId();
+            if (userId == Guid.Empty) return Results.Unauthorized();
+
+            try
+            {
+                var rowsDeleted = await db.Plans.Where(p => p.Id == planId && p.UserId == userId).ExecuteDeleteAsync();
+
+                return rowsDeleted > 0 ? Results.Ok("Plan deleted successfully") : Results.NotFound("Plan not found");
+            }
+            catch (Exception)
+            {
+                return Results.StatusCode(500);
+            }
+        });
     }
 }
