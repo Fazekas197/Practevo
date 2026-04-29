@@ -3,10 +3,12 @@ using Backend.Shared.Extensions;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Backend.Modules.Core.Features.Plans.DTOs;
 using Backend.Modules.Core.Features.Exercises.DTOs;
 using Backend.Modules.Core.Infrastructure.Data;
+
 
 namespace Backend.Modules.Core.Features.Plans.Endpoints;
 
@@ -177,6 +179,35 @@ public static class PlanEndpoints
                     await db.SaveChangesAsync();
 
                     return Results.Ok("Objective marked as completed successfully");
+                }
+                catch (Exception)
+                {
+                    return Results.StatusCode(500);
+                }
+            });
+
+        // ADD NEW OBJECTIVE
+        group.MapPost("/{planId}/objectives",
+            async (long planId, [FromBody] List<string> objectives, CoreDbContext db) =>
+            {
+                try
+                {
+                    var plan = await db.Plans.FirstOrDefaultAsync(p => p.Id == planId);
+                    if (plan == null) return Results.NotFound("Plan not found");
+
+                    if (objectives.Count == 0) return Results.BadRequest("At least one objective must be provided.");
+
+                    var newObjectives = objectives.Select(obj => new PlanObjective
+                    {
+                        PlanId = planId,
+                        Objective = obj
+                    }).ToList();
+
+                    // Use AddRange to insert them all in a single database transaction
+                    db.PlanObjectives.AddRange(newObjectives);
+                    await db.SaveChangesAsync();
+
+                    return Results.Ok($"{newObjectives.Count} objectives added successfully");
                 }
                 catch (Exception)
                 {
