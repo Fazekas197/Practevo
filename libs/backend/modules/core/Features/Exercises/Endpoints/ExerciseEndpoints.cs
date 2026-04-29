@@ -109,9 +109,9 @@ public static class ExerciseEndpoints
 
                 // Convert the Postgres JSON string back into a C# List of objects
                 Steps = string.IsNullOrEmpty(e.Steps)
-                    ? new List<ExerciseStepDto>()
+                    ? []
                     : JsonSerializer.Deserialize<List<ExerciseStepDto>>(e.Steps, jsonOptions) ??
-                      new List<ExerciseStepDto>(),
+                      [],
 
                 // Map the Tips
                 ExerciseTips = e.ExerciseTips

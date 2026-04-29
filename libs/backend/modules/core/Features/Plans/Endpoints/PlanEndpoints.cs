@@ -113,16 +113,16 @@ public static class PlanEndpoints
                     Name = pa.StudyArea.Name,
                 }).ToList(),
                 Objectives = p.PlanObjective != null
-                    ? new List<PlanObjectiveResponseDto>
-                    {
+                    ?
+                    [
                         new PlanObjectiveResponseDto
                         {
                             Id = p.PlanObjective.Id,
                             Objective = p.PlanObjective.Objective,
                             IsCompleted = p.PlanObjective.IsCompleted,
                         }
-                    }
-                    : new List<PlanObjectiveResponseDto>(),
+                    ]
+                    : [],
             }).ToList();
 
             return Results.Ok(response);

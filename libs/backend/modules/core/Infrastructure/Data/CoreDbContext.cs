@@ -158,7 +158,7 @@ public class CoreDbContext : DbContext
         {
             entity.HasKey(e => e.Id).HasName("plan_objectives_pkey");
             entity.ToTable("plan_objectives");
-            entity.HasIndex(e => e.PlanId, "plan_objectives_plan_id_key").IsUnique();
+            entity.HasIndex(e => e.PlanId, "plan_objectives_plan_id_key");
 
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.CreatedAt).HasDefaultValueSql("now()").HasColumnName("created_at");
