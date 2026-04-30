@@ -80,6 +80,7 @@ public class CoreDbContext(DbContextOptions<CoreDbContext> options) : DbContext(
             entity.Property(e => e.CreatedAt).HasDefaultValueSql("now()").HasColumnName("created_at");
             entity.Property(e => e.PlanId).HasColumnName("plan_id");
             entity.Property(e => e.TotalTime).HasColumnName("total_time");
+            entity.Property(e => e.Type).HasColumnName("type");
 
             entity.HasOne(d => d.Plan).WithMany(p => p.Journals)
                 .HasForeignKey(d => d.PlanId)

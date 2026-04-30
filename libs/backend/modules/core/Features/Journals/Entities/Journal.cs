@@ -1,9 +1,6 @@
-using System;
-using System.Collections.Generic;
-
 namespace Backend.Modules.Core.Features.Journals.Entities;
 
-public partial class Journal
+public class Journal
 {
     public long Id { get; set; }
 
@@ -12,6 +9,8 @@ public partial class Journal
     public long PlanId { get; set; }
 
     public decimal TotalTime { get; set; }
+
+    public JournalType Type { get; set; }
 
     public virtual ICollection<JournalExercise> JournalExercises { get; set; } = new List<JournalExercise>();
 
