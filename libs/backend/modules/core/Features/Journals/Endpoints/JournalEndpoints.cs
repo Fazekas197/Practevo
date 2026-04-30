@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using Backend.Modules.Core.Features.Journals.DTOs;
+using Backend.Modules.Core.Features.Plans.DTOs;
 using Backend.Shared.Extensions;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -72,7 +73,7 @@ public static class JournalEndpoints
 
         // ADD JOURNAL EXERCISE
         group.MapPost("/{journalId}/exercise",
-            async (long journalId, CreateJournalExerciseDto dto, ClaimsPrincipal user, CoreDbContext db) =>
+            async (long journalId, JournalExerciseDto dto, ClaimsPrincipal user, CoreDbContext db) =>
             {
                 var userId = user.GetUserId();
                 if (userId == Guid.Empty) return Results.Unauthorized();
@@ -154,5 +155,57 @@ public static class JournalEndpoints
                 }
             }
         );
+
+        // GET JOURNAL BY ID WITH JOURNAL EXERCISES
+        group.MapGet("/{journalId}", async (long journalId, ClaimsPrincipal user, CoreDbContext db) =>
+        {
+            var userId = user.GetUserId();
+            if (userId == Guid.Empty) return Results.Unauthorized();
+
+            try
+            {
+                var journal = await db.Journals
+                    .Include(j => j.Plan)
+                    .ThenInclude(p => p.Instrument)
+                    .Include(j => j.JournalExercises)
+                    .ThenInclude(je => je.Exercise)
+                    .FirstOrDefaultAsync(j => j.Id == journalId && j.Plan.UserId == userId);
+
+                if (journal == null) return Results.NotFound("Journal not found");
+
+                var instrument = new InstrumentResponseDto
+                {
+                    Id = journal.Plan.Instrument.Id,
+                    Name = journal.Plan.Instrument.Name,
+                };
+
+                var journalExercises = journal.JournalExercises.Select(je => new JournalExerciseDto
+                {
+                    Id = je.Id,
+                    ExerciseId = je.ExerciseId,
+                    Name = je.Name ?? je.Exercise?.Name,
+                    Description = je.Description ?? je.Exercise?.Description,
+                    StudyTime = je.StudyTime,
+                    Bpm = je.Bpm,
+                    Notes = je.Notes,
+                }).ToList();
+
+                var response = new JournalResponseDto
+                {
+                    Id = journal.Id,
+                    JournalType = journal.Type,
+                    TotalTime = journal.TotalTime,
+                    CreatedAt = journal.CreatedAt,
+                    InstrumentName = instrument.Name,
+                    JournalExercises = journalExercises,
+                };
+
+                return Results.Ok(response);
+            }
+            catch (Exception)
+            {
+                return Results.StatusCode(500);
+            }
+        });
     }
 }
