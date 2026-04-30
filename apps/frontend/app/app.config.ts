@@ -1,3 +1,5 @@
+import { base64 } from "zod";
+
 export default defineAppConfig({
 	ui: {
 		button: {
@@ -89,6 +91,9 @@ export default defineAppConfig({
 			slots: {
 				title: "text-text",
 			},
+		},
+		skeleton: {
+			base: "bg-bg-tertiary",
 		},
 	},
 });
