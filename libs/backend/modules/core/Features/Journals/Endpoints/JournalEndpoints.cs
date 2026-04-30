@@ -207,5 +207,46 @@ public static class JournalEndpoints
                 return Results.StatusCode(500);
             }
         });
+
+        // GET ALL JOURNALS FOR USER
+        group.MapGet("/", async (ClaimsPrincipal user, CoreDbContext db) =>
+        {
+            var userId = user.GetUserId();
+            if (userId == Guid.Empty) return Results.Unauthorized();
+
+            try
+            {
+                // Using .Select() directly allows EF Core to optimize the SQL query.
+                // It automatically handles the JOINs, so you don't even need .Include() here!
+                var journals = await db.Journals
+                    .Where(j => j.Plan.UserId == userId) // Filter by the logged-in user
+                    .Select(journal => new JournalResponseDto
+                    {
+                        Id = journal.Id,
+                        JournalType = journal.Type,
+                        TotalTime = journal.TotalTime,
+                        CreatedAt = journal.CreatedAt,
+                        InstrumentName = journal.Plan.Instrument.Name, // Directly access the nested property
+                        JournalExercises = journal.JournalExercises.Select(je => new JournalExerciseDto
+                        {
+                            Id = je.Id,
+                            ExerciseId = je.ExerciseId,
+                            Name = je.Name ??
+                                   je.Exercise!.Name, // EF Core handles null checks safely in SQL translations
+                            Description = je.Description ?? je.Exercise!.Description,
+                            StudyTime = je.StudyTime,
+                            Bpm = je.Bpm,
+                            Notes = je.Notes,
+                        }).ToList()
+                    })
+                    .ToListAsync(); // Execute the query and return the list
+
+                return Results.Ok(journals);
+            }
+            catch (Exception)
+            {
+                return Results.StatusCode(500);
+            }
+        });
     }
 }
