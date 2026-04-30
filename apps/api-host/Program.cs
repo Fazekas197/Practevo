@@ -3,6 +3,7 @@ using Backend.Modules.Identity;
 using Backend.Modules.Identity.Features.Profiles.Endpoints;
 using Backend.Modules.Core.Features.Exercises.Endpoints;
 using Backend.Modules.Core.Features.Plans.Endpoints;
+using Backend.Modules.Core.Features.Journals.Endpoints;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,5 +23,6 @@ var apiV1 = app.MapGroup("/api/v1");
 apiV1.MapIdentityEndpoints();
 apiV1.MapExerciseEndpoints();
 apiV1.MapPlanEndpoints();
+apiV1.MapJournalEndpoints();
 
 app.Run();
