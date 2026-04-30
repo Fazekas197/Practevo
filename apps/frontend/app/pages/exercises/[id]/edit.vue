@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	import type { Exercise } from "~/types/exercises";
+	import type { CreateExercisePayload } from "~/types/exercises";
 	import type { ExerciseFormState } from "~/components/Form/Exercise.vue";
 
 	const route = useRoute();
@@ -9,32 +9,25 @@
 	const exerciseId = Number(route.params.id);
 	const exercise = exerciseStore.getExerciseById(exerciseId);
 
-	const onSubmit = (state: ExerciseFormState) => {
+	const onSubmit = async (state: ExerciseFormState) => {
 		if (!state.studyArea) return;
 
-		const exerciseData: Omit<Exercise, "id" | "created_at"> = {
+		const payload: CreateExercisePayload = {
 			name: state.name,
 			description: state.description,
-			study_area: state.studyArea,
-			ai_generated: exercise?.ai_generated ?? false,
+			studyAreaId: state.studyArea.id,
 			steps: state.steps.map((s, idx) => ({
-				...s,
+				content: s.content,
 				order_number: idx + 1,
 				sub_steps: s.sub_steps?.map((ss, ssIdx) => ({
-					...ss,
+					content: ss.content,
 					order_number: ssIdx + 1,
 				})),
 			})),
-			tips: state.tips.map((t, idx) => ({
-				...t,
-				id: 0,
-				created_at: new Date().toISOString(),
-				order_number: idx + 1,
-				exercise_id: exerciseId,
-			})),
+			tips: state.tips.map((t) => t.content),
 		};
 
-		exerciseStore.updateExercise(exerciseId, exerciseData);
+		await exerciseStore.updateExercise(exerciseId, payload);
 		router.push(`/exercises/${exerciseId}`);
 	};
 </script>
@@ -46,6 +39,6 @@
 			description="Something wrong? Modify the exercise."
 		/>
 
-		<FormExercise :exercise="exercise" @submit="onSubmit" />
+		<FormExercise :exercise="exercise" @submit="onSubmit" :loading="exerciseStore.loading" />
 	</div>
 </template>

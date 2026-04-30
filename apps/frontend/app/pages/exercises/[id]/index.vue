@@ -1,141 +1,169 @@
 <script setup lang="ts">
 	const exerciseStore = useExerciseStore();
+	const route = useRoute();
 
-	const exerciseId = Number(useRoute().params.id);
-	const exercise = exerciseStore.getExerciseById(exerciseId);
+	const exerciseId = Number(route.params.id);
+	const exercise = computed(() => exerciseStore.getExerciseById(exerciseId));
 
 	const open = ref(false);
 
-	if (!exercise) {
-		throw createError({
-			statusCode: 404,
-			statusMessage: "Exercise not found",
-		});
-	}
+	// Fetch exercises if they aren't already in the store
+	callOnce(() => exerciseStore.fetchExercises());
+
+	// Watch for loading finish to handle 404
+	watchEffect(() => {
+		if (!exerciseStore.loading && !exercise.value) {
+			throw createError({
+				statusCode: 404,
+				statusMessage: "Exercise not found",
+				fatal: true,
+			});
+		}
+	});
 </script>
 
 <template>
 	<div class="space-y-7 lg:space-y-10 max-w-4xl">
-		<!-- Header Section -->
-		<div class="space-y-1 lg:space-y-3">
-			<h1>{{ exercise.name }}</h1>
-			<div class="flex items-center gap-3 lg:gap-4">
-				<!-- <Label :type="exercise.instrument" /> -->
-				<Label :type="exercise.study_area.name" />
-				<p class="text-sm lg:text-base text-text-grey">
-					Created at {{ exercise.created_at }}
+		<template v-if="exerciseStore.loading && !exercise">
+			<div class="space-y-6">
+				<USkeleton class="h-12 w-3/4" />
+				<USkeleton class="h-6 w-1/2" />
+				<USkeleton class="h-24 w-full" />
+				<USkeleton class="h-48 w-full" />
+			</div>
+		</template>
+
+		<template v-else-if="exercise">
+			<!-- Header Section -->
+			<div class="space-y-1 lg:space-y-3">
+				<h1>{{ exercise.name }}</h1>
+				<div class="flex items-center gap-3 lg:gap-4">
+					<!-- <Label :type="exercise.instrument" /> -->
+					<Label
+						:type="exercise.study_area?.name ?? 'Uncategorized'"
+					/>
+					<p class="text-sm lg:text-base text-text-grey">
+						Created at {{ exercise.created_at }}
+					</p>
+				</div>
+			</div>
+
+			<!-- Description Blockquote -->
+			<div class="pl-4 border-l-4 border-secondary py-1">
+				<p class="italic">
+					{{ exercise.description }}
 				</p>
 			</div>
-		</div>
 
-		<!-- Description Blockquote -->
-		<div class="pl-4 border-l-4 border-secondary py-1">
-			<p class="italic">
-				{{ exercise.description }}
-			</p>
-		</div>
+			<!-- How to do it Section -->
+			<div class="space-y-3">
+				<h2>How to do it</h2>
 
-		<!-- How to do it Section -->
-		<div class="space-y-3">
-			<h2>How to do it</h2>
-
-			<ol
-				class="list-decimal pl-5 space-y-3 marker:text-secondary text-text-secondary"
-			>
-				<li
-					class="pl-2"
-					v-for="(step, index) in exercise.steps"
-					:key="index"
+				<ol
+					class="list-decimal pl-5 space-y-3 marker:text-secondary text-text-secondary"
 				>
-					<p>{{ step.content }}</p>
-
-					<ul
-						v-if="step.sub_steps?.length"
-						class="list-[circle] pl-5 marker:text-text-grey text-text-grey"
+					<li
+						class="pl-2"
+						v-for="(step, index) in exercise.steps"
+						:key="index"
 					>
-						<li
-							class="pl-1"
-							v-for="(subStep, subIndex) in step.sub_steps"
-							:key="subIndex"
-						>
-							<p>{{ subStep.content }}</p>
-						</li>
-					</ul>
-				</li>
-			</ol>
-		</div>
+						<p>{{ step.content }}</p>
 
-		<!-- Tips Section -->
-		<div class="space-y-3">
-			<div class="flex items-center gap-3">
-				<div class="flex justify-center w-6 lg:w-7 shrink-0">
-					<UIcon
-						name="i-lucide-lightbulb"
-						class="size-6 lg:size-7 text-[#FF9E5E]"
-					/>
-				</div>
-				<h2>Tips</h2>
+						<ul
+							v-if="step.sub_steps?.length"
+							class="list-[circle] pl-5 marker:text-text-grey text-text-grey"
+						>
+							<li
+								class="pl-1"
+								v-for="(subStep, subIndex) in step.sub_steps"
+								:key="subIndex"
+							>
+								<p>{{ subStep.content }}</p>
+							</li>
+						</ul>
+					</li>
+				</ol>
 			</div>
 
-			<ul class="space-y-3">
-				<li
-					class="flex items-center gap-2"
-					v-for="(tip, index) in exercise.tips"
-					:key="index"
-				>
+			<!-- Tips Section -->
+			<div class="space-y-3">
+				<div class="flex items-center gap-3">
 					<div class="flex justify-center w-6 lg:w-7 shrink-0">
 						<UIcon
-							name="i-lucide:circle-check"
-							class="size-4 lg:size-5 text-secondary"
+							name="i-lucide-lightbulb"
+							class="size-6 lg:size-7 text-[#FF9E5E]"
 						/>
 					</div>
-					<p>
-						{{ tip.content }}
-					</p>
-				</li>
-			</ul>
-		</div>
+					<h2>Tips</h2>
+				</div>
 
-		<!-- Buttons -->
-		<div class="space-x-4 space-y-2 md:space-y-0 md:flex">
-			<UButton
-				:to="`/exercises/${exerciseId}/edit`"
-				color="primary"
-				class="lg:w-fit px-15"
-				icon="i-lucide:pen-line"
-				>Edit</UButton
-			>
-			<UModal
-				v-model:open="open"
-				close-icon="i-lucide-x"
-				title="Delete exercise"
-			>
+				<ul class="space-y-3">
+					<li
+						class="flex items-center gap-2"
+						v-for="(tip, index) in exercise.exercise_tips"
+						:key="index"
+					>
+						<div class="flex justify-center w-6 lg:w-7 shrink-0">
+							<UIcon
+								name="i-lucide:circle-check"
+								class="size-4 lg:size-5 text-secondary"
+							/>
+						</div>
+						<p>
+							{{ tip.content }}
+						</p>
+					</li>
+				</ul>
+			</div>
+
+			<!-- Buttons -->
+			<div class="space-x-4 space-y-2 md:space-y-0 md:flex">
 				<UButton
-					color="error"
+					:to="`/exercises/${exerciseId}/edit`"
+					color="primary"
 					class="lg:w-fit px-15"
-					icon="i-lucide:trash-2"
-					>Delete</UButton
+					icon="i-lucide:pen-line"
+					>Edit</UButton
 				>
-				<template #body>
-					<div class="text-center">
-						<h2>Are you sure you want to delete this exercise?</h2>
-						<h3 class="text-text-grey">
-							This action can't be undone.
-						</h3>
-					</div>
-					<div class="flex items-center gap-4 mt-8">
-						<UButton label="Cancel" @click="open = false" />
-						<UButton
-							label="Delete"
-							color="error"
-							@click="
-								exerciseStore.deleteExercise(exerciseId);
-								navigateTo('/exercises');
-							"
-						/>
-					</div>
-				</template>
-			</UModal>
-		</div>
+				<UModal
+					v-model:open="open"
+					close-icon="i-lucide-x"
+					title="Delete exercise"
+				>
+					<UButton
+						color="error"
+						class="lg:w-fit px-15"
+						icon="i-lucide:trash-2"
+						>Delete</UButton
+					>
+					<template #body>
+						<div class="text-center">
+							<h2>
+								Are you sure you want to delete this exercise?
+							</h2>
+							<h3 class="text-text-grey">
+								This action can't be undone.
+							</h3>
+						</div>
+						<div class="flex items-center gap-4 mt-8">
+							<UButton label="Cancel" @click="open = false" />
+							<UButton
+								label="Delete"
+								color="error"
+								:loading="exerciseStore.loading"
+								@click="
+									async () => {
+										await exerciseStore.deleteExercise(
+											exerciseId,
+										);
+										navigateTo('/exercises');
+									}
+								"
+							/>
+						</div>
+					</template>
+				</UModal>
+			</div>
+		</template>
 	</div>
 </template>

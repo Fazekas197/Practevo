@@ -3,16 +3,15 @@ import type { BaseEntity, StudyArea } from "./common";
 export interface Exercise extends BaseEntity {
 	name: string;
 	description: string;
-	ai_generated: boolean;
-	tips?: ExerciseTip[];
 	steps: ExerciseStep[];
-	study_area: StudyArea;
+	exercise_tips: ExerciseTip[];
+	study_area: StudyArea | null;
 }
 
-export interface ExerciseTip extends BaseEntity {
+// Matches backend ExerciseTipResponseDto exactly
+export interface ExerciseTip {
+	order_nr: number;
 	content: string;
-	order_number: number;
-	exercise_id: number;
 }
 
 export interface ExerciseStep {
@@ -24,4 +23,12 @@ export interface ExerciseStep {
 export interface SubStep {
 	content: string;
 	order_number: number;
+}
+
+export interface CreateExercisePayload {
+	name: string;
+	studyAreaId: number;
+	description?: string;
+	steps: ExerciseStep[];
+	tips: string[];
 }

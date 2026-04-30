@@ -15,6 +15,7 @@
 
 	const props = defineProps<{
 		exercise?: Exercise;
+		loading?: boolean;
 	}>();
 
 	const emit = defineEmits<{
@@ -36,8 +37,8 @@
 					})),
 				}))
 			: [{ content: "", sub_steps: [] }],
-		tips: props.exercise?.tips?.length
-			? props.exercise.tips.map((t) => ({ content: t.content }))
+		tips: props.exercise?.exercise_tips?.length
+			? props.exercise.exercise_tips.map((t) => ({ content: t.content }))
 			: [],
 	});
 
@@ -47,7 +48,7 @@
 		(ex) => {
 			if (!ex) return;
 			state.name = ex.name;
-			state.studyArea = ex.study_area;
+			state.studyArea = ex.study_area ?? undefined;
 			state.description = ex.description;
 			state.steps = ex.steps?.length
 				? ex.steps.map((s) => ({
@@ -57,8 +58,8 @@
 						})),
 					}))
 				: [{ content: "", sub_steps: [] }];
-			state.tips = ex.tips?.length
-				? ex.tips.map((t) => ({ content: t.content }))
+			state.tips = ex.exercise_tips?.length
+				? ex.exercise_tips.map((t) => ({ content: t.content }))
 				: [];
 		},
 	);
@@ -328,7 +329,7 @@
 		<!-- Form Actions -->
 		<div class="flex items-center gap-4">
 			<UButton type="button" label="Cancel" variant="soft" />
-			<UButton type="submit" label="Save Exercise" />
+			<UButton type="submit" label="Save Exercise" :loading="loading" />
 		</div>
 	</UForm>
 </template>

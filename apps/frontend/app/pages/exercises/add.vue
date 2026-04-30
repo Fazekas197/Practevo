@@ -1,36 +1,29 @@
 <script setup lang="ts">
-	import type { Exercise } from "~/types/exercises";
+	import type { CreateExercisePayload } from "~/types/exercises";
 	import type { ExerciseFormState } from "~/components/Form/Exercise.vue";
 
 	const exerciseStore = useExerciseStore();
 	const router = useRouter();
 
-	const onSubmit = (state: ExerciseFormState) => {
+	const onSubmit = async (state: ExerciseFormState) => {
 		if (!state.studyArea) return;
 
-		const exerciseData: Omit<Exercise, "id" | "created_at"> = {
+		const payload: CreateExercisePayload = {
 			name: state.name,
 			description: state.description,
-			study_area: state.studyArea,
-			ai_generated: false,
+			studyAreaId: state.studyArea.id,
 			steps: state.steps.map((s, idx) => ({
-				...s,
+				content: s.content,
 				order_number: idx + 1,
 				sub_steps: s.sub_steps?.map((ss, ssIdx) => ({
-					...ss,
+					content: ss.content,
 					order_number: ssIdx + 1,
 				})),
 			})),
-			tips: state.tips.map((t, idx) => ({
-				...t,
-				id: 0,
-				created_at: new Date().toISOString(),
-				order_number: idx + 1,
-				exercise_id: 0,
-			})),
+			tips: state.tips.map((t) => t.content),
 		};
 
-		exerciseStore.addExercise(exerciseData);
+		await exerciseStore.addExercise(payload);
 		router.push("/exercises");
 	};
 </script>
@@ -42,6 +35,6 @@
 			description="Define a new practice routine. Focus on clarity and flow."
 		/>
 
-		<FormExercise @submit="onSubmit" />
+		<FormExercise @submit="onSubmit" :loading="exerciseStore.loading" />
 	</div>
 </template>

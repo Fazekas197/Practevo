@@ -15,7 +15,7 @@ public sealed record ExerciseResponseDto
 
     [JsonPropertyName("exercise_tips")] public List<ExerciseTipResponseDto> ExerciseTips { get; init; } = [];
 
-    public StudyAreaResponseDto? StudyArea { get; init; }
+    [JsonPropertyName("study_area")] public StudyAreaResponseDto? StudyArea { get; init; }
 }
 
 public sealed record ExerciseTipResponseDto
