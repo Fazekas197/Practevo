@@ -1,5 +1,4 @@
 using System.Text.Json.Serialization;
-using Backend.Modules.Core.Features.Plans.Entities;
 
 namespace Backend.Modules.Core.Features.Journals.DTOs;
 

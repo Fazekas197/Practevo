@@ -2,8 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Backend.Modules.Core.Infrastructure.Data;
-using Backend.Modules.Core.Features.Journals.Entities;
 using Npgsql;
+using Npgsql.NameTranslation;
 
 namespace Backend.Modules.Core;
 
