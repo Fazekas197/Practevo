@@ -145,6 +145,69 @@ public static class PlanEndpoints
             }
         });
 
+        // UPDATE PLAN BY ID
+        group.MapPut("/{planId}", async (long planId, CoreDbContext db, ClaimsPrincipal user, CreatePlanDto dto) =>
+        {
+            var userId = user.GetUserId();
+            if (userId == Guid.Empty) return Results.Unauthorized();
+
+            var strategy = db.Database.CreateExecutionStrategy();
+
+            return await strategy.ExecuteAsync(async () =>
+            {
+                await using var transaction = await db.Database.BeginTransactionAsync();
+
+                try
+                {
+                    var plan = await db.Plans
+                        .Include(p => p.PlanObjectives)
+                        .Include(p => p.PlanAreas)
+                        .FirstOrDefaultAsync(p => p.Id == planId && p.UserId == userId);
+
+                    if (plan == null) return Results.NotFound("Plan not found");
+
+                    // Update scalar fields
+                    plan.InstrumentId = dto.InstrumentId;
+                    plan.StartDate = dto.StartDate;
+                    plan.EndDate = dto.EndDate;
+
+                    // Replace objectives: remove old, add new
+                    db.PlanObjectives.RemoveRange(plan.PlanObjectives);
+                    if (dto.Objectives.Count != 0)
+                    {
+                        var newObjectives = dto.Objectives.Select(obj => new PlanObjective
+                        {
+                            PlanId = plan.Id,
+                            Objective = obj,
+                        }).ToList();
+                        db.PlanObjectives.AddRange(newObjectives);
+                    }
+
+                    // Replace study areas: remove old, add new
+                    db.PlanAreas.RemoveRange(plan.PlanAreas);
+                    if (dto.StudyAreaIds.Count != 0)
+                    {
+                        var newAreas = dto.StudyAreaIds.Select(areaId => new PlanArea
+                        {
+                            PlanId = plan.Id,
+                            StudyAreaId = areaId,
+                        }).ToList();
+                        db.PlanAreas.AddRange(newAreas);
+                    }
+
+                    await db.SaveChangesAsync();
+                    await transaction.CommitAsync();
+
+                    return Results.Ok("Plan updated successfully");
+                }
+                catch (Exception)
+                {
+                    await transaction.RollbackAsync();
+                    return Results.StatusCode(500);
+                }
+            });
+        });
+
         // DELETE OBJECTIVE BY PLAN ID AND OBJECTIVE ID
         group.MapDelete("/{planId}/{objectiveId}", async (long planId, long objectiveId, CoreDbContext db) =>
         {
