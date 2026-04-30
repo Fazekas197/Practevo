@@ -125,5 +125,34 @@ public static class JournalEndpoints
                 });
             }
         );
+
+        // DELETE JOURNAL EXERCISE BY ID
+        group.MapDelete("/{journalId}/exercise/{journalExerciseId}",
+            async (long journalExerciseId, ClaimsPrincipal user, CoreDbContext db) =>
+            {
+                var userId = user.GetUserId();
+                if (userId == Guid.Empty) return Results.Unauthorized();
+
+                try
+                {
+                    var journalExercise = await db.JournalExercises
+                        .Include(je => je.Journal)
+                        .ThenInclude(j => j.Plan)
+                        .FirstOrDefaultAsync(je => je.Id == journalExerciseId && je.Journal.Plan.UserId == userId);
+
+                    if (journalExercise == null) return Results.NotFound("Journal exercise not found");
+
+                    db.JournalExercises.Remove(journalExercise);
+                    journalExercise.Journal.TotalTime -= journalExercise.StudyTime;
+                    await db.SaveChangesAsync();
+
+                    return Results.Ok("Journal exercise deleted successfully");
+                }
+                catch (Exception)
+                {
+                    return Results.StatusCode(500);
+                }
+            }
+        );
     }
 }
