@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Backend.Modules.Core.Features.Journals.Entities;
 
 namespace Backend.Modules.Core.Infrastructure.Data;
 
@@ -18,7 +19,7 @@ public class CoreDbContext(DbContextOptions<CoreDbContext> options) : DbContext(
     {
         // Kept necessary Postgres extensions for Supabase UUIDs
         modelBuilder
-            .HasPostgresEnum("Journal Type", ["Core Concepts", "Application", "Creativity"])
+            .HasPostgresEnum<JournalType>("Journal Type")
             .HasPostgresExtension("extensions", "pg_stat_statements")
             .HasPostgresExtension("extensions", "pgcrypto")
             .HasPostgresExtension("extensions", "uuid-ossp")
@@ -80,7 +81,9 @@ public class CoreDbContext(DbContextOptions<CoreDbContext> options) : DbContext(
             entity.Property(e => e.CreatedAt).HasDefaultValueSql("now()").HasColumnName("created_at");
             entity.Property(e => e.PlanId).HasColumnName("plan_id");
             entity.Property(e => e.TotalTime).HasColumnName("total_time");
-            entity.Property(e => e.Type).HasColumnName("type");
+            entity.Property(e => e.Type)
+                .HasColumnName("type")
+                .HasColumnType("\"Journal Type\"");
 
             entity.HasOne(d => d.Plan).WithMany(p => p.Journals)
                 .HasForeignKey(d => d.PlanId)

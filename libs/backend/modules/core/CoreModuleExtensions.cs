@@ -2,8 +2,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Backend.Modules.Core.Infrastructure.Data;
-using Npgsql;
-using Npgsql.NameTranslation;
 
 namespace Backend.Modules.Core;
 
@@ -13,12 +11,13 @@ public static class CoreModuleExtensions
     {
         var connectionString = configuration.GetConnectionString("DefaultConnection");
 
-        var dataSourceBuilder = new NpgsqlDataSourceBuilder(connectionString);
-        dataSourceBuilder.MapEnum<JournalType>("Journal Type", new NpgsqlNullNameTranslator());
-        var dataSource = dataSourceBuilder.Build();
-
         services.AddDbContext<CoreDbContext>(options =>
-            options.UseNpgsql(dataSource));
+            options.UseNpgsql(connectionString, npgsqlOptions =>
+            {
+                // This is the new .NET 10 requirement! 
+                // It maps the enum at both the driver AND Entity Framework levels simultaneously.
+                npgsqlOptions.MapEnum<JournalType>("Journal Type");
+            }));
 
         return services;
     }
