@@ -69,5 +69,61 @@ public static class JournalEndpoints
                 return Results.StatusCode(500);
             }
         });
+
+        // ADD JOURNAL EXERCISE
+        group.MapPost("/{journalId}/exercise",
+            async (long journalId, CreateJournalExerciseDto dto, ClaimsPrincipal user, CoreDbContext db) =>
+            {
+                var userId = user.GetUserId();
+                if (userId == Guid.Empty) return Results.Unauthorized();
+
+                var strategy = db.Database.CreateExecutionStrategy();
+
+                return await strategy.ExecuteAsync(async () =>
+                {
+                    await using var transaction = await db.Database.BeginTransactionAsync();
+
+                    try
+                    {
+                        var journal = await db.Journals
+                            .Include(j => j.Plan)
+                            .FirstOrDefaultAsync(j => j.Id == journalId && j.Plan.UserId == userId);
+
+                        if (journal == null) return Results.NotFound("Journal not found");
+
+                        // Validate: custom exercise requires a name
+                        if (dto.ExerciseId == null && string.IsNullOrWhiteSpace(dto.Name))
+                            return Results.BadRequest("Name is required when no exercise_id is provided");
+
+                        var journalExercise = new JournalExercise
+                        {
+                            JournalId = journal.Id,
+                            ExerciseId = dto.ExerciseId,
+                            Name = dto.Name,
+                            Description = dto.Description,
+                            StudyTime = dto.StudyTime,
+                            Bpm = dto.Bpm,
+                            Notes = dto.Notes,
+                        };
+
+                        db.JournalExercises.Add(journalExercise);
+                        journal.TotalTime += dto.StudyTime;
+                        await db.SaveChangesAsync();
+                        await transaction.CommitAsync();
+
+                        return Results.Created($"/api/v1/journal/{journalId}/exercise/{journalExercise.Id}", new
+                        {
+                            Message = "Journal exercise created successfully!",
+                            JournalExerciseId = journalExercise.Id
+                        });
+                    }
+                    catch (Exception)
+                    {
+                        await transaction.RollbackAsync();
+                        return Results.StatusCode(500);
+                    }
+                });
+            }
+        );
     }
 }
