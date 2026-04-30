@@ -208,6 +208,30 @@ public static class PlanEndpoints
             });
         });
 
+        // MARK PLAN COMPLETED
+        group.MapPut("/{planId}/complete", async (long planId, CoreDbContext db, ClaimsPrincipal user) =>
+        {
+            var userId = user.GetUserId();
+            if (userId == Guid.Empty) return Results.Unauthorized();
+
+            try
+            {
+                var plan = await db.Plans.FirstOrDefaultAsync(p => p.Id == planId && p.UserId == userId);
+                if (plan == null) return Results.NotFound("Plan not found");
+
+                plan.IsCompleted = !plan.IsCompleted;
+                if (plan.IsCompleted) plan.FinishDate = DateTime.UtcNow;
+                else plan.FinishDate = null;
+                await db.SaveChangesAsync();
+
+                return Results.Ok($"Plan marked as {plan.IsCompleted} successfully");
+            }
+            catch (Exception)
+            {
+                return Results.StatusCode(500);
+            }
+        });
+
         // DELETE OBJECTIVE BY PLAN ID AND OBJECTIVE ID
         group.MapDelete("/{planId}/{objectiveId}", async (long planId, long objectiveId, CoreDbContext db) =>
         {
