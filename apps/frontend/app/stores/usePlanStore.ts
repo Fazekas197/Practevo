@@ -102,24 +102,30 @@ export const usePlanStore = defineStore("plan", () => {
 	};
 
 	const removeObjective = async (planId: number, objectiveId: number) => {
-		loading.value = true;
 		error.value = null;
+
+		const plan = getPlanById(planId);
+		let previousObjectives: PlanObjective[] | undefined;
+
+		// Optimistic Update
+		if (plan && plan.objectives) {
+			previousObjectives = [...plan.objectives];
+			plan.objectives = plan.objectives.filter(
+				(obj) => obj.id !== objectiveId,
+			);
+		}
+
 		try {
 			await apiFetch(`/plan/${planId}/${objectiveId}`, {
 				method: "DELETE",
 			});
-
-			const plan = getPlanById(planId);
-			if (plan && plan.objectives) {
-				plan.objectives = plan.objectives.filter(
-					(obj) => obj.id !== objectiveId,
-				);
-			}
 		} catch (e: any) {
+			// Rollback on failure
+			if (plan && previousObjectives) {
+				plan.objectives = previousObjectives;
+			}
 			error.value = e.message || "Failed to delete objective";
 			console.error("removeObjective error:", e);
-		} finally {
-			loading.value = false;
 		}
 	};
 
@@ -127,27 +133,33 @@ export const usePlanStore = defineStore("plan", () => {
 		planId: number,
 		objectiveId: number,
 	) => {
-		loading.value = true;
 		error.value = null;
-		try {
-			await apiFetch(`/plan/${planId}/objective/${objectiveId}/complete`, {
-				method: "PUT",
-			});
 
-			const plan = getPlanById(planId);
-			if (plan && plan.objectives) {
-				const objective = plan.objectives.find(
-					(o) => o.id === objectiveId,
-				);
-				if (objective) {
-					objective.is_completed = !objective.is_completed;
-				}
+		const plan = getPlanById(planId);
+		let objective: PlanObjective | undefined;
+
+		// Optimistic Update
+		if (plan && plan.objectives) {
+			objective = plan.objectives.find((o) => o.id === objectiveId);
+			if (objective) {
+				objective.is_completed = !objective.is_completed;
 			}
+		}
+
+		try {
+			await apiFetch(
+				`/plan/${planId}/objective/${objectiveId}/complete`,
+				{
+					method: "PUT",
+				},
+			);
 		} catch (e: any) {
+			// Rollback on failure
+			if (objective) {
+				objective.is_completed = !objective.is_completed;
+			}
 			error.value = e.message || "Failed to toggle objective completion";
 			console.error("toggleObjectiveCompletion error:", e);
-		} finally {
-			loading.value = false;
 		}
 	};
 

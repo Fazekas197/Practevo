@@ -47,7 +47,9 @@
 			<div class="space-y-6">
 				<USkeleton class="h-12 w-1/3" />
 				<USkeleton class="h-6 w-1/4" />
-				<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 mt-8">
+				<div
+					class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 mt-8"
+				>
 					<USkeleton class="h-64 w-full" />
 					<USkeleton class="h-64 w-full" />
 				</div>
@@ -129,7 +131,8 @@
 							class="flex items-center justify-between w-full gap-2"
 						>
 							<UCheckbox
-								v-model="goal.is_completed"
+								:model-value="goal.is_completed"
+								@update:model-value="plansStore.toggleObjectiveCompletion(planId, goal.id)"
 								:label="goal.objective"
 							/>
 							<UButton
@@ -137,7 +140,9 @@
 								color="neutral"
 								variant="ghost"
 								class="text-text-grey hover:text-error hover:bg-error/10 size-9 place-self-start"
-								@click="plansStore.removeObjective(planId, goal.id)"
+								@click="
+									plansStore.removeObjective(planId, goal.id)
+								"
 							/>
 						</div>
 
@@ -190,10 +195,12 @@
 								label="Delete"
 								color="error"
 								:loading="plansStore.loading"
-								@click="async () => {
-									await plansStore.deletePlan(planId);
-									navigateTo('/plans');
-								}"
+								@click="
+									async () => {
+										await plansStore.deletePlan(planId);
+										navigateTo('/plans');
+									}
+								"
 							/>
 						</div>
 					</template>
