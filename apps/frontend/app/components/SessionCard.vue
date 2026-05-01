@@ -19,14 +19,16 @@
 	const parsedDate = computed(() => {
 		if (!props.created_at) return null;
 
+		const formated_date = formatDate(props.created_at);
+
 		// Handle "DD.MM.YYYY" format (like your default value)
-		if (props.created_at.includes(".")) {
-			const [d, m, y] = props.created_at.split(".");
+		if (formated_date.includes(".")) {
+			const [d, m, y] = formated_date.split(".");
 			return new Date(`${y}-${m}-${d}`);
 		}
 
 		// Handle standard "YYYY-MM-DD" format just in case your real data uses it
-		return new Date(props.created_at);
+		return new Date(formated_date);
 	});
 
 	// 2. Format the Month to a 3-letter uppercase string (e.g., "OCT")
