@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	import type { Plan } from "~/types/plans";
+	import type { CreatePlanPayload } from "~/types/plans";
 	import type { PlanFormState } from "~/components/Form/Plan.vue";
 
 	const route = useRoute();
@@ -9,23 +9,18 @@
 	const planId = Number(route.params.id);
 	const plan = planStore.getPlanById(planId);
 
-	const onSubmit = (state: PlanFormState) => {
-		if (!plan) return;
+	const onSubmit = async (state: PlanFormState) => {
+		if (!plan || !state.instrument) return;
 
-		const planData: Omit<Plan, "id" | "created_at"> = {
+		const payload: CreatePlanPayload = {
 			start_date: state.startDate?.toString() || "",
 			end_date: state.endDate?.toString() || "",
-			is_completed: plan.is_completed,
-			objectives: state.objectives.map((o, idx) => ({
-				...o,
-				id: idx + 1,
-				created_at: new Date().toISOString(),
-			})),
-			instrument: state.instrument!,
-			study_areas: state.categories,
+			objectives: state.objectives.map((o) => o.objective),
+			instrument_id: state.instrument.id,
+			study_area_ids: state.categories.map((c) => c.id),
 		};
 
-		planStore.updatePlan(planId, planData);
+		await planStore.updatePlan(planId, payload);
 		router.push(`/plans/${planId}`);
 	};
 </script>
@@ -37,6 +32,6 @@
 			description="Something wrong? Modify the plan."
 		/>
 
-		<FormPlan :plan="plan" @submit="onSubmit" />
+		<FormPlan :plan="plan" @submit="onSubmit" :loading="planStore.loading" />
 	</div>
 </template>

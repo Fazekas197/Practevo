@@ -8,15 +8,15 @@
 	const route = useRoute();
 	const router = useRouter();
 	const planId = parseInt(route.params.id as string);
-	const plan = plansStore.getPlanById(planId);
+	const plan = computed(() => plansStore.getPlanById(planId));
 
 	const types = ref(["Core Concepts", "Application", "Creativity"]);
 
 	const newGoal = ref("");
 
-	const addGoal = () => {
+	const addGoal = async () => {
 		if (newGoal.value.trim()) {
-			plansStore.addObjective(planId, newGoal.value.trim());
+			await plansStore.addObjective(planId, newGoal.value.trim());
 			newGoal.value = "";
 		}
 	};
@@ -25,153 +25,180 @@
 		const journal = journalStore.addJournal(planId, type);
 		router.push(getJournalRoute(planId, journal.id));
 	};
+
+	// Fetch plans if they aren't already in the store
+	callOnce(() => plansStore.fetchPlans());
+
+	// Watch for loading finish to handle 404
+	watchEffect(() => {
+		if (!plansStore.loading && !plan.value) {
+			throw createError({
+				statusCode: 404,
+				statusMessage: "Plan not found",
+				fatal: true,
+			});
+		}
+	});
 </script>
 
 <template>
 	<div class="space-y-7 lg:space-y-10">
-		<!-- Header Section -->
-		<div class="space-y-1 lg:space-y-3">
-			<h1>{{ plan?.instrument?.name }} Plan</h1>
-			<div class="flex items-center gap-2 lg:gap-3 flex-wrap">
-				<Label
-					v-for="label in plan?.study_areas"
-					:key="label.name"
-					:type="label.name"
-				/>
-			</div>
-			<p class="text-text-grey">
-				{{ plan?.start_date ? formatDate(plan.start_date) : "" }} -
-				{{ plan?.end_date ? formatDate(plan.end_date) : "" }}
-			</p>
-		</div>
-
-		<!-- Main Content -->
-		<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
-			<!-- Journals Column -->
-			<div class="space-y-2 lg:space-y-6">
-				<div class="flex items-center justify-between gap-5">
-					<h2>Your Journals</h2>
-					<UPopover :ui="{ content: 'ring-0' }">
-						<UButton
-							icon="i-lucide-plus"
-							label="New Entry"
-							class="w-fit rounded-xl px-8! py-2! font-semibold"
-						/>
-
-						<template #content>
-							<div class="flex flex-col gap-2">
-								<UButton
-									v-for="type in types"
-									:key="type"
-									:label="type"
-									class="w-full px-8! py-2! font-semibold"
-									@click="addJorunal(type as JournalType)"
-								/>
-							</div>
-						</template>
-					</UPopover>
+		<template v-if="plansStore.loading && !plan">
+			<div class="space-y-6">
+				<USkeleton class="h-12 w-1/3" />
+				<USkeleton class="h-6 w-1/4" />
+				<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 mt-8">
+					<USkeleton class="h-64 w-full" />
+					<USkeleton class="h-64 w-full" />
 				</div>
-
-				<div class="flex flex-col gap-4">
-					<SessionCard
-						v-for="journal in journalStore.getJournalsByPlanId(
-							planId,
-						)"
-						:key="journal.id"
-						:created_at="journal.created_at"
-						:title="journal.journal_type"
-						:instrument="plan?.instrument?.name ?? ''"
-						:total_time="journal.total_time"
-						:to="
-							getJournalRoute(
-								$route.params.id as string,
-								journal.id,
-							)
-						"
-						class="w-full max-w-none lg:max-w-none"
+			</div>
+		</template>
+		<template v-else-if="plan">
+			<!-- Header Section -->
+			<div class="space-y-1 lg:space-y-3">
+				<h1>{{ plan?.instrument?.name }} Plan</h1>
+				<div class="flex items-center gap-2 lg:gap-3 flex-wrap">
+					<Label
+						v-for="label in plan?.study_areas"
+						:key="label.name"
+						:type="label.name"
 					/>
 				</div>
+				<p class="text-text-grey">
+					{{ plan?.start_date ? formatDate(plan.start_date) : "" }} -
+					{{ plan?.end_date ? formatDate(plan.end_date) : "" }}
+				</p>
 			</div>
 
-			<!-- Goals Column -->
-			<div class="space-y-2 lg:space-y-6">
-				<h2>Your Goals</h2>
+			<!-- Main Content -->
+			<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
+				<!-- Journals Column -->
+				<div class="space-y-2 lg:space-y-6">
+					<div class="flex items-center justify-between gap-5">
+						<h2>Your Journals</h2>
+						<UPopover :ui="{ content: 'ring-0' }">
+							<UButton
+								icon="i-lucide-plus"
+								label="New Entry"
+								class="w-fit rounded-xl px-8! py-2! font-semibold"
+							/>
 
-				<div class="space-y-2 lg:space-y-3 pt-1 w-fit">
-					<div
-						v-for="(goal, index) in plan?.objectives"
-						:key="index"
-						class="flex items-center justify-between w-full gap-2"
-					>
-						<UCheckbox
-							v-model="goal.is_completed"
-							:label="goal.content"
-						/>
-						<UButton
-							icon="i-lucide-x"
-							color="neutral"
-							variant="ghost"
-							class="text-text-grey hover:text-error hover:bg-error/10 size-9 place-self-start"
-							@click="plansStore.removeObjective(planId, goal.id)"
-						/>
+							<template #content>
+								<div class="flex flex-col gap-2">
+									<UButton
+										v-for="type in types"
+										:key="type"
+										:label="type"
+										class="w-full px-8! py-2! font-semibold"
+										@click="addJorunal(type as JournalType)"
+									/>
+								</div>
+							</template>
+						</UPopover>
 					</div>
 
-					<div
-						class="flex items-center gap-3 mt-4 opacity-50 focus-within:opacity-100 transition-opacity"
-					>
-						<UCheckbox disabled />
-						<input
-							type="text"
-							v-model="newGoal"
-							@keydown.enter="addGoal"
-							placeholder="Add new goal..."
-							class="bg-transparent border-none outline-none focus:outline-none focus:ring-0 text-text font-semibold w-full placeholder:text-text-grey"
+					<div class="flex flex-col gap-4">
+						<SessionCard
+							v-for="journal in journalStore.getJournalsByPlanId(
+								planId,
+							)"
+							:key="journal.id"
+							:created_at="journal.created_at"
+							:title="journal.journal_type"
+							:instrument="plan?.instrument?.name ?? ''"
+							:total_time="journal.total_time"
+							:to="
+								getJournalRoute(
+									$route.params.id as string,
+									journal.id,
+								)
+							"
+							class="w-full max-w-none lg:max-w-none"
 						/>
 					</div>
 				</div>
-			</div>
-		</div>
 
-		<!-- Buttons -->
-		<div class="space-x-4 space-y-2 md:space-y-0 md:flex">
-			<UButton
-				color="primary"
-				class="lg:w-fit px-15"
-				icon="i-lucide:pen-line"
-				:to="`/plans/${planId}/edit`"
-				>Edit</UButton
-			>
-			<UModal
-				v-model:open="open"
-				close-icon="i-lucide-x"
-				title="Delete plan"
-			>
+				<!-- Goals Column -->
+				<div class="space-y-2 lg:space-y-6">
+					<h2>Your Goals</h2>
+
+					<div class="space-y-2 lg:space-y-3 pt-1 w-fit">
+						<div
+							v-for="(goal, index) in plan?.objectives"
+							:key="index"
+							class="flex items-center justify-between w-full gap-2"
+						>
+							<UCheckbox
+								v-model="goal.is_completed"
+								:label="goal.objective"
+							/>
+							<UButton
+								icon="i-lucide-x"
+								color="neutral"
+								variant="ghost"
+								class="text-text-grey hover:text-error hover:bg-error/10 size-9 place-self-start"
+								@click="plansStore.removeObjective(planId, goal.id)"
+							/>
+						</div>
+
+						<div
+							class="flex items-center gap-3 mt-4 opacity-50 focus-within:opacity-100 transition-opacity"
+						>
+							<UCheckbox disabled />
+							<input
+								type="text"
+								v-model="newGoal"
+								@keydown.enter="addGoal"
+								placeholder="Add new goal..."
+								class="bg-transparent border-none outline-none focus:outline-none focus:ring-0 text-text font-semibold w-full placeholder:text-text-grey"
+							/>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Buttons -->
+			<div class="space-x-4 space-y-2 md:space-y-0 md:flex">
 				<UButton
-					color="error"
+					color="primary"
 					class="lg:w-fit px-15"
-					icon="i-lucide:trash-2"
-					>Delete</UButton
+					icon="i-lucide:pen-line"
+					:to="`/plans/${planId}/edit`"
+					>Edit</UButton
 				>
-				<template #body>
-					<div class="text-center">
-						<h2>Are you sure you want to delete this plan?</h2>
-						<h3 class="text-text-grey">
-							This action can't be undone.
-						</h3>
-					</div>
-					<div class="flex items-center gap-4 mt-8">
-						<UButton label="Cancel" @click="open = false" />
-						<UButton
-							label="Delete"
-							color="error"
-							@click="
-								plansStore.deletePlan(planId);
-								navigateTo('/plans');
-							"
-						/>
-					</div>
-				</template>
-			</UModal>
-		</div>
+				<UModal
+					v-model:open="open"
+					close-icon="i-lucide-x"
+					title="Delete plan"
+				>
+					<UButton
+						color="error"
+						class="lg:w-fit px-15"
+						icon="i-lucide:trash-2"
+						>Delete</UButton
+					>
+					<template #body>
+						<div class="text-center">
+							<h2>Are you sure you want to delete this plan?</h2>
+							<h3 class="text-text-grey">
+								This action can't be undone.
+							</h3>
+						</div>
+						<div class="flex items-center gap-4 mt-8">
+							<UButton label="Cancel" @click="open = false" />
+							<UButton
+								label="Delete"
+								color="error"
+								:loading="plansStore.loading"
+								@click="async () => {
+									await plansStore.deletePlan(planId);
+									navigateTo('/plans');
+								}"
+							/>
+						</div>
+					</template>
+				</UModal>
+			</div>
+		</template>
 	</div>
 </template>

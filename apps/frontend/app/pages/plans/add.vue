@@ -1,26 +1,22 @@
 <script setup lang="ts">
-	import type { Instrument, StudyArea } from "~/types/common";
-	import type { Plan } from "~/types/plans";
+	import type { CreatePlanPayload } from "~/types/plans";
 	import type { PlanFormState } from "~/components/Form/Plan.vue";
 
 	const planStore = usePlanStore();
 	const router = useRouter();
 
-	const onSubmit = (state: PlanFormState) => {
-		const planData: Omit<Plan, "id" | "created_at"> = {
+	const onSubmit = async (state: PlanFormState) => {
+		if (!state.instrument) return;
+
+		const payload: CreatePlanPayload = {
 			start_date: state.startDate?.toString() || "",
 			end_date: state.endDate?.toString() || "",
-			is_completed: false,
-			objectives: state.objectives.map((o, idx) => ({
-				...o,
-				id: idx + 1,
-				created_at: new Date().toISOString(),
-			})),
-			instrument: state.instrument as Instrument,
-			study_areas: state.categories as StudyArea[],
+			objectives: state.objectives.map((o) => o.objective),
+			instrument_id: state.instrument.id,
+			study_area_ids: state.categories.map((c) => c.id),
 		};
 
-		planStore.addPlan(planData);
+		await planStore.addPlan(payload);
 		router.push("/plans");
 	};
 </script>
@@ -32,6 +28,6 @@
 			description="Define a new study plan for your Digital Studio library. Focus on clarity and flow."
 		/>
 
-		<FormPlan @submit="onSubmit" />
+		<FormPlan @submit="onSubmit" :loading="planStore.loading" />
 	</div>
 </template>

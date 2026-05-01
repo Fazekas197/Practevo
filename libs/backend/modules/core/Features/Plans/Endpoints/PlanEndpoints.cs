@@ -36,8 +36,8 @@ public static class PlanEndpoints
                     {
                         UserId = userId,
                         InstrumentId = dto.InstrumentId,
-                        StartDate = dto.StartDate,
-                        EndDate = dto.EndDate,
+                        StartDate = DateTime.SpecifyKind(dto.StartDate, DateTimeKind.Utc),
+                        EndDate = DateTime.SpecifyKind(dto.EndDate, DateTimeKind.Utc),
                     };
 
                     db.Plans.Add(plan);
@@ -68,7 +68,37 @@ public static class PlanEndpoints
                     await db.SaveChangesAsync();
                     await transaction.CommitAsync();
 
-                    return plan;
+                    var createdPlan = await db.Plans
+                        .Include(p => p.PlanObjectives)
+                        .Include(p => p.Instrument)
+                        .Include(p => p.PlanAreas)
+                        .ThenInclude(pa => pa.StudyArea)
+                        .FirstAsync(p => p.Id == plan.Id);
+
+                    return new PlanResponseDto
+                    {
+                        Id = createdPlan.Id,
+                        StartDate = createdPlan.StartDate,
+                        EndDate = createdPlan.EndDate,
+                        FinishDate = createdPlan.FinishDate,
+                        IsCompleted = createdPlan.IsCompleted,
+                        Instrument = new InstrumentResponseDto
+                        {
+                            Id = createdPlan.Instrument.Id,
+                            Name = createdPlan.Instrument.Name,
+                        },
+                        StudyAreas = createdPlan.PlanAreas.Select(pa => new StudyAreaResponseDto
+                        {
+                            Id = pa.StudyArea.Id,
+                            Name = pa.StudyArea.Name,
+                        }).ToList(),
+                        Objectives = createdPlan.PlanObjectives.Select(o => new PlanObjectiveResponseDto
+                        {
+                            Id = o.Id,
+                            Objective = o.Objective,
+                            IsCompleted = o.IsCompleted,
+                        }).ToList(),
+                    };
                 }
                 catch (Exception)
                 {
@@ -77,11 +107,7 @@ public static class PlanEndpoints
                 }
             });
 
-            return Results.Created($"/api/v1/plan/{result.Id}", new
-            {
-                Message = "Plan created successfully!",
-                PlanId = result.Id
-            });
+            return Results.Created($"/api/v1/plan/{result.Id}", result);
         });
 
         // GET USER PLANS
@@ -168,8 +194,8 @@ public static class PlanEndpoints
 
                     // Update scalar fields
                     plan.InstrumentId = dto.InstrumentId;
-                    plan.StartDate = dto.StartDate;
-                    plan.EndDate = dto.EndDate;
+                    plan.StartDate = DateTime.SpecifyKind(dto.StartDate, DateTimeKind.Utc);
+                    plan.EndDate = DateTime.SpecifyKind(dto.EndDate, DateTimeKind.Utc);
 
                     // Replace objectives: remove old, add new
                     db.PlanObjectives.RemoveRange(plan.PlanObjectives);
@@ -198,7 +224,39 @@ public static class PlanEndpoints
                     await db.SaveChangesAsync();
                     await transaction.CommitAsync();
 
-                    return Results.Ok("Plan updated successfully");
+                    var updatedPlan = await db.Plans
+                        .Include(p => p.PlanObjectives)
+                        .Include(p => p.Instrument)
+                        .Include(p => p.PlanAreas)
+                        .ThenInclude(pa => pa.StudyArea)
+                        .FirstAsync(p => p.Id == plan.Id);
+
+                    var responseDto = new PlanResponseDto
+                    {
+                        Id = updatedPlan.Id,
+                        StartDate = updatedPlan.StartDate,
+                        EndDate = updatedPlan.EndDate,
+                        FinishDate = updatedPlan.FinishDate,
+                        IsCompleted = updatedPlan.IsCompleted,
+                        Instrument = new InstrumentResponseDto
+                        {
+                            Id = updatedPlan.Instrument.Id,
+                            Name = updatedPlan.Instrument.Name,
+                        },
+                        StudyAreas = updatedPlan.PlanAreas.Select(pa => new StudyAreaResponseDto
+                        {
+                            Id = pa.StudyArea.Id,
+                            Name = pa.StudyArea.Name,
+                        }).ToList(),
+                        Objectives = updatedPlan.PlanObjectives.Select(o => new PlanObjectiveResponseDto
+                        {
+                            Id = o.Id,
+                            Objective = o.Objective,
+                            IsCompleted = o.IsCompleted,
+                        }).ToList(),
+                    };
+
+                    return Results.Ok(responseDto);
                 }
                 catch (Exception)
                 {
@@ -294,7 +352,14 @@ public static class PlanEndpoints
                     db.PlanObjectives.AddRange(newObjectives);
                     await db.SaveChangesAsync();
 
-                    return Results.Ok($"{newObjectives.Count} objectives added successfully");
+                    var responseDto = newObjectives.Select(o => new PlanObjectiveResponseDto
+                    {
+                        Id = o.Id,
+                        Objective = o.Objective,
+                        IsCompleted = o.IsCompleted
+                    }).ToList();
+
+                    return Results.Ok(responseDto);
                 }
                 catch (Exception)
                 {

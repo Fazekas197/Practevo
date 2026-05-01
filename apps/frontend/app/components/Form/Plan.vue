@@ -8,11 +8,12 @@
 		categories: StudyArea[];
 		startDate: any;
 		endDate: any;
-		objectives: { content: string; is_completed: boolean }[];
+		objectives: { objective: string; is_completed: boolean }[];
 	}
 
 	const props = defineProps<{
 		plan?: Plan;
+		loading?: boolean;
 	}>();
 
 	const emit = defineEmits<{
@@ -41,7 +42,7 @@
 		endDate: toCalendarDate(props.plan?.end_date) ?? defaultDate,
 		objectives: props.plan?.objectives?.length
 			? props.plan.objectives.map((o) => ({
-					content: o.content,
+					objective: o.objective,
 					is_completed: o.is_completed,
 				}))
 			: [],
@@ -58,7 +59,7 @@
 			state.endDate = toCalendarDate(p.end_date) ?? state.endDate;
 			state.objectives = p.objectives?.length
 				? p.objectives.map((o) => ({
-						content: o.content,
+						objective: o.objective,
 						is_completed: o.is_completed,
 					}))
 				: [];
@@ -69,7 +70,7 @@
 
 	const addObjective = () => {
 		state.objectives.push({
-			content: "",
+			objective: "",
 			is_completed: false,
 		});
 	};
@@ -108,7 +109,7 @@
 		}
 		if (
 			state.objectives.length === 0 ||
-			state.objectives.some((o) => !o.content.trim())
+			state.objectives.some((o) => !o.objective.trim())
 		) {
 			toast.add({
 				title: "Invalid objectives",
@@ -236,7 +237,7 @@
 					</span>
 
 					<input
-						v-model="obj.content"
+						v-model="obj.objective"
 						placeholder="Enter objective"
 					/>
 
@@ -253,7 +254,7 @@
 		<!-- Form Actions -->
 		<div class="flex items-center gap-4">
 			<UButton type="button" label="Cancel" variant="soft" />
-			<UButton type="submit" label="Save Plan" />
+			<UButton type="submit" label="Save Plan" :loading="loading" />
 		</div>
 	</UForm>
 </template>

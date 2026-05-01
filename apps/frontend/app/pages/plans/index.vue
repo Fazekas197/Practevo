@@ -8,6 +8,7 @@
 	const completedPlans = computed(() =>
 		planStore.plans.filter((plan) => plan.is_completed),
 	);
+	callOnce(() => planStore.fetchPlans());
 </script>
 
 <template>
@@ -23,63 +24,83 @@
 			to="/plans/add"
 		/>
 
-		<div class="space-y-5 lg:space-y-6">
-			<div
-				class="flex items-center lg:gap-x-10 justify-between lg:justify-start"
-			>
-				<h2>Active Study Plans</h2>
-				<Label :type="`${activePlans.length} CURRENT`" />
-			</div>
-			<div
-				class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 lg:gap-6"
-			>
-				<PlanCard
-					v-for="plan in activePlans"
-					:key="plan.id"
-					class="snap-start shrink-0"
-					:title="plan.instrument.name"
-					:dateRange="`${formatDate(plan.start_date)} - ${formatDate(plan.end_date)}`"
-					:goalsCompleted="
-						plan.objectives?.filter((o) => o.is_completed).length
-					"
-					:goalsTotal="plan.objectives?.length"
-					:journalsCount="
-						journalStore.getJournalsByPlanId(plan.id).length
-					"
-					:is-completed="plan.is_completed"
-					:completation-date="plan.completion_date"
-					:to="getPlanRoute(plan.id)"
-				/>
+		<div v-if="planStore.loading" class="space-y-5 lg:space-y-6">
+			<USkeleton class="h-8 w-48 mb-4" />
+			<div class="flex overflow-x-auto gap-4 lg:gap-6 pb-4">
+				<div
+					v-for="i in 2"
+					:key="i"
+					class="w-80 h-48 rounded-2xl bg-bg-secondary p-6 space-y-4 shrink-0"
+				>
+					<USkeleton class="h-6 w-1/3" />
+					<USkeleton class="h-8 w-2/3" />
+					<USkeleton class="h-4 w-full" />
+					<USkeleton class="h-4 w-full mt-auto" />
+				</div>
 			</div>
 		</div>
 
-		<div class="space-y-5 lg:space-y-6">
-			<div
-				class="flex items-center lg:gap-x-10 justify-between lg:justify-start"
-			>
-				<h2>Finished Plans</h2>
-				<Label :type="`${completedPlans.length} COMPLETED`" />
+		<template v-else>
+			<div class="space-y-5 lg:space-y-6">
+				<div
+					class="flex items-center lg:gap-x-10 justify-between lg:justify-start"
+				>
+					<h2>Active Study Plans</h2>
+					<Label :type="`${activePlans.length} CURRENT`" />
+				</div>
+				<div
+					class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 lg:gap-6"
+				>
+					<PlanCard
+						v-for="plan in activePlans"
+						:key="plan.id"
+						class="snap-start shrink-0"
+						:title="plan.instrument.name"
+						:dateRange="`${formatDate(plan.start_date)} - ${formatDate(plan.end_date)}`"
+						:goalsCompleted="
+							plan.objectives?.filter((o) => o.is_completed)
+								.length
+						"
+						:goalsTotal="plan.objectives?.length"
+						:journalsCount="
+							journalStore.getJournalsByPlanId(plan.id).length
+						"
+						:is-completed="plan.is_completed"
+						:completation-date="plan.finish_date"
+						:to="getPlanRoute(plan.id)"
+					/>
+				</div>
 			</div>
-			<div
-				class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 lg:gap-6"
-			>
-				<PlanCard
-					v-for="plan in completedPlans"
-					:key="plan.id"
-					class="snap-start shrink-0"
-					icon="i-lucide:music-2"
-					:title="plan.instrument.name"
-					:dateRange="`${formatDate(plan.start_date)} - ${formatDate(plan.end_date)}`"
-					:goalsCompleted="
-						plan.objectives?.filter((o) => o.is_completed).length
-					"
-					:goalsTotal="plan.objectives?.length"
-					:journalsCount="0"
-					:is-completed="plan.is_completed"
-					:completation-date="plan.completion_date"
-					:to="getPlanRoute(plan.id)"
-				/>
+
+			<div class="space-y-5 lg:space-y-6">
+				<div
+					class="flex items-center lg:gap-x-10 justify-between lg:justify-start"
+				>
+					<h2>Finished Plans</h2>
+					<Label :type="`${completedPlans.length} COMPLETED`" />
+				</div>
+				<div
+					class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 lg:gap-6"
+				>
+					<PlanCard
+						v-for="plan in completedPlans"
+						:key="plan.id"
+						class="snap-start shrink-0"
+						icon="i-lucide:music-2"
+						:title="plan.instrument.name"
+						:dateRange="`${formatDate(plan.start_date)} - ${formatDate(plan.end_date)}`"
+						:goalsCompleted="
+							plan.objectives?.filter((o) => o.is_completed)
+								.length
+						"
+						:goalsTotal="plan.objectives?.length"
+						:journalsCount="0"
+						:is-completed="plan.is_completed"
+						:completation-date="plan.finish_date"
+						:to="getPlanRoute(plan.id)"
+					/>
+				</div>
 			</div>
-		</div>
+		</template>
 	</div>
 </template>

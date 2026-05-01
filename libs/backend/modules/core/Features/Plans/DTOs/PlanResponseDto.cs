@@ -10,9 +10,9 @@ public sealed record PlanResponseDto
     [JsonPropertyName("end_date")] public DateTime? EndDate { get; init; }
     [JsonPropertyName("finish_date")] public DateTime? FinishDate { get; init; }
     [JsonPropertyName("is_completed")] public required bool IsCompleted { get; init; }
-    public required List<StudyAreaResponseDto> StudyAreas { get; init; }
-    public required InstrumentResponseDto Instrument { get; init; }
-    public required List<PlanObjectiveResponseDto> Objectives { get; init; }
+    [JsonPropertyName("study_areas")] public required List<StudyAreaResponseDto> StudyAreas { get; init; }
+    [JsonPropertyName("instrument")] public required InstrumentResponseDto Instrument { get; init; }
+    [JsonPropertyName("objectives")] public required List<PlanObjectiveResponseDto> Objectives { get; init; }
 }
 
 public sealed record InstrumentResponseDto

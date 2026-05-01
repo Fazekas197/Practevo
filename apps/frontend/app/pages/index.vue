@@ -43,7 +43,7 @@
 							journalStore.getJournalsByPlanId(plan.id).length
 						"
 						:is-completed="plan.is_completed"
-						:completation-date="plan.completion_date"
+						:completation-date="plan.finish_date"
 						:to="getPlanRoute(plan.id)"
 					/>
 				</div>

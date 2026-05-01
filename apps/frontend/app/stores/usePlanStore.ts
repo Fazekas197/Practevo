@@ -1,62 +1,153 @@
-import type { Plan } from "~/types/plans";
+import type { Plan, CreatePlanPayload, PlanObjective } from "~/types/plans";
 
 export const usePlanStore = defineStore("plan", () => {
 	const plans = ref<Plan[]>([]);
+	const loading = ref(false);
+	const error = ref<string | null>(null);
 
-	const addPlan = (plan: Omit<Plan, "id" | "created_at">) => {
-		const newPlan: Plan = {
-			...plan,
-			id: plans.value.length + 1,
-			created_at: formatDate(new Date()),
-		};
-		plans.value.push(newPlan);
-		return newPlan;
-	};
+	const { apiFetch } = useApiFetch();
+	const metadataStore = useMetadataStore();
+	const journalStore = useJournalStore(); // Keeping this as it's used in deletePlan
 
-	const updatePlan = (id: number, data: Omit<Plan, "id" | "created_at">) => {
-		const index = plans.value.findIndex((p) => p.id === id);
-		const existing = plans.value[index];
-		if (!existing) return;
-
-		plans.value[index] = {
-			...existing,
-			...data,
-			id: existing.id,
-			created_at: existing.created_at,
-		};
-
-		return plans.value[index];
-	};
-
-	const deletePlan = (id: number) => {
-		const journalStore = useJournalStore();
-		plans.value = plans.value.filter((p) => p.id !== id);
-		journalStore.deletePlanJournals(id);
-	};
-
-	const addObjective = (id: number, content: string) => {
-		const plan = getPlanById(id);
-		if (plan) {
-			if (!plan.objectives) plan.objectives = [];
-			const maxId = plan.objectives.reduce(
-				(max, obj) => Math.max(max, obj.id),
-				0,
-			);
-			plan.objectives.push({
-				id: maxId + 1,
-				content,
-				is_completed: false,
-				created_at: formatDate(new Date()),
-			});
+	const fetchPlans = async () => {
+		loading.value = true;
+		error.value = null;
+		try {
+			plans.value = await apiFetch<Plan[]>("/plan");
+		} catch (e: any) {
+			error.value = e.message || "Failed to fetch plans";
+			console.error("fetchPlans error:", e);
+		} finally {
+			loading.value = false;
 		}
 	};
 
-	const removeObjective = (planId: number, objectiveId: number) => {
-		const plan = getPlanById(planId);
-		if (plan && plan.objectives) {
-			plan.objectives = plan.objectives.filter(
-				(obj) => obj.id !== objectiveId,
+	const addPlan = async (payload: CreatePlanPayload) => {
+		loading.value = true;
+		error.value = null;
+		try {
+			const savedPlan = await apiFetch<Plan>("/plan", {
+				method: "POST",
+				body: payload,
+			});
+
+			plans.value.unshift(savedPlan);
+		} catch (e: any) {
+			error.value = e.message || "Failed to create plan";
+			console.error("addPlan error:", e);
+		} finally {
+			loading.value = false;
+		}
+	};
+
+	const updatePlan = async (id: number, payload: CreatePlanPayload) => {
+		loading.value = true;
+		error.value = null;
+		try {
+			const updatedPlan = await apiFetch<Plan>(`/plan/${id}`, {
+				method: "PUT",
+				body: payload,
+			});
+
+			const index = plans.value.findIndex((p) => p.id === id);
+			if (index !== -1) {
+				plans.value[index] = updatedPlan;
+			}
+		} catch (e: any) {
+			error.value = e.message || "Failed to update plan";
+			console.error("updatePlan error:", e);
+		} finally {
+			loading.value = false;
+		}
+	};
+
+	const deletePlan = async (id: number) => {
+		loading.value = true;
+		error.value = null;
+		try {
+			await apiFetch(`/plan/${id}`, { method: "DELETE" });
+			plans.value = plans.value.filter((p) => p.id !== id);
+			journalStore.deletePlanJournals(id);
+		} catch (e: any) {
+			error.value = e.message || "Failed to delete plan";
+			console.error("deletePlan error:", e);
+		} finally {
+			loading.value = false;
+		}
+	};
+
+	const addObjective = async (planId: number, objectiveText: string) => {
+		loading.value = true;
+		error.value = null;
+		try {
+			const newObjectives = await apiFetch<PlanObjective[]>(
+				`/plan/${planId}/objectives`,
+				{
+					method: "POST",
+					body: [objectiveText],
+				},
 			);
+
+			const plan = getPlanById(planId);
+			if (plan) {
+				if (!plan.objectives) plan.objectives = [];
+				plan.objectives.push(...newObjectives);
+			}
+		} catch (e: any) {
+			error.value = e.message || "Failed to add objective";
+			console.error("addObjective error:", e);
+		} finally {
+			loading.value = false;
+		}
+	};
+
+	const removeObjective = async (planId: number, objectiveId: number) => {
+		loading.value = true;
+		error.value = null;
+		try {
+			await apiFetch(`/plan/${planId}/${objectiveId}`, {
+				method: "DELETE",
+			});
+
+			const plan = getPlanById(planId);
+			if (plan && plan.objectives) {
+				plan.objectives = plan.objectives.filter(
+					(obj) => obj.id !== objectiveId,
+				);
+			}
+		} catch (e: any) {
+			error.value = e.message || "Failed to delete objective";
+			console.error("removeObjective error:", e);
+		} finally {
+			loading.value = false;
+		}
+	};
+
+	const toggleObjectiveCompletion = async (
+		planId: number,
+		objectiveId: number,
+	) => {
+		loading.value = true;
+		error.value = null;
+		try {
+			await apiFetch(`/plan/${planId}/objective/${objectiveId}/complete`, {
+				method: "PUT",
+			});
+
+			const plan = getPlanById(planId);
+			if (plan && plan.objectives) {
+				const objective = plan.objectives.find(
+					(o) => o.id === objectiveId,
+				);
+				if (objective) {
+					objective.is_completed = !objective.is_completed;
+				}
+			}
+		} catch (e: any) {
+			error.value = e.message || "Failed to toggle objective completion";
+			console.error("toggleObjectiveCompletion error:", e);
+		} finally {
+			loading.value = false;
 		}
 	};
 
@@ -66,11 +157,15 @@ export const usePlanStore = defineStore("plan", () => {
 
 	return {
 		plans,
+		loading,
+		error,
+		fetchPlans,
 		addPlan,
 		updatePlan,
+		deletePlan,
 		getPlanById,
 		addObjective,
 		removeObjective,
-		deletePlan,
+		toggleObjectiveCompletion,
 	};
 });
