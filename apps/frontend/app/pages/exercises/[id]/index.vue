@@ -10,9 +10,11 @@
 	// Fetch exercises if they aren't already in the store
 	callOnce(() => exerciseStore.fetchExercises());
 
+	const isDeleting = ref(false);
+
 	// Watch for loading finish to handle 404
 	watchEffect(() => {
-		if (!exerciseStore.loading && !exercise.value) {
+		if (!exerciseStore.loading && !exercise.value && !isDeleting.value) {
 			throw createError({
 				statusCode: 404,
 				statusMessage: "Exercise not found",
@@ -153,6 +155,7 @@
 								:loading="exerciseStore.loading"
 								@click="
 									async () => {
+										isDeleting = true;
 										await exerciseStore.deleteExercise(
 											exerciseId,
 										);

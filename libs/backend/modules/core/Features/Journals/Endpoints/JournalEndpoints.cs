@@ -34,11 +34,24 @@ public static class JournalEndpoints
                 db.Journals.Add(journal);
                 await db.SaveChangesAsync();
 
-                return Results.Created($"/api/v1/journal/{journal.Id}", new
+                var createdJournal = await db.Journals
+                    .Include(j => j.Plan)
+                    .ThenInclude(p => p.Instrument)
+                    .Include(j => j.JournalExercises)
+                    .FirstAsync(j => j.Id == journal.Id);
+
+                var response = new JournalResponseDto
                 {
-                    Message = "Journal created successfully!",
-                    JournalId = journal.Id
-                });
+                    Id = createdJournal.Id,
+                    JournalType = createdJournal.Type,
+                    TotalTime = createdJournal.TotalTime,
+                    CreatedAt = createdJournal.CreatedAt,
+                    InstrumentName = createdJournal.Plan.Instrument.Name,
+                    PlanId = createdJournal.PlanId,
+                    JournalExercises = [],
+                };
+
+                return Results.Created($"/api/v1/journal/{journal.Id}", response);
             }
             catch (Exception)
             {
@@ -112,11 +125,23 @@ public static class JournalEndpoints
                         await db.SaveChangesAsync();
                         await transaction.CommitAsync();
 
-                        return Results.Created($"/api/v1/journal/{journalId}/exercise/{journalExercise.Id}", new
+                        var createdExercise = await db.JournalExercises
+                            .Include(je => je.Exercise)
+                            .FirstAsync(je => je.Id == journalExercise.Id);
+
+                        var exerciseResponse = new JournalExerciseDto
                         {
-                            Message = "Journal exercise created successfully!",
-                            JournalExerciseId = journalExercise.Id
-                        });
+                            Id = createdExercise.Id,
+                            ExerciseId = createdExercise.ExerciseId,
+                            Name = createdExercise.Name ?? createdExercise.Exercise?.Name,
+                            Description = createdExercise.Description ?? createdExercise.Exercise?.Description,
+                            StudyTime = createdExercise.StudyTime,
+                            Bpm = createdExercise.Bpm,
+                            Notes = createdExercise.Notes,
+                        };
+
+                        return Results.Created($"/api/v1/journal/{journalId}/exercise/{journalExercise.Id}",
+                            exerciseResponse);
                     }
                     catch (Exception)
                     {
@@ -197,6 +222,7 @@ public static class JournalEndpoints
                     TotalTime = journal.TotalTime,
                     CreatedAt = journal.CreatedAt,
                     InstrumentName = instrument.Name,
+                    PlanId = journal.PlanId,
                     JournalExercises = journalExercises,
                 };
 
@@ -226,13 +252,14 @@ public static class JournalEndpoints
                         JournalType = journal.Type,
                         TotalTime = journal.TotalTime,
                         CreatedAt = journal.CreatedAt,
-                        InstrumentName = journal.Plan.Instrument.Name, // Directly access the nested property
+                        InstrumentName = journal.Plan.Instrument.Name,
+                        PlanId = journal.PlanId,
                         JournalExercises = journal.JournalExercises.Select(je => new JournalExerciseDto
                         {
                             Id = je.Id,
                             ExerciseId = je.ExerciseId,
                             Name = je.Name ??
-                                   je.Exercise!.Name, // EF Core handles null checks safely in SQL translations
+                                   je.Exercise!.Name,
                             Description = je.Description ?? je.Exercise!.Description,
                             StudyTime = je.StudyTime,
                             Bpm = je.Bpm,

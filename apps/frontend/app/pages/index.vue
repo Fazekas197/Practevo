@@ -4,6 +4,9 @@
 
 	const userStore = useUserStore();
 	const greeting = `Welcome, ${userStore.user?.first_name}!`;
+
+	callOnce(() => planStore.fetchPlans());
+	callOnce(() => journalStore.fetchJournals());
 </script>
 
 <template>
@@ -62,10 +65,7 @@
 						:key="index"
 						:created_at="journal.created_at"
 						:title="journal.journal_type"
-						:instrument="
-							planStore.getPlanById(journal.plan_id)?.instrument
-								?.name
-						"
+						:instrument="journal.instrument_name"
 						:total_time="journal.total_time"
 						:to="getJournalRoute(journal.plan_id, journal.id)"
 					/>

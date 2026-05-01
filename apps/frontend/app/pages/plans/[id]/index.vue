@@ -21,17 +21,29 @@
 		}
 	};
 
-	const addJorunal = (type: JournalType) => {
-		const journal = journalStore.addJournal(planId, type);
-		router.push(getJournalRoute(planId, journal.id));
+	const loadingType = ref<string | null>(null);
+
+	const addJorunal = async (type: JournalType) => {
+		loadingType.value = type;
+		const journal = await journalStore.addJournal({
+			plan_id: planId,
+			journal_type: type,
+		});
+		loadingType.value = null;
+		if (journal) {
+			router.push(getJournalRoute(planId, journal.id));
+		}
 	};
 
-	// Fetch plans if they aren't already in the store
+	// Fetch plans and journals if they aren't already in the store
 	callOnce(() => plansStore.fetchPlans());
+	callOnce(() => journalStore.fetchJournals());
+
+	const isDeleting = ref(false);
 
 	// Watch for loading finish to handle 404
 	watchEffect(() => {
-		if (!plansStore.loading && !plan.value) {
+		if (!plansStore.loading && !plan.value && !isDeleting.value) {
 			throw createError({
 				statusCode: 404,
 				statusMessage: "Plan not found",
@@ -92,6 +104,8 @@
 										:key="type"
 										:label="type"
 										class="w-full px-8! py-2! font-semibold"
+										:loading="loadingType === type"
+										:disabled="loadingType !== null"
 										@click="addJorunal(type as JournalType)"
 									/>
 								</div>
@@ -105,9 +119,9 @@
 								planId,
 							)"
 							:key="journal.id"
-							:created_at="journal.created_at"
+							:created_at="formatDate(journal.created_at)"
 							:title="journal.journal_type"
-							:instrument="plan?.instrument?.name ?? ''"
+							:instrument="journal.instrument_name"
 							:total_time="journal.total_time"
 							:to="
 								getJournalRoute(
@@ -132,7 +146,12 @@
 						>
 							<UCheckbox
 								:model-value="goal.is_completed"
-								@update:model-value="plansStore.toggleObjectiveCompletion(planId, goal.id)"
+								@update:model-value="
+									plansStore.toggleObjectiveCompletion(
+										planId,
+										goal.id,
+									)
+								"
 								:label="goal.objective"
 							/>
 							<UButton
@@ -197,6 +216,7 @@
 								:loading="plansStore.loading"
 								@click="
 									async () => {
+										isDeleting = true;
 										await plansStore.deletePlan(planId);
 										navigateTo('/plans');
 									}

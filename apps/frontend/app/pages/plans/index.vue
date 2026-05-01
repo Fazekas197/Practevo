@@ -9,6 +9,7 @@
 		planStore.plans.filter((plan) => plan.is_completed),
 	);
 	callOnce(() => planStore.fetchPlans());
+	callOnce(() => journalStore.fetchJournals());
 </script>
 
 <template>

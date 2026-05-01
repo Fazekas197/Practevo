@@ -13,5 +13,6 @@ public sealed record JournalResponseDto
     [JsonPropertyName("total_time")] public required decimal TotalTime { get; init; }
     [JsonPropertyName("created_at")] public required DateTime CreatedAt { get; init; }
     [JsonPropertyName("instrument_name")] public required string InstrumentName { get; init; }
-    public required List<JournalExerciseDto> JournalExercises { get; init; }
+    [JsonPropertyName("plan_id")] public required long PlanId { get; init; }
+    [JsonPropertyName("journal_exercises")] public required List<JournalExerciseDto> JournalExercises { get; init; }
 }
