@@ -52,7 +52,7 @@
 						class="text-green-500"
 						name="i-lucide:circle-check"
 					/>
-					<p>Completed {{ completationDate }}</p>
+					<p>Completed {{ formatDate(completationDate) }}</p>
 				</div>
 			</div>
 		</div>

@@ -43,7 +43,7 @@
 						:type="exercise.study_area?.name ?? 'Uncategorized'"
 					/>
 					<p class="text-sm lg:text-base text-text-grey">
-						Created at {{ exercise.created_at }}
+						Created at {{ formatDate(exercise.created_at) }}
 					</p>
 				</div>
 			</div>
