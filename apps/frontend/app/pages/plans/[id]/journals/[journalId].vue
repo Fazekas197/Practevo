@@ -33,8 +33,8 @@
 		state.exercise = undefined;
 		state.custom_name = "";
 		state.custom_description = "";
-		state.duration = 0;
-		state.bpm = 0;
+		state.duration = 5;
+		state.bpm = 120;
 		state.notes = "";
 	};
 
