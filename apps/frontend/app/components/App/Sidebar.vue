@@ -15,9 +15,7 @@
 		class="hidden lg:flex sticky top-0 h-dvh bg-bg-secondary border-r border-bg-tertiary"
 	>
 		<template #header>
-			<p class="text-xl font-bold text-text leading-tight">
-				Areté Studio
-			</p>
+			<p class="text-xl font-bold text-text leading-tight">Practevo</p>
 		</template>
 
 		<template #default>

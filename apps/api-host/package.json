@@ -1,5 +1,5 @@
 {
-	"name": "@arete/api",
+	"name": "@practevo/api",
 	"scripts": {
 		"dev": "dotnet watch run"
 	}
