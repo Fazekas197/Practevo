@@ -119,7 +119,7 @@
 								planId,
 							)"
 							:key="journal.id"
-							:created_at="formatDate(journal.created_at)"
+							:created_at="journal.created_at"
 							:title="journal.journal_type"
 							:instrument="journal.instrument_name"
 							:total_time="journal.total_time"

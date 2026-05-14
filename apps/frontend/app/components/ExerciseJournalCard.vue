@@ -26,16 +26,20 @@
 		<!-- TOP SECTION -->
 		<div class="space-y-2">
 			<div class="flex justify-between">
-				<component :is="to ? 'NuxtLink' : 'div'" :to="to ?? undefined">
+				<NuxtLink v-if="to" :to="to">
 					<div class="flex items-center gap-x-2">
 						<h3>{{ title }}</h3>
 						<UIcon
-							v-if="to"
 							name="i-lucide-arrow-right"
 							class="size-4 my-auto"
 						/>
 					</div>
-				</component>
+				</NuxtLink>
+				<div v-else>
+					<div class="flex items-center gap-x-2">
+						<h3>{{ title }}</h3>
+					</div>
+				</div>
 				<UButton
 					variant="ghost"
 					icon="i-lucide-trash-2"
