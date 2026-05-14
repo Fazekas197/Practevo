@@ -66,11 +66,6 @@
 			placeholder: "Enter your password",
 			required: true,
 		},
-		{
-			name: "remember",
-			type: "checkbox",
-			label: "Remember me",
-		},
 	];
 
 	// Register fields
