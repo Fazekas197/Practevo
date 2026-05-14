@@ -29,7 +29,17 @@
 				<div
 					class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 lg:gap-6 lg:min-w-md"
 				>
+					<div
+						v-if="planStore.loading"
+						class="w-80 h-48 rounded-2xl bg-bg-secondary p-6 space-y-4 shrink-0"
+					>
+						<USkeleton class="h-6 w-1/3" />
+						<USkeleton class="h-8 w-2/3" />
+						<USkeleton class="h-4 w-full" />
+						<USkeleton class="h-4 w-full mt-auto" />
+					</div>
 					<PlanCard
+						v-else
 						v-for="plan in planStore.plans
 							.slice(0, 2)
 							.filter((plan) => !plan.is_completed)"
@@ -57,6 +67,13 @@
 				<h2>Recent Sessions</h2>
 
 				<div class="flex flex-col gap-4">
+					<div
+						v-if="journalStore.loading"
+						class="w-full md:w-96 rounded-2xl bg-bg-secondary p-6 space-y-4 shrink-0"
+					>
+						<USkeleton class="h-4 w-full" />
+						<USkeleton class="h-8 w-2/3" />
+					</div>
 					<SessionCard
 						v-for="(journal, index) in journalStore.journals.slice(
 							0,
