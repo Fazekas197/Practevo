@@ -31,7 +31,7 @@
 <template>
 	<div class="flex flex-col h-full">
 		<!-- Header -->
-		<div class="px-5 pt-6 pb-4">
+		<div class="hidden lg:block px-5 pt-6 pb-4">
 			<p
 				class="text-xs font-semibold tracking-widest uppercase text-text-grey"
 			>

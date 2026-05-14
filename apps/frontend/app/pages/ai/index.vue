@@ -30,7 +30,13 @@
 				<div class="flex items-center gap-5">
 					<h2>Choose your professor</h2>
 					<!-- Mobile-only: History button → slideover trigger -->
-					<USlideover side="right" class="lg:hidden">
+					<USlideover
+						side="right"
+						class="lg:hidden"
+						:overlay="false"
+						title="Recent Discussions"
+						:ui="{ title: 'text-white', header: 'px-8!' }"
+					>
 						<UButton
 							icon="i-lucide-history"
 							label="History"
