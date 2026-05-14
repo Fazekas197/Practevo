@@ -29,9 +29,7 @@
 </script>
 
 <template>
-	<aside
-		class="px-6 py-4 hidden lg:flex flex-col shrink-0 bg-bg-black fixed right-0 top-0 h-dvh z-10"
-	>
+	<div class="flex flex-col h-full">
 		<!-- Header -->
 		<div class="px-5 pt-6 pb-4">
 			<p
@@ -47,7 +45,7 @@
 				v-for="conv in conversations"
 				:key="conv.id"
 				to="/"
-				class="group flex flex-col gap-1 w-72 xl:w-80 p-4 rounded-xl transition-colors hover:bg-bg-tertiary/50 cursor-pointer"
+				class="group flex flex-col gap-1 lg:w-72 xl:w-96 p-4 rounded-xl transition-colors hover:bg-bg-tertiary/50 cursor-pointer"
 			>
 				<div class="flex items-center justify-between">
 					<p
@@ -64,5 +62,5 @@
 				</p>
 			</NuxtLink>
 		</div>
-	</aside>
+	</div>
 </template>

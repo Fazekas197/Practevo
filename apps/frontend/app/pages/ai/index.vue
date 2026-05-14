@@ -29,12 +29,18 @@
 			<div class="space-y-5 lg:space-y-6">
 				<div class="flex items-center gap-5">
 					<h2>Choose your professor</h2>
-					<!-- Mobile-only: History button -->
-					<UButton
-						icon="i-lucide-history"
-						label="History"
-						class="w-fit rounded-xl px-8! py-2! font-semibold lg:hidden"
-					/>
+					<!-- Mobile-only: History button → slideover trigger -->
+					<USlideover side="right" class="lg:hidden">
+						<UButton
+							icon="i-lucide-history"
+							label="History"
+							class="w-fit rounded-xl px-8! py-2! font-semibold"
+						/>
+
+						<template #body>
+							<AIHistorySidebar />
+						</template>
+					</USlideover>
 				</div>
 
 				<div
@@ -51,7 +57,11 @@
 			</div>
 		</div>
 
-		<!-- Desktop-only: History sidebar -->
-		<AIHistorySidebar />
+		<!-- Desktop-only: fixed History sidebar -->
+		<aside
+			class="hidden lg:flex flex-col px-6 py-4 shrink-0 bg-bg-black fixed right-0 top-0 h-dvh z-10"
+		>
+			<AIHistorySidebar />
+		</aside>
 	</div>
 </template>
