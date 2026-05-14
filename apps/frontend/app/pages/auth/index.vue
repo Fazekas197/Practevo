@@ -183,8 +183,51 @@
 		}
 	}
 
+	// Template ref to access the form's internal state
+	const authFormRef = ref<any>(null);
+
 	function toggleMode() {
 		isRegister.value = !isRegister.value;
+	}
+
+	const isResettingPassword = ref(false);
+
+	async function forgotPassword() {
+		// Trigger the form's built-in email validation to show inline errors
+		const result = await authFormRef.value?.formRef?.validate({
+			name: "email",
+			silent: true,
+		});
+
+		if (!result) return;
+
+		const email = authFormRef.value?.state?.email?.trim();
+		if (!email) return;
+
+		isResettingPassword.value = true;
+
+		const { error } = await supabase.auth.resetPasswordForEmail(email, {
+			redirectTo: `${window.location.origin}/auth/reset-password`,
+		});
+
+		isResettingPassword.value = false;
+
+		if (error) {
+			toast.add({
+				title: "Reset Failed",
+				description: error.message,
+				color: "error",
+				icon: "i-lucide-alert-circle",
+			});
+		} else {
+			toast.add({
+				title: "Check your email",
+				description:
+					"We've sent you a password reset link. Please check your inbox.",
+				color: "success",
+				icon: "i-lucide-mail-check",
+			});
+		}
 	}
 </script>
 
@@ -197,32 +240,50 @@
 			:providers="providers"
 			:title="title"
 			:description="description"
-			:submit="{ label: submitLabel, block: true }"
+			:submit="{
+				label: submitLabel,
+				block: true,
+				loading: isResettingPassword,
+			}"
 			@submit="onSubmit"
+			ref="authFormRef"
 		>
 			<template #footer>
 				<template v-if="!isRegister">
-					<p>
-						Aren't a member yet?
+					<div
+						class="flex flex-col items-center justify-center gap-3 text-sm text-text-grey mt-2"
+					>
+						<p>
+							Don't have an account?
+							<span
+								class="text-primary font-medium cursor-pointer hover:underline transition-all"
+								@click="toggleMode"
+							>
+								Sign up</span
+							>
+						</p>
 						<span
-							class="text-primary font-medium cursor-pointer"
-							@click="toggleMode"
+							class="text-primary font-medium cursor-pointer hover:underline transition-all"
+							@click="forgotPassword"
 						>
-							Get Started</span
-						>
-					</p>
+							Forgot your password?
+						</span>
+					</div>
 				</template>
 				<template v-else>
-					<p>
-						Already a member?
-						<span
-							class="text-primary font-medium cursor-pointer"
-							@click="toggleMode"
-						>
-							Log in</span
-						>
-					</p>
-					<ULink> </ULink>
+					<div
+						class="flex flex-col items-center justify-center gap-3 text-sm text-text-grey mt-2"
+					>
+						<p>
+							Already have an account?
+							<span
+								class="text-primary font-medium cursor-pointer hover:underline transition-all"
+								@click="toggleMode"
+							>
+								Log in</span
+							>
+						</p>
+					</div>
 				</template>
 			</template>
 		</UAuthForm>
