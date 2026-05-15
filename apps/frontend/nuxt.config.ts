@@ -1,17 +1,18 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
+import { fileURLToPath } from "node:url";
+
 export default defineNuxtConfig({
 	compatibilityDate: "2025-07-15",
 	future: {
 		compatibilityVersion: 4,
 	},
 	srcDir: "app",
-	devtools: { enabled: true },
-	modules: ["@nuxt/ui", "@pinia/nuxt", "@nuxtjs/supabase"],
+	devtools: { enabled: false },
+	modules: ["@comark/nuxt", "@nuxt/ui", "@pinia/nuxt", "@nuxtjs/supabase"],
 	supabase: {
 		redirectOptions: {
-			login: "/auth", // Send unauthenticated users here
-			callback: "/auth/confirm", // Supabase OAuth callback route
-			exclude: ["/auth", "/auth/*"], // DO NOT redirect if they are already on the auth pages!
+			login: "/auth",
+			callback: "/auth/confirm",
+			exclude: ["/auth", "/auth/*"],
 		},
 	},
 	runtimeConfig: {
