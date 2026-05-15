@@ -26,10 +26,9 @@ Acesta este nivelul următor al "detectorului de minciuni". Dacă la o singură 
 </script>
 
 <template>
-	<div class="lg:pr-76 xl:pr-84 2xl:pr-96">
-		<!-- Main content -->
+	<div class="lg:pr-76 xl:pr-84 2xl:pr-96 flex flex-col h-[calc(100dvh-11.5rem)] lg:h-[calc(100dvh-6rem)]">
 		<div
-			class="space-y-7 lg:space-y-10 flex items-baseline justify-between"
+			class="space-y-7 lg:space-y-10 flex items-baseline justify-between shrink-0"
 		>
 			<PageHeader title="AI Assistant" description="" />
 
@@ -46,21 +45,23 @@ Acesta este nivelul următor al "detectorului de minciuni". Dacă la o singură 
 					size="xl"
 					class="w-fit rounded-xl text-white"
 				/>
-
 				<template #body>
 					<AIHistorySidebar />
 				</template>
 			</USlideover>
 		</div>
 
-		<!-- Chat messages test -->
-		<div class="space-y-4">
+		<div class="flex-1 overflow-y-auto space-y-4 py-4">
 			<AIChatBubble
 				v-for="(msg, i) in testMessages"
 				:key="i"
 				:message="msg.message"
 				:role="msg.role"
 			/>
+		</div>
+
+		<div class="shrink-0 py-4">
+			<UChatPrompt variant="soft" />
 		</div>
 
 		<!-- Desktop-only: fixed History sidebar -->
