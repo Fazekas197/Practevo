@@ -34,9 +34,11 @@
 		:parts="[{ type: 'text', text: message }]"
 	>
 		<template #content>
-			<div class="prose text-white">
-				<Comark :markdown="message" :streaming="streaming" />
-			</div>
+			<Comark
+				class="ai-response"
+				:markdown="message"
+				:streaming="streaming"
+			/>
 		</template>
 	</UChatMessage>
 </template>

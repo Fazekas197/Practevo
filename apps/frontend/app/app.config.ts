@@ -95,5 +95,10 @@ export default defineAppConfig({
 		skeleton: {
 			base: "bg-bg-tertiary",
 		},
+		chatMessage: {
+			slots: {
+				container: "p-0!",
+			},
+		},
 	},
 });

@@ -74,3 +74,201 @@
 		scrollbar-color: var(--color-bg-tertiary) transparent;
 	}
 }
+
+/* ================================================
+   AI Response Markdown Styles
+   Scoped to .ai-response to avoid global bleed
+   ================================================ */
+
+.ai-response {
+	color: var(--color-text-secondary);
+	font-size: 0.9375rem; /* 15px */
+	line-height: 1.75;
+	word-break: break-word;
+}
+
+/* --- Spacing between block elements --- */
+.ai-response > * + * {
+	margin-top: 1rem;
+}
+
+/* --- Headings --- */
+.ai-response h1,
+.ai-response h2,
+.ai-response h3,
+.ai-response h4,
+.ai-response h5,
+.ai-response h6 {
+	color: var(--color-text) !important;
+	font-weight: 600 !important;
+	line-height: 1.3;
+	margin-top: 1.5rem !important;
+	margin-bottom: 0.5rem !important;
+}
+
+.ai-response h1 {
+	font-size: 1.5rem;
+}
+.ai-response h2 {
+	font-size: 1.25rem;
+}
+.ai-response h3 {
+	font-size: 1.1rem;
+}
+.ai-response h4,
+.ai-response h5,
+.ai-response h6 {
+	font-size: 1rem;
+}
+
+/* --- Paragraphs --- */
+.ai-response p {
+	color: var(--color-text-secondary) !important;
+	margin: 0 !important;
+	font-size: 0.9375rem !important;
+}
+
+.ai-response p + p {
+	margin-top: 0.75rem !important;
+}
+
+/* --- Lists --- */
+.ai-response ul,
+.ai-response ol {
+	padding-left: 1.625rem;
+	margin: 0.25rem 0 !important;
+	color: var(--color-text-secondary) !important;
+}
+
+.ai-response li {
+	margin: 0.3rem 0 !important;
+	color: var(--color-text-secondary) !important;
+	font-size: 0.9375rem !important;
+	padding-left: 0.25rem;
+}
+
+/* Nested lists */
+.ai-response li > ul,
+.ai-response li > ol {
+	margin: 0.25rem 0 !important;
+}
+
+/* --- Bold & Italic --- */
+.ai-response strong {
+	color: var(--color-text) !important;
+	font-weight: 600 !important;
+}
+
+.ai-response em {
+	color: var(--color-text-secondary) !important;
+	font-style: italic;
+}
+
+/* --- Inline code --- */
+.ai-response code {
+	background: var(--color-bg-tertiary) !important;
+	color: var(--color-text) !important;
+	font-family: "Fira Code", "Cascadia Code", monospace;
+	font-size: 0.8125rem !important;
+	padding: 0.15rem 0.4rem !important;
+	border-radius: 4px !important;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* --- Code blocks --- */
+.ai-response pre {
+	background: var(--color-bg-black) !important;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 8px !important;
+	padding: 1rem 1.25rem !important;
+	overflow-x: auto;
+	margin: 0.75rem 0 !important;
+}
+
+.ai-response pre code {
+	background: transparent !important;
+	border: none !important;
+	padding: 0 !important;
+	font-size: 0.8125rem !important;
+	color: var(--color-text-secondary) !important;
+	line-height: 1.7;
+}
+
+/* --- Blockquote --- */
+.ai-response blockquote {
+	border-left: 3px solid var(--color-primary) !important;
+	margin: 0.75rem 0 !important;
+	padding: 0.5rem 0 0.5rem 1rem !important;
+	color: var(--color-text-grey) !important;
+	font-style: italic;
+	background: transparent;
+}
+
+.ai-response blockquote p {
+	margin: 0 !important;
+	color: var(--color-text-grey) !important;
+}
+
+/* --- Horizontal rule --- */
+.ai-response hr {
+	border: none !important;
+	border-top: 1px solid var(--color-bg-tertiary) !important;
+	margin: 1.25rem 0 !important;
+}
+
+/* --- Tables --- */
+.ai-response table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.875rem;
+	margin: 0.75rem 0 !important;
+	border-radius: 8px;
+	overflow: hidden;
+	border: 1px solid var(--color-bg-tertiary);
+}
+
+.ai-response thead {
+	background: var(--color-bg-tertiary);
+}
+
+.ai-response th {
+	color: var(--color-text) !important;
+	font-weight: 600 !important;
+	text-align: left;
+	padding: 0.625rem 1rem !important;
+	font-size: 0.8125rem !important;
+	border-bottom: 1px solid var(--color-bg-tertiary);
+}
+
+.ai-response td {
+	color: var(--color-text-secondary) !important;
+	padding: 0.625rem 1rem !important;
+	font-size: 0.875rem !important;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.ai-response tr:last-child td {
+	border-bottom: none;
+}
+
+.ai-response tbody tr:hover {
+	background: rgba(255, 255, 255, 0.03);
+}
+
+/* --- Links --- */
+.ai-response a {
+	color: var(--color-secondary) !important;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.ai-response a:hover {
+	color: var(--color-text) !important;
+}
+
+/* --- Images --- */
+.ai-response img {
+	max-width: 100%;
+	border-radius: 8px;
+	margin: 0.5rem 0;
+}
