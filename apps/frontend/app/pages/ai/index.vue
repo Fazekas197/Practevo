@@ -26,7 +26,9 @@ Acesta este nivelul următor al "detectorului de minciuni". Dacă la o singură 
 </script>
 
 <template>
-	<div class="lg:pr-76 xl:pr-84 2xl:pr-96 flex flex-col h-[calc(100dvh-11.5rem)] lg:h-[calc(100dvh-6rem)]">
+	<div
+		class="lg:pr-76 xl:pr-84 2xl:pr-96 flex flex-col h-[calc(100dvh-11.5rem)] lg:h-[calc(100dvh-6rem)]"
+	>
 		<div
 			class="space-y-7 lg:space-y-10 flex items-baseline justify-between shrink-0"
 		>
@@ -61,7 +63,17 @@ Acesta este nivelul următor al "detectorului de minciuni". Dacă la o singură 
 		</div>
 
 		<div class="shrink-0 py-4">
-			<UChatPrompt variant="soft" />
+			<UChatPrompt
+				variant="soft"
+				:maxrows="4"
+				autoresize
+				:ui="{
+					root: 'bg-bg-secondary',
+					body: 'items-center bg-bg-secondary',
+				}"
+			>
+				<UChatPromptSubmit class="rounded-full p-2 lg:p-2 w-fit!" />
+			</UChatPrompt>
 		</div>
 
 		<!-- Desktop-only: fixed History sidebar -->
