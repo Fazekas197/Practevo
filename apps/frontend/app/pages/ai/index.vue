@@ -26,7 +26,7 @@ Acesta este nivelul următor al "detectorului de minciuni". Dacă la o singură 
 </script>
 
 <template>
-	<div class="lg:pr-72 xl:pr-80">
+	<div class="lg:pr-76 xl:pr-84 2xl:pr-96">
 		<!-- Main content -->
 		<div
 			class="space-y-7 lg:space-y-10 flex items-baseline justify-between"
