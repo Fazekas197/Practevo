@@ -1,9 +1,8 @@
+using Backend.Modules.AiAssistant.Infrastructure;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.AspNetCore.Mvc;
-using OpenAI;
-using OpenAI.Chat;
 
 namespace Backend.Modules.AiAssistant.Features.Assistant.Endpoints;
 
@@ -15,27 +14,21 @@ public static class AssistantEndpoints
 
         group.MapGet("/ping", () => Results.Ok("AI Assistant is online!"));
 
-        group.MapPost("/chat", async ([FromBody] string message, [FromServices] OpenAIClient openAiClient) =>
+        group.MapPost("/chat", async ([FromBody] string message, [FromServices] OpenRouterService openRouter) =>
         {
-            // Fallback model if not provided
-            const string modelId = "nvidia/nemotron-3-super-120b-a12b:free";
-
-            // Create client for specific model
-            var chatClient = openAiClient.GetChatClient(modelId);
-
-            // Construct messages dynamically
-            var messages = new List<ChatMessage>
+            var request = new OpenRouterRequest
             {
-                new SystemChatMessage("You are a helpful AI assistant."),
-                new UserChatMessage(message)
+                Model = "nvidia/nemotron-3-super-120b-a12b:free",
+                Messages =
+                [
+                    new OpenRouterMessage { Role = "system", Content = "You are a helpful AI assistant." },
+                    new OpenRouterMessage { Role = "user", Content = message }
+                ]
             };
 
-            ChatCompletion completion = await chatClient.CompleteChatAsync(messages);
+            var reply = await openRouter.ChatAsync(request);
 
-            return Results.Ok(new
-            {
-                Response = completion.Content[0].Text
-            });
+            return Results.Ok(new { Response = reply });
         });
     }
 }

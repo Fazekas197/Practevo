@@ -1,7 +1,6 @@
+using Backend.Modules.AiAssistant.Infrastructure;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using OpenAI;
-using System.ClientModel;
 
 namespace Backend.Modules.AiAssistant;
 
@@ -10,17 +9,14 @@ public static class AiAssistantModuleExtensions
     public static IServiceCollection AddAiAssistantModule(this IServiceCollection services,
         IConfiguration configuration)
     {
-        services.AddSingleton<OpenAIClient>(_ =>
+        var apiKey = configuration["OpenRouter:ApiKey"]
+                     ?? throw new InvalidOperationException("OpenRouter API key is missing in configuration.");
+
+        services.AddHttpClient<OpenRouterService>(client =>
         {
-            var apiKey = configuration["OpenRouter:ApiKey"]
-                         ?? throw new InvalidOperationException("OpenRouter API key is missing in configuration.");
-
-            var options = new OpenAIClientOptions
-            {
-                Endpoint = new Uri("https://openrouter.ai/api/v1")
-            };
-
-            return new OpenAIClient(new ApiKeyCredential(apiKey), options);
+            client.DefaultRequestHeaders.Add("Authorization", $"Bearer {apiKey}");
+            client.DefaultRequestHeaders.Add("HTTP-Referer", "https://practevo.com");
+            client.DefaultRequestHeaders.Add("X-Title", "Practevo");
         });
 
         return services;
