@@ -1,5 +1,6 @@
 using Backend.Modules.Core;
 using Backend.Modules.Identity;
+using Backend.Modules.AiAssistant;
 using Backend.Modules.Identity.Features.Profiles.Endpoints;
 using Backend.Modules.Core.Features.Exercises.Endpoints;
 using Backend.Modules.Core.Features.Plans.Endpoints;
@@ -20,6 +21,7 @@ builder.Services.AddCors(options =>
 
 builder.Services.AddCoreModule(builder.Configuration);
 builder.Services.AddIdentityModule(builder.Configuration);
+builder.Services.AddAiAssistantModule(builder.Configuration);
 
 var app = builder.Build();
 
