@@ -4,6 +4,7 @@ using Backend.Modules.Identity.Features.Profiles.Endpoints;
 using Backend.Modules.Core.Features.Exercises.Endpoints;
 using Backend.Modules.Core.Features.Plans.Endpoints;
 using Backend.Modules.Core.Features.Journals.Endpoints;
+using Backend.Modules.AiAssistant.Features.Assistant.Endpoints;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -34,5 +35,6 @@ apiV1.MapIdentityEndpoints();
 apiV1.MapExerciseEndpoints();
 apiV1.MapPlanEndpoints();
 apiV1.MapJournalEndpoints();
+apiV1.MapAssistantEndpoints();
 
 app.Run();
