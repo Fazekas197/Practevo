@@ -19,7 +19,30 @@ public static class AssistantEndpoints
     {
         var group = builder.MapGroup("/assistant").RequireAuthorization();
 
-        group.MapGet("/ping", () => Results.Ok(AgentRegistry.Agents[AgentType.Teacher].ModelId));
+        group.MapGet("/sessions", async (
+            ClaimsPrincipal user,
+            [FromServices] AiAssistantDbContext dbContext) =>
+        {
+            var userId = user.GetUserId();
+
+            var sessions = await dbContext.ChatSessions
+                .Where(s => s.UserId == userId)
+                .OrderByDescending(s => s.CreatedAt)
+                .Select(s => new SessionDto(
+                    s.Id,
+                    s.Title,
+                    s.CreatedAt,
+                    s.Messages.OrderBy(m => m.CreatedAt).Select(m => new MessageDto(
+                        m.Id,
+                        m.Message,
+                        m.IsQuestion,
+                        m.CreatedAt
+                    )).ToList()
+                ))
+                .ToListAsync();
+
+            return Results.Ok(sessions);
+        });
 
         group.MapPost("/chat", async (
             [FromBody] ChatRequest request,
@@ -96,7 +119,7 @@ public static class AssistantEndpoints
                 Message = request.Message,
                 IsQuestion = true
             };
-            
+
             var assistantMessage = new ChatMessage
             {
                 Session = session,
