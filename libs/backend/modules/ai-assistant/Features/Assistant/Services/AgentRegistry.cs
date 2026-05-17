@@ -11,7 +11,8 @@ public sealed record Agent(
     float? Temperature = null,
     int? MaxTokens = null)
 {
-    public OpenRouterRequest ToRequest(string userMessage, string? systemPromptOverride = null, IEnumerable<OpenRouterMessage>? history = null)
+    public OpenRouterRequest ToRequest(string userMessage, string? systemPromptOverride = null,
+        IEnumerable<OpenRouterMessage>? history = null)
     {
         var extraFields = new Dictionary<string, JsonElement>();
 
