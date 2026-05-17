@@ -8,23 +8,32 @@ namespace Backend.Modules.AiAssistant.Features.Assistant.Services;
 public sealed record Agent(
     string ModelId,
     string SystemPrompt,
-    float Temperature,
-    int MaxTokens)
+    float? Temperature = null,
+    int? MaxTokens = null)
 {
-    public OpenRouterRequest ToRequest(string userMessage, string? systemPromptOverride = null) => new()
+    public OpenRouterRequest ToRequest(string userMessage, string? systemPromptOverride = null)
     {
-        Model = ModelId,
-        Messages =
-        [
-            new OpenRouterMessage { Role = "system", Content = systemPromptOverride ?? SystemPrompt },
-            new OpenRouterMessage { Role = "user", Content = userMessage }
-        ],
-        ExtraFields = new Dictionary<string, JsonElement>
+        var extraFields = new Dictionary<string, JsonElement>();
+
+        AddIfNotNull("temperature", Temperature);
+        AddIfNotNull("max_tokens", MaxTokens);
+
+        return new OpenRouterRequest
         {
-            ["temperature"] = JsonSerializer.SerializeToElement(Temperature),
-            ["max_tokens"] = JsonSerializer.SerializeToElement(MaxTokens)
+            Model = ModelId,
+            Messages =
+            [
+                new() { Role = "system", Content = systemPromptOverride ?? SystemPrompt },
+                new() { Role = "user", Content = userMessage }
+            ],
+            ExtraFields = extraFields.Count > 0 ? extraFields : null
+        };
+
+        void AddIfNotNull<T>(string key, T? value) where T : struct
+        {
+            if (value.HasValue) extraFields[key] = JsonSerializer.SerializeToElement(value.Value);
         }
-    };
+    }
 }
 
 public enum AgentType
