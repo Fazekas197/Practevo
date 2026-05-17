@@ -17,17 +17,28 @@ public static class AssistantEndpoints
 
         group.MapPost("/chat", async ([FromBody] string message, [FromServices] OpenRouterService openRouter) =>
         {
-            var request = new OpenRouterRequest
-            {
-                Model = "nvidia/nemotron-3-super-120b-a12b:free",
-                Messages =
-                [
-                    new OpenRouterMessage { Role = "system", Content = "You are a helpful AI assistant." },
-                    new OpenRouterMessage { Role = "user", Content = message }
-                ]
-            };
+            // --- Intent classification via Router agent ---
+            var routerPrompt = AgentRegistry.Router.SystemPrompt
+                .Replace("{VALID_AGENTS}", string.Join(", ", Enum.GetNames<AgentType>()));
 
-            var reply = await openRouter.ChatAsync(request);
+            var routerReply = await openRouter.ChatAsync(
+                AgentRegistry.Router.ToRequest(message, routerPrompt));
+
+            Console.WriteLine($"[Router] Raw reply: \"{routerReply}\"");
+
+            if (!Enum.TryParse<AgentType>(routerReply?.Trim(), ignoreCase: true, out var agentType))
+            {
+                agentType = AgentType.Teacher;
+                Console.WriteLine($"[Router] Parse failed — defaulting to {agentType}");
+            }
+            else
+            {
+                Console.WriteLine($"[Router] Resolved to {agentType}");
+            }
+
+            // --- Main agent call ---
+            var agent = AgentRegistry.Agents[agentType];
+            var reply = await openRouter.ChatAsync(agent.ToRequest(message));
 
             return Results.Ok(new { Response = reply });
         });
