@@ -1,3 +1,4 @@
+using Backend.Modules.AiAssistant.Features.Assistant.Services;
 using Backend.Modules.AiAssistant.Infrastructure;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -18,6 +19,9 @@ public static class AiAssistantModuleExtensions
             client.DefaultRequestHeaders.Add("HTTP-Referer", "https://practevo.com");
             client.DefaultRequestHeaders.Add("X-Title", "Practevo");
         });
+
+        // Eagerly initialize AgentRegistry so missing prompts or config errors surface at startup
+        _ = AgentRegistry.Agents;
 
         return services;
     }

@@ -1,3 +1,4 @@
+using Backend.Modules.AiAssistant.Features.Assistant.Services;
 using Backend.Modules.AiAssistant.Infrastructure;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -12,7 +13,7 @@ public static class AssistantEndpoints
     {
         var group = builder.MapGroup("/assistant");
 
-        group.MapGet("/ping", () => Results.Ok("AI Assistant is online!"));
+        group.MapGet("/ping", () => Results.Ok(AgentRegistry.Agents[AgentType.Teacher].ModelId));
 
         group.MapPost("/chat", async ([FromBody] string message, [FromServices] OpenRouterService openRouter) =>
         {
