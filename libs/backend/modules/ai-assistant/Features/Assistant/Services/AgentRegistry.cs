@@ -11,21 +11,29 @@ public sealed record Agent(
     float? Temperature = null,
     int? MaxTokens = null)
 {
-    public OpenRouterRequest ToRequest(string userMessage, string? systemPromptOverride = null)
+    public OpenRouterRequest ToRequest(string userMessage, string? systemPromptOverride = null, IEnumerable<OpenRouterMessage>? history = null)
     {
         var extraFields = new Dictionary<string, JsonElement>();
 
         AddIfNotNull("temperature", Temperature);
         AddIfNotNull("max_tokens", MaxTokens);
 
+        var messages = new List<OpenRouterMessage>
+        {
+            new() { Role = "system", Content = systemPromptOverride ?? SystemPrompt }
+        };
+
+        if (history != null)
+        {
+            messages.AddRange(history);
+        }
+
+        messages.Add(new() { Role = "user", Content = userMessage });
+
         return new OpenRouterRequest
         {
             Model = ModelId,
-            Messages =
-            [
-                new() { Role = "system", Content = systemPromptOverride ?? SystemPrompt },
-                new() { Role = "user", Content = userMessage }
-            ],
+            Messages = messages,
             ExtraFields = extraFields.Count > 0 ? extraFields : null
         };
 
