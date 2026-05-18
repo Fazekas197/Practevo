@@ -4,6 +4,7 @@ import type {
 	ChatResponse,
 	CreateSessionResponse,
 	AgentType,
+	QuotaResponse,
 } from "~/types/ai";
 
 export const useAiStore = defineStore("ai", () => {
@@ -11,6 +12,8 @@ export const useAiStore = defineStore("ai", () => {
 	const loading = ref(false);
 	const sending = ref(false);
 	const error = ref<string | null>(null);
+
+	const quota = ref<QuotaResponse | null>(null);
 
 	const { apiFetch } = useApiFetch();
 
@@ -25,6 +28,15 @@ export const useAiStore = defineStore("ai", () => {
 			console.error("fetchSessions error:", e);
 		} finally {
 			loading.value = false;
+		}
+	};
+
+	// ── Fetch quota information ───────────────────────────────────────
+	const fetchQuota = async () => {
+		try {
+			quota.value = await apiFetch<QuotaResponse>("/assistant/quota");
+		} catch (e: any) {
+			console.error("fetchQuota error:", e);
 		}
 	};
 
@@ -111,13 +123,30 @@ export const useAiStore = defineStore("ai", () => {
 				);
 			}
 
+			// Update quota after successful message
+			await fetchQuota();
+
 			return response;
 		} catch (e: any) {
 			// Rollback: remove the optimistic message
 			if (session) {
 				session.messages = session.messages.filter((m) => m.id !== tempId);
 			}
-			error.value = e.message || "Failed to send message";
+
+			if (e.status === 429) {
+				// Quota exceeded
+				if (e.data?.windowResetUtc) {
+					quota.value = {
+						messagesRemaining: 0,
+						tokensRemaining: 0,
+						windowResetUtc: e.data.windowResetUtc,
+					};
+				}
+				error.value = e.data?.message || "Rate limit exceeded";
+			} else {
+				error.value = e.message || "Failed to send message";
+			}
+
 			console.error("sendMessage error:", e);
 			return null;
 		} finally {
@@ -135,7 +164,9 @@ export const useAiStore = defineStore("ai", () => {
 		loading,
 		sending,
 		error,
+		quota,
 		fetchSessions,
+		fetchQuota,
 		createSession,
 		sendMessage,
 		getSessionById,

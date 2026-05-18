@@ -30,3 +30,9 @@ export interface ChatResponse {
 export interface CreateSessionResponse {
 	sessionId: number;
 }
+
+export interface QuotaResponse {
+	messagesRemaining: number;
+	tokensRemaining: number;
+	windowResetUtc: string;
+}

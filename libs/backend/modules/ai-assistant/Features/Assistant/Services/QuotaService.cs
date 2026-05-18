@@ -13,8 +13,8 @@ public record QuotaCheckResult(
 
 public class QuotaService(AiAssistantDbContext dbContext)
 {
-    private const int MessageLimit = 5;
-    private const int TokenLimit = 50_000;
+    private const int MessageLimit = 25;
+    private const int TokenLimit = 40_000;
     private static readonly TimeSpan WindowDuration = TimeSpan.FromHours(6);
 
     public async Task<QuotaCheckResult> CheckAsync(Guid userId, CancellationToken ct)

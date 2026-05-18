@@ -9,8 +9,24 @@
 		return route.params.id ? Number(route.params.id) : null;
 	});
 
+	const isQuotaExhausted = computed(() => {
+		return aiStore.quota && (aiStore.quota.messagesRemaining <= 0 || aiStore.quota.tokensRemaining <= 0);
+	});
+
+	const resetTime = computed(() => {
+		if (!aiStore.quota?.windowResetUtc) return "";
+		return new Date(aiStore.quota.windowResetUtc).toLocaleTimeString([], { 
+			hour: '2-digit', 
+			minute: '2-digit' 
+		});
+	});
+
+	onMounted(() => {
+		aiStore.fetchQuota();
+	});
+
 	const handleSend = async () => {
-		if (!currentInput.value.trim() || aiStore.sending) return;
+		if (!currentInput.value.trim() || aiStore.sending || isQuotaExhausted.value) return;
 
 		const messageText = currentInput.value.trim();
 		currentInput.value = "";
@@ -65,13 +81,20 @@
 		</div>
 
 		<!-- Shared UChatPrompt at the bottom of all AI views -->
-		<div class="shrink-0 px-4 w-full max-w-4xl mx-auto">
+		<div class="shrink-0 px-4 w-full max-w-4xl mx-auto space-y-3">
+			<div v-if="isQuotaExhausted" class="flex items-center justify-center gap-2 p-3 bg-bg-secondary border border-white/5 rounded-xl text-sm text-text-grey animate-in fade-in slide-in-from-bottom-2">
+				<UIcon name="i-lucide-clock" class="w-4 h-4" />
+				<span>You are out of free messages until {{ resetTime }}</span>
+			</div>
+
 			<UChatPrompt
 				v-model="currentInput"
 				@submit="handleSend"
 				variant="soft"
 				:maxrows="4"
 				autoresize
+				:disabled="isQuotaExhausted"
+				:placeholder="isQuotaExhausted ? 'Message limit reached' : 'Ask anything...'"
 				:ui="{
 					root: 'bg-bg-secondary',
 					body: 'items-center bg-bg-secondary',
@@ -79,6 +102,7 @@
 			>
 				<UChatPromptSubmit
 					:loading="aiStore.sending"
+					:disabled="isQuotaExhausted"
 					class="rounded-full p-2 lg:p-2 w-fit!"
 				/>
 			</UChatPrompt>
