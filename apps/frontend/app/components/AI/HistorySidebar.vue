@@ -21,7 +21,7 @@
 </script>
 
 <template>
-	<div class="flex flex-col h-full py-6">
+	<div class="flex flex-col h-full py-6 w-full lg:w-64 xl:w-68 2xl:w-94">
 		<!-- Header -->
 		<div class="hidden lg:block px-5 pb-4">
 			<p
@@ -33,30 +33,32 @@
 
 		<!-- Conversation list -->
 		<div class="flex-1 overflow-y-auto px-2 space-y-1">
-			<div v-if="aiStore.loading" class="flex justify-center p-4">
-				<UIcon
-					name="i-lucide-loader-2"
-					class="w-6 h-6 animate-spin text-text-grey"
-				/>
-			</div>
-			<NuxtLink
-				v-for="conv in aiStore.sessions"
-				:key="conv.id"
-				:to="`/ai/${conv.id}`"
-				active-class="bg-bg-tertiary/50 ring-1 ring-primary/20"
-				class="group flex flex-col gap-1 xl:w-68 2xl:w-94 p-4 rounded-xl transition-colors hover:bg-bg-tertiary/50 cursor-pointer"
-			>
-				<div class="flex items-center justify-between space-x-4">
-					<p
-						class="text-sm font-semibold text-text truncate leading-tight"
-					>
-						{{ conv.title || "New Chat" }}
-					</p>
-					<span class="text-xs text-text-grey shrink-0 tabular-nums">
-						{{ formatDate(conv.createdAt) }}
-					</span>
+			<template v-if="aiStore.loading">
+				<div class="p-4 space-y-2" v-for="i in 5" :key="i">
+					<USkeleton class="h-4 w-3/4" />
+					<USkeleton class="h-3 w-1/4" />
 				</div>
-			</NuxtLink>
+			</template>
+			<template v-else>
+				<NuxtLink
+					v-for="conv in aiStore.sessions"
+					:key="conv.id"
+					:to="`/ai/${conv.id}`"
+					active-class="bg-bg-tertiary/50 ring-1 ring-primary/20"
+					class="group flex flex-col gap-1 w-full p-4 rounded-xl transition-colors hover:bg-bg-tertiary/50 cursor-pointer"
+				>
+					<div class="flex items-center justify-between space-x-4">
+						<p
+							class="text-sm font-semibold text-text truncate leading-tight"
+						>
+							{{ conv.title || "New Chat" }}
+						</p>
+						<span class="text-xs text-text-grey shrink-0 tabular-nums">
+							{{ formatDate(conv.createdAt) }}
+						</span>
+					</div>
+				</NuxtLink>
+			</template>
 		</div>
 
 		<UButton
