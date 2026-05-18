@@ -11,6 +11,12 @@
 
 	const payload = computed<CreateExercisePayload | null>(() => {
 		try {
+			const start = props.jsonString.indexOf("{");
+			const end = props.jsonString.lastIndexOf("}");
+			if (start !== -1 && end !== -1 && end >= start) {
+				const jsonOnly = props.jsonString.substring(start, end + 1);
+				return JSON.parse(jsonOnly);
+			}
 			return JSON.parse(props.jsonString);
 		} catch (e) {
 			return null;
