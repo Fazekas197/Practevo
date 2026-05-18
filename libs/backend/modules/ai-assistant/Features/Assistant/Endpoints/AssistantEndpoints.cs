@@ -25,21 +25,20 @@ public static class AssistantEndpoints
         {
             var userId = user.GetUserId();
 
-            var sessions = await dbContext.ChatSessions
-                .Where(s => s.UserId == userId)
-                .OrderByDescending(s => s.CreatedAt)
+            var sessions = (await dbContext.ChatSessions
+                    .Where(s => s.UserId == userId)
+                    .OrderByDescending(s => s.CreatedAt)
+                    .Include(s => s.Messages)
+                    .ToListAsync())
                 .Select(s => new SessionDto(
                     s.Id,
                     s.Title,
                     s.CreatedAt,
-                    s.Messages.OrderBy(m => m.CreatedAt).Select(m => new MessageDto(
-                        m.Id,
-                        m.Message,
-                        m.IsQuestion,
-                        m.CreatedAt
-                    )).ToList()
-                ))
-                .ToListAsync();
+                    s.Messages
+                        .OrderBy(m => m.CreatedAt)
+                        .Select(m => new MessageDto(m.Id, m.Message, m.Role, m.AgentType, m.CreatedAt))
+                        .ToList()
+                )).ToList();
 
             return Results.Ok(sessions);
         });
@@ -70,7 +69,7 @@ public static class AssistantEndpoints
                     .OrderBy(m => m.CreatedAt)
                     .Select(m => new OpenRouterMessage
                     {
-                        Role = m.IsQuestion ? "user" : "assistant",
+                        Role = m.Role,
                         Content = m.Message
                     })
                     .ToList();
@@ -86,26 +85,35 @@ public static class AssistantEndpoints
                     Title = title
                 };
                 dbContext.ChatSessions.Add(session);
-                // We'll save after we get the reply
             }
 
-            // --- Intent classification via Router agent ---
-            var routerPrompt = AgentRegistry.Router.SystemPrompt
-                .Replace("{VALID_AGENTS}", string.Join(", ", Enum.GetNames<AgentType>()));
+            // --- Intent classification: skip router if AgentType is already provided ---
+            AgentType agentType;
 
-            var routerReply = await openRouter.ChatAsync(
-                AgentRegistry.Router.ToRequest(request.Message, routerPrompt));
-
-            Console.WriteLine($"[Router] Raw reply: \"{routerReply}\"");
-
-            if (!Enum.TryParse<AgentType>(routerReply?.Trim(), ignoreCase: true, out var agentType))
+            if (request.AgentType.HasValue)
             {
-                agentType = AgentType.Teacher;
-                Console.WriteLine($"[Router] Parse failed — defaulting to {agentType}");
+                agentType = request.AgentType.Value;
+                Console.WriteLine($"[Router] AgentType provided directly: {agentType}");
             }
             else
             {
-                Console.WriteLine($"[Router] Resolved to {agentType}");
+                var routerPrompt = AgentRegistry.Router.SystemPrompt
+                    .Replace("{VALID_AGENTS}", string.Join(", ", Enum.GetNames<AgentType>()));
+
+                var routerReply = await openRouter.ChatAsync(
+                    AgentRegistry.Router.ToRequest(request.Message, routerPrompt));
+
+                Console.WriteLine($"[Router] Raw reply: \"{routerReply}\"");
+
+                if (!Enum.TryParse(routerReply?.Trim(), ignoreCase: true, out agentType))
+                {
+                    agentType = AgentType.Teacher;
+                    Console.WriteLine($"[Router] Parse failed — defaulting to {agentType}");
+                }
+                else
+                {
+                    Console.WriteLine($"[Router] Resolved to {agentType}");
+                }
             }
 
             // --- Main agent call ---
@@ -117,14 +125,16 @@ public static class AssistantEndpoints
             {
                 Session = session,
                 Message = request.Message,
-                IsQuestion = true
+                Role = "user",
+                AgentType = null
             };
 
             var assistantMessage = new ChatMessage
             {
                 Session = session,
                 Message = reply ?? string.Empty,
-                IsQuestion = false
+                Role = "assistant",
+                AgentType = agentType
             };
 
             dbContext.ChatMessages.Add(userMessage);
@@ -132,7 +142,7 @@ public static class AssistantEndpoints
 
             await dbContext.SaveChangesAsync();
 
-            return Results.Ok(new ChatResponse(session.Id, reply ?? string.Empty));
+            return Results.Ok(new ChatResponse(session.Id, reply ?? string.Empty, agentType));
         });
     }
 }

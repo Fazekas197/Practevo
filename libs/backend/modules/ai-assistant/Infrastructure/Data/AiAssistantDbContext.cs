@@ -1,5 +1,7 @@
-using Microsoft.EntityFrameworkCore;
 using Backend.Modules.AiAssistant.Features.Assistant.Entities;
+using Backend.Modules.AiAssistant.Features.Assistant.Services;
+using Microsoft.EntityFrameworkCore;
+using Npgsql.NameTranslation;
 
 namespace Backend.Modules.AiAssistant.Infrastructure.Data;
 
@@ -11,7 +13,9 @@ public class AiAssistantDbContext(DbContextOptions<AiAssistantDbContext> options
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         // Enforce the public schema for Supabase
-        modelBuilder.HasDefaultSchema("public");
+        modelBuilder
+            .HasPostgresEnum<AgentType>("agent_type", nameTranslator: new NpgsqlNullNameTranslator())
+            .HasDefaultSchema("public");
 
         modelBuilder.Entity<ChatSession>(entity =>
         {
@@ -34,7 +38,10 @@ public class AiAssistantDbContext(DbContextOptions<AiAssistantDbContext> options
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.SessionId).HasColumnName("session_id");
             entity.Property(e => e.Message).HasColumnName("message");
-            entity.Property(e => e.IsQuestion).HasColumnName("is_question");
+            entity.Property(e => e.Role).HasColumnName("role");
+            entity.Property(e => e.AgentType)
+                .HasColumnName("agent_type")
+                .HasColumnType("agent_type");
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnName("created_at");

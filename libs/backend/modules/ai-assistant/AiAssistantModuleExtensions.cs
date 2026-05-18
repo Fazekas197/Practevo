@@ -4,6 +4,7 @@ using Backend.Modules.AiAssistant.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Npgsql.NameTranslation;
 
 namespace Backend.Modules.AiAssistant;
 
@@ -14,7 +15,10 @@ public static class AiAssistantModuleExtensions
     {
         var connectionString = configuration.GetConnectionString("DefaultConnection");
         services.AddDbContext<AiAssistantDbContext>(options =>
-            options.UseNpgsql(connectionString));
+            options.UseNpgsql(connectionString, npgsqlOptions =>
+            {
+                npgsqlOptions.MapEnum<AgentType>("agent_type", nameTranslator: new NpgsqlNullNameTranslator());
+            }));
 
         var apiKey = configuration["OpenRouter:ApiKey"]
                      ?? throw new InvalidOperationException("OpenRouter API key is missing in configuration.");
