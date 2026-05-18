@@ -44,9 +44,9 @@
 				:key="conv.id"
 				:to="`/ai/${conv.id}`"
 				active-class="bg-bg-tertiary/50 ring-1 ring-primary/20"
-				class="group flex flex-col gap-1 lg:w-72 xl:w-80 2xl:w-94 p-4 rounded-xl transition-colors hover:bg-bg-tertiary/50 cursor-pointer"
+				class="group flex flex-col gap-1 xl:w-68 2xl:w-94 p-4 rounded-xl transition-colors hover:bg-bg-tertiary/50 cursor-pointer"
 			>
-				<div class="flex items-center justify-between">
+				<div class="flex items-center justify-between space-x-4">
 					<p
 						class="text-sm font-semibold text-text truncate leading-tight"
 					>

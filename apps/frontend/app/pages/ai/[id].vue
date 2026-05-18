@@ -39,53 +39,53 @@
 				ref="chatContainer"
 				class="flex-1 overflow-y-auto space-y-4 py-4 px-4 w-full max-w-4xl mx-auto scroll-smooth"
 			>
-			<template v-if="currentSession?.messages.length">
-				<UChatMessages :status="chatStatus" :auto-scroll="false">
-					<AIChatBubble
-						v-for="msg in currentSession.messages"
-						:key="msg.id"
-						:message="msg.message"
-						:role="msg.role"
-						:streaming="aiStore.sending && msg.id < 0"
-					/>
-				</UChatMessages>
-			</template>
+				<template v-if="currentSession?.messages.length">
+					<UChatMessages :status="chatStatus" :auto-scroll="false">
+						<AIChatBubble
+							v-for="msg in currentSession.messages"
+							:key="msg.id"
+							:message="msg.message"
+							:role="msg.role"
+							:streaming="aiStore.sending && msg.id < 0"
+						/>
+					</UChatMessages>
+				</template>
 
-			<!-- Session was just created, waiting for first message -->
-			<div
-				v-else-if="
-					currentSession && !currentSession.messages.length
-				"
-				class="flex justify-center items-center h-full text-text-grey"
-			>
-				<div class="text-center space-y-2">
+				<!-- Session was just created, waiting for first message -->
+				<div
+					v-else-if="
+						currentSession && !currentSession.messages.length
+					"
+					class="flex justify-center items-center h-full text-text-grey"
+				>
+					<div class="text-center space-y-2">
+						<UIcon
+							name="i-lucide-sparkles"
+							class="w-8 h-8 text-primary mx-auto"
+						/>
+						<p class="text-sm">Type your message below to start</p>
+					</div>
+				</div>
+
+				<!-- Initial loading -->
+				<div
+					v-else-if="aiStore.loading"
+					class="flex justify-center items-center h-full"
+				>
 					<UIcon
-						name="i-lucide-sparkles"
-						class="w-8 h-8 text-primary mx-auto"
+						name="i-lucide-loader-2"
+						class="w-8 h-8 animate-spin text-primary"
 					/>
-					<p class="text-sm">Type your message below to start</p>
+				</div>
+
+				<!-- Session truly not found -->
+				<div
+					v-else
+					class="flex justify-center items-center h-full text-text-grey"
+				>
+					Session not found.
 				</div>
 			</div>
-
-			<!-- Initial loading -->
-			<div
-				v-else-if="aiStore.loading"
-				class="flex justify-center items-center h-full"
-			>
-				<UIcon
-					name="i-lucide-loader-2"
-					class="w-8 h-8 animate-spin text-primary"
-				/>
-			</div>
-
-			<!-- Session truly not found -->
-			<div
-				v-else
-				class="flex justify-center items-center h-full text-text-grey"
-			>
-				Session not found.
-			</div>
-		</div>
 		</div>
 	</AIChatLayout>
 </template>

@@ -1,34 +1,34 @@
 <script setup lang="ts">
-const route = useRoute();
-const router = useRouter();
-const aiStore = useAiStore();
+	const route = useRoute();
+	const router = useRouter();
+	const aiStore = useAiStore();
 
-const currentInput = ref("");
+	const currentInput = ref("");
 
-const sessionId = computed(() => {
-	return route.params.id ? Number(route.params.id) : null;
-});
+	const sessionId = computed(() => {
+		return route.params.id ? Number(route.params.id) : null;
+	});
 
-const handleSend = async () => {
-	if (!currentInput.value.trim() || aiStore.sending) return;
+	const handleSend = async () => {
+		if (!currentInput.value.trim() || aiStore.sending) return;
 
-	const messageText = currentInput.value.trim();
-	currentInput.value = "";
+		const messageText = currentInput.value.trim();
+		currentInput.value = "";
 
-	if (!sessionId.value) {
-		// New chat: create session eagerly → navigate immediately → then send
-		const newSessionId = await aiStore.createSession();
-		if (!newSessionId) return;
+		if (!sessionId.value) {
+			// New chat: create session eagerly → navigate immediately → then send
+			const newSessionId = await aiStore.createSession();
+			if (!newSessionId) return;
 
-		await router.push(`/ai/${newSessionId}`);
+			await router.push(`/ai/${newSessionId}`);
 
-		// Send the message after navigation — session already exists in store
-		await aiStore.sendMessage(newSessionId, messageText);
-	} else {
-		// Existing session: optimistic update handles the UI instantly
-		await aiStore.sendMessage(sessionId.value, messageText);
-	}
-};
+			// Send the message after navigation — session already exists in store
+			await aiStore.sendMessage(newSessionId, messageText);
+		} else {
+			// Existing session: optimistic update handles the UI instantly
+			await aiStore.sendMessage(sessionId.value, messageText);
+		}
+	};
 </script>
 
 <template>
