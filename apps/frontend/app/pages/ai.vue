@@ -1,8 +1,4 @@
 <script setup lang="ts">
-import { ref, computed } from "vue";
-import { useRoute, useRouter } from "vue-router";
-import { useAiStore } from "~/stores/useAiStore";
-
 definePageMeta({
 	layout: "ai",
 });
@@ -12,47 +8,29 @@ const router = useRouter();
 const aiStore = useAiStore();
 
 const currentInput = ref("");
-const isSending = ref(false);
 
 const sessionId = computed(() => {
 	return route.params.id ? Number(route.params.id) : null;
 });
 
 const handleSend = async () => {
-	if (!currentInput.value.trim() || isSending.value) return;
+	if (!currentInput.value.trim() || aiStore.sending) return;
 
-	const messageText = currentInput.value;
+	const messageText = currentInput.value.trim();
 	currentInput.value = "";
-	isSending.value = true;
 
-	// Optimistic UI update for existing session
-	if (sessionId.value) {
-		const session = aiStore.getSessionById(sessionId.value);
-		if (session) {
-			session.messages.push({
-				id: -Date.now(),
-				message: messageText,
-				role: "user",
-				agentType: null,
-				createdAt: new Date().toISOString(),
-			});
-		}
-	}
+	if (!sessionId.value) {
+		// New chat: create session eagerly → navigate immediately → then send
+		const newSessionId = await aiStore.createSession();
+		if (!newSessionId) return;
 
-	try {
-		const response = await aiStore.sendMessage({
-			sessionId: sessionId.value,
-			message: messageText,
-			agentType: null,
-		});
+		await router.push(`/ai/${newSessionId}`);
 
-		if (!sessionId.value && response?.sessionId) {
-			router.push(`/ai/${response.sessionId}`);
-		} else {
-			await aiStore.fetchSessions();
-		}
-	} finally {
-		isSending.value = false;
+		// Send the message after navigation — session already exists in store
+		await aiStore.sendMessage(newSessionId, messageText);
+	} else {
+		// Existing session: optimistic update handles the UI instantly
+		await aiStore.sendMessage(sessionId.value, messageText);
 	}
 };
 </script>
@@ -104,7 +82,7 @@ const handleSend = async () => {
 				}"
 			>
 				<UChatPromptSubmit
-					:loading="isSending"
+					:loading="aiStore.sending"
 					class="rounded-full p-2 lg:p-2 w-fit!"
 				/>
 			</UChatPrompt>

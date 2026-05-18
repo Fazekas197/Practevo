@@ -16,7 +16,7 @@ export interface SessionDto {
 }
 
 export interface ChatRequest {
-	sessionId: number | null;
+	sessionId: number;
 	message: string;
 	agentType?: AgentType | null;
 }
@@ -25,4 +25,8 @@ export interface ChatResponse {
 	sessionId: number;
 	response: string;
 	agentType: AgentType;
+}
+
+export interface CreateSessionResponse {
+	sessionId: number;
 }

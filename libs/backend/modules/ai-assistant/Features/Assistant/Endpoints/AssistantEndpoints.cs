@@ -19,6 +19,7 @@ public static class AssistantEndpoints
     {
         var group = builder.MapGroup("/assistant").RequireAuthorization();
 
+        // --- GET /sessions — list all sessions for the authenticated user ---
         group.MapGet("/sessions", async (
             ClaimsPrincipal user,
             [FromServices] AiAssistantDbContext dbContext) =>
@@ -35,7 +36,7 @@ public static class AssistantEndpoints
                     s.Title,
                     s.CreatedAt,
                     s.Messages
-                        .OrderBy(m => m.CreatedAt)
+                        .OrderBy(m => m.Id)
                         .Select(m => new MessageDto(m.Id, m.Message, m.Role, m.AgentType, m.CreatedAt))
                         .ToList()
                 )).ToList();
@@ -43,49 +44,75 @@ public static class AssistantEndpoints
             return Results.Ok(sessions);
         });
 
+        // --- POST /sessions — create an empty session, returns immediately ---
+        group.MapPost("/sessions", async (
+            ClaimsPrincipal user,
+            [FromServices] AiAssistantDbContext dbContext,
+            CancellationToken ct) =>
+        {
+            var userId = user.GetUserId();
+            if (userId == Guid.Empty) return Results.Unauthorized();
+
+            var session = new ChatSession
+            {
+                UserId = userId,
+                Title = "New conversation"
+            };
+
+            dbContext.ChatSessions.Add(session);
+            await dbContext.SaveChangesAsync(ct);
+
+            return Results.Ok(new { sessionId = session.Id });
+        });
+
+        // --- POST /chat — send a message to an existing session ---
         group.MapPost("/chat", async (
             [FromBody] ChatRequest request,
             ClaimsPrincipal user,
             [FromServices] OpenRouterService openRouter,
-            [FromServices] AiAssistantDbContext dbContext) =>
+            [FromServices] AiAssistantDbContext dbContext,
+            CancellationToken ct) =>
         {
             var userId = user.GetUserId();
 
-            ChatSession? session;
-            List<OpenRouterMessage> history = [];
+            // Session must already exist (created via POST /sessions)
+            var session = await dbContext.ChatSessions
+                .Include(s => s.Messages)
+                .FirstOrDefaultAsync(s => s.Id == request.SessionId, ct);
 
-            if (request.SessionId.HasValue)
+            if (session == null || session.UserId != userId)
             {
-                session = await dbContext.ChatSessions
-                    .Include(s => s.Messages)
-                    .FirstOrDefaultAsync(s => s.Id == request.SessionId.Value);
-
-                if (session == null || session.UserId != userId)
-                {
-                    return Results.NotFound(new { Message = "Session not found." });
-                }
-
-                history = session.Messages
-                    .OrderBy(m => m.CreatedAt)
-                    .Select(m => new OpenRouterMessage
-                    {
-                        Role = m.Role,
-                        Content = m.Message
-                    })
-                    .ToList();
+                return Results.NotFound(new { Message = "Session not found." });
             }
-            else
+
+            // Build conversation history from existing messages
+            var history = session.Messages
+                .OrderBy(m => m.Id)
+                .Select(m => new OpenRouterMessage
+                {
+                    Role = m.Role,
+                    Content = m.Message
+                })
+                .ToList();
+
+            // Update session title on first user message
+            if (session.Messages.All(m => m.Role != "user"))
             {
-                var titleWords = request.Message.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(3);
-                var title = string.Join(" ", titleWords) + "...";
-
-                session = new ChatSession
-                {
-                    UserId = userId,
-                    Title = title
-                };
-                dbContext.ChatSessions.Add(session);
+                session.Title = request.Message.Length > 50
+                    ? request.Message[..50].TrimEnd() + "..."
+                    : request.Message;
             }
+
+            // Save user message first — gets its own timestamp
+            var userMessage = new ChatMessage
+            {
+                Session = session,
+                Message = request.Message,
+                Role = "user",
+                AgentType = null
+            };
+            dbContext.ChatMessages.Add(userMessage);
+            await dbContext.SaveChangesAsync(ct);
 
             // --- Intent classification: skip router if AgentType is already provided ---
             AgentType agentType;
@@ -101,7 +128,7 @@ public static class AssistantEndpoints
                     .Replace("{VALID_AGENTS}", string.Join(", ", Enum.GetNames<AgentType>()));
 
                 var routerReply = await openRouter.ChatAsync(
-                    AgentRegistry.Router.ToRequest(request.Message, routerPrompt));
+                    AgentRegistry.Router.ToRequest(request.Message, routerPrompt), ct);
 
                 Console.WriteLine($"[Router] Raw reply: \"{routerReply}\"");
 
@@ -118,17 +145,9 @@ public static class AssistantEndpoints
 
             // --- Main agent call ---
             var agent = AgentRegistry.Agents[agentType];
-            var reply = await openRouter.ChatAsync(agent.ToRequest(request.Message, null, history));
+            var reply = await openRouter.ChatAsync(agent.ToRequest(request.Message, null, history), ct);
 
-            // --- Save messages ---
-            var userMessage = new ChatMessage
-            {
-                Session = session,
-                Message = request.Message,
-                Role = "user",
-                AgentType = null
-            };
-
+            // Save assistant message — separate SaveChanges, later timestamp
             var assistantMessage = new ChatMessage
             {
                 Session = session,
@@ -136,11 +155,8 @@ public static class AssistantEndpoints
                 Role = "assistant",
                 AgentType = agentType
             };
-
-            dbContext.ChatMessages.Add(userMessage);
             dbContext.ChatMessages.Add(assistantMessage);
-
-            await dbContext.SaveChangesAsync();
+            await dbContext.SaveChangesAsync(ct);
 
             return Results.Ok(new ChatResponse(session.Id, reply ?? string.Empty, agentType));
         });

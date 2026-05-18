@@ -5,7 +5,10 @@
 	const aiStore = useAiStore();
 
 	onMounted(() => {
-		aiStore.fetchSessions();
+		// Only fetch once — subsequent updates come from optimistic local mutations
+		if (aiStore.sessions.length === 0) {
+			aiStore.fetchSessions();
+		}
 	});
 
 	const formatDate = (dateStr: string) => {
