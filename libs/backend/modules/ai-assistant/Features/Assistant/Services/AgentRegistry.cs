@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Backend.Modules.AiAssistant.Infrastructure;
+using Microsoft.Extensions.Configuration;
 
 namespace Backend.Modules.AiAssistant.Features.Assistant.Services;
 
@@ -53,28 +54,31 @@ public enum AgentType
     ExerciseGenerator
 }
 
-public static class AgentRegistry
+public class AgentRegistry
 {
-    public static FrozenDictionary<AgentType, Agent> Agents { get; }
+    public FrozenDictionary<AgentType, Agent> Agents { get; }
+    public Agent Router { get; }
 
-    public static readonly Agent Router = new(
-        ModelId: "google/gemma-3-27b-it",
-        SystemPrompt: LoadPrompt("Router"),
-        Temperature: 0.1f,
-        MaxTokens: 10);
-
-    static AgentRegistry()
+    public AgentRegistry(IConfiguration configuration)
     {
+        var models = configuration.GetSection("AiAssistant:Models");
+
+        Router = new(
+            ModelId: models["Router"] ?? "google/gemma-3-27b-it",
+            SystemPrompt: LoadPrompt("Router"),
+            Temperature: 0.1f,
+            MaxTokens: 10);
+
         var agents = new Dictionary<AgentType, Agent>
         {
             [AgentType.Teacher] = new(
-                ModelId: "meta-llama/llama-3-8b-instruct",
+                ModelId: models[AgentType.Teacher.ToString()] ?? "meta-llama/llama-3-8b-instruct",
                 SystemPrompt: LoadPrompt(AgentType.Teacher),
                 Temperature: 0.8f,
                 MaxTokens: 1000),
 
             [AgentType.ExerciseGenerator] = new(
-                ModelId: "meta-llama/llama-3-8b-instruct",
+                ModelId: models[AgentType.ExerciseGenerator.ToString()] ?? "meta-llama/llama-3-8b-instruct",
                 SystemPrompt: LoadPrompt(AgentType.ExerciseGenerator),
                 Temperature: 0.3f,
                 MaxTokens: 1200)

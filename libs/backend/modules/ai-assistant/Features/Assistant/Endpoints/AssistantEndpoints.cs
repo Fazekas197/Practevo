@@ -89,6 +89,7 @@ public static class AssistantEndpoints
             [FromServices] OpenRouterService openRouter,
             [FromServices] AiAssistantDbContext dbContext,
             [FromServices] QuotaService quotaService,
+            [FromServices] AgentRegistry agentRegistry,
             CancellationToken ct) =>
         {
             var userId = user.GetUserId();
@@ -148,14 +149,14 @@ public static class AssistantEndpoints
             }
             else
             {
-                var routerPrompt = AgentRegistry.Router.SystemPrompt
+                var routerPrompt = agentRegistry.Router.SystemPrompt
                     .Replace("{VALID_AGENTS}", string.Join(", ", Enum.GetNames<AgentType>()));
 
                 // Pass the last 4 messages to the router so it has context of the conversation
                 var recentHistory = history.TakeLast(4);
 
                 var routerResult = await openRouter.ChatAsync(
-                    AgentRegistry.Router.ToRequest(request.Message, routerPrompt, recentHistory), ct);
+                    agentRegistry.Router.ToRequest(request.Message, routerPrompt, recentHistory), ct);
 
                 Console.WriteLine($"[Router] Raw reply: \"{routerResult.Reply}\"");
 
@@ -171,7 +172,7 @@ public static class AssistantEndpoints
             }
 
             // --- Main agent call ---
-            var agent = AgentRegistry.Agents[agentType];
+            var agent = agentRegistry.Agents[agentType];
             var result = await openRouter.ChatAsync(agent.ToRequest(request.Message, null, history), ct);
 
             // Save assistant message — separate SaveChanges, later timestamp

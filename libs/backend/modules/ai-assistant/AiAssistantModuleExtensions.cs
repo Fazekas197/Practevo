@@ -31,8 +31,7 @@ public static class AiAssistantModuleExtensions
         });
 
         services.AddScoped<QuotaService>();
-
-        _ = AgentRegistry.Agents;
+        services.AddSingleton<AgentRegistry>();
 
         return services;
     }
