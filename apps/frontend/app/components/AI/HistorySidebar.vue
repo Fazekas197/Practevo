@@ -1,37 +1,26 @@
 <script setup lang="ts">
-	// Placeholder conversations — replace with real data later
-	const conversations = [
-		{
-			id: 1,
-			title: "Arpeggio Latency Analysis",
-			preview: "Analyzing micro-latency in C-Major...",
-			time: "Now",
-		},
-		{
-			id: 2,
-			title: "Syncopated Rhythm Flow",
-			preview: "Practice plan for 4/4 syncopation...",
-			time: "2h ago",
-		},
-		{
-			id: 3,
-			title: "Finger Stretching Basics",
-			preview: "Warmup routines for small hands...",
-			time: "Yesterday",
-		},
-		{
-			id: 4,
-			title: "Scale Speed Optimization",
-			preview: "Reaching 140 BPM comfortably...",
-			time: "Oct 12",
-		},
-	];
+	import { onMounted } from "vue";
+	import { useAiStore } from "~/stores/useAiStore";
+
+	const aiStore = useAiStore();
+
+	onMounted(() => {
+		aiStore.fetchSessions();
+	});
+
+	const formatDate = (dateStr: string) => {
+		const d = new Date(dateStr);
+		return d.toLocaleDateString(undefined, {
+			month: "short",
+			day: "numeric",
+		});
+	};
 </script>
 
 <template>
 	<div class="flex flex-col h-full py-6">
 		<!-- Header -->
-		<div class="hidden lg:block px-5pb-4">
+		<div class="hidden lg:block px-5 pb-4">
 			<p
 				class="text-xs font-semibold tracking-widest uppercase text-text-grey"
 			>
@@ -41,28 +30,39 @@
 
 		<!-- Conversation list -->
 		<div class="flex-1 overflow-y-auto px-2 space-y-1">
+			<div v-if="aiStore.loading" class="flex justify-center p-4">
+				<UIcon
+					name="i-lucide-loader-2"
+					class="w-6 h-6 animate-spin text-text-grey"
+				/>
+			</div>
 			<NuxtLink
-				v-for="conv in conversations"
+				v-for="conv in aiStore.sessions"
 				:key="conv.id"
-				to="/"
+				:to="`/ai/${conv.id}`"
+				active-class="bg-bg-tertiary/50 ring-1 ring-primary/20"
 				class="group flex flex-col gap-1 lg:w-72 xl:w-80 2xl:w-94 p-4 rounded-xl transition-colors hover:bg-bg-tertiary/50 cursor-pointer"
 			>
 				<div class="flex items-center justify-between">
 					<p
 						class="text-sm font-semibold text-text truncate leading-tight"
 					>
-						{{ conv.title }}
+						{{ conv.title || "New Chat" }}
 					</p>
 					<span class="text-xs text-text-grey shrink-0 tabular-nums">
-						{{ conv.time }}
+						{{ formatDate(conv.createdAt) }}
 					</span>
 				</div>
-				<p class="text-xs text-text-grey truncate leading-relaxed">
-					{{ conv.preview }}
-				</p>
 			</NuxtLink>
 		</div>
 
-		<UButton> New Chat </UButton>
+		<UButton
+			to="/ai"
+			variant="soft"
+			class="mt-4 mx-4 justify-center"
+			icon="i-lucide-plus"
+		>
+			New Chat
+		</UButton>
 	</div>
 </template>
