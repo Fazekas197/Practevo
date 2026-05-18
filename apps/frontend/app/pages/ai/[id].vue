@@ -1,23 +1,31 @@
 <script setup lang="ts">
-const route = useRoute();
-const aiStore = useAiStore();
+	const route = useRoute();
+	const aiStore = useAiStore();
 
-const chatContainer = ref<HTMLElement | null>(null);
+	const chatContainer = ref<HTMLElement | null>(null);
 
-const sessionId = computed(() => Number(route.params.id));
-const currentSession = computed(() => aiStore.getSessionById(sessionId.value));
+	const sessionId = computed(() => Number(route.params.id));
+	const currentSession = computed(() =>
+		aiStore.getSessionById(sessionId.value),
+	);
 
-// Scroll to bottom whenever messages change
-watch(
-	() => currentSession.value?.messages.length,
-	async () => {
-		await nextTick();
-		if (chatContainer.value) {
-			chatContainer.value.scrollTop = chatContainer.value.scrollHeight;
-		}
-	},
-	{ immediate: true },
-);
+	const chatStatus = computed(() => {
+		if (aiStore.sending) return "submitted";
+		return "ready";
+	});
+
+	// Scroll to bottom whenever messages change
+	watch(
+		() => currentSession.value?.messages.length,
+		async () => {
+			await nextTick();
+			if (chatContainer.value) {
+				chatContainer.value.scrollTop =
+					chatContainer.value.scrollHeight;
+			}
+		},
+		{ immediate: true },
+	);
 </script>
 
 <template>
@@ -27,25 +35,16 @@ watch(
 			class="flex-1 overflow-y-auto space-y-4 py-4 px-4 w-full max-w-4xl mx-auto scroll-smooth"
 		>
 			<template v-if="currentSession?.messages.length">
-				<AIChatBubble
-					v-for="msg in currentSession.messages"
-					:key="msg.id"
-					:message="msg.message"
-					:role="msg.role"
-					:streaming="aiStore.sending && msg.id < 0"
-				/>
+				<UChatMessages :status="chatStatus" :auto-scroll="false">
+					<AIChatBubble
+						v-for="msg in currentSession.messages"
+						:key="msg.id"
+						:message="msg.message"
+						:role="msg.role"
+						:streaming="aiStore.sending && msg.id < 0"
+					/>
+				</UChatMessages>
 			</template>
-
-			<!-- Loading state while AI is generating response -->
-			<div
-				v-else-if="aiStore.sending"
-				class="flex justify-center items-center h-full"
-			>
-				<UIcon
-					name="i-lucide-loader-2"
-					class="w-8 h-8 animate-spin text-primary"
-				/>
-			</div>
 
 			<!-- Session was just created, waiting for first message -->
 			<div
