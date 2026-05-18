@@ -40,7 +40,11 @@
 				class="flex-1 overflow-y-auto space-y-4 py-4 px-4 w-full max-w-4xl mx-auto scroll-smooth"
 			>
 				<template v-if="currentSession?.messages.length">
-					<UChatMessages :status="chatStatus" :auto-scroll="false">
+					<UChatMessages
+						:status="chatStatus"
+						:auto-scroll="false"
+						class="space-y-5"
+					>
 						<AIChatBubble
 							v-for="msg in currentSession.messages"
 							:key="msg.id"

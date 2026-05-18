@@ -65,7 +65,7 @@
 		</div>
 
 		<!-- Shared UChatPrompt at the bottom of all AI views -->
-		<div class="shrink-0 py-4 px-4 w-full max-w-4xl mx-auto">
+		<div class="shrink-0 px-4 w-full max-w-4xl mx-auto">
 			<UChatPrompt
 				v-model="currentInput"
 				@submit="handleSend"
