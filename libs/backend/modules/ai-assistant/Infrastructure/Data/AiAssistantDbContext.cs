@@ -9,6 +9,7 @@ public class AiAssistantDbContext(DbContextOptions<AiAssistantDbContext> options
 {
     public virtual DbSet<ChatSession> ChatSessions { get; set; }
     public virtual DbSet<ChatMessage> ChatMessages { get; set; }
+    public virtual DbSet<UserAiQuota> UserAiQuotas { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -16,6 +17,17 @@ public class AiAssistantDbContext(DbContextOptions<AiAssistantDbContext> options
         modelBuilder
             .HasPostgresEnum<AgentType>("agent_type", nameTranslator: new NpgsqlNullNameTranslator())
             .HasDefaultSchema("public");
+
+        modelBuilder.Entity<UserAiQuota>(entity =>
+        {
+            entity.HasKey(e => e.UserId).HasName("user_ai_quota_pkey");
+            entity.ToTable("user_ai_quota");
+            entity.Property(e => e.UserId).HasColumnName("user_id");
+            entity.Property(e => e.MessagesUsed).HasColumnName("messages_used").HasDefaultValue(0);
+            entity.Property(e => e.TokensUsed).HasColumnName("tokens_used").HasDefaultValue(0);
+            entity.Property(e => e.WindowStart).HasColumnName("window_start");
+            entity.Property(e => e.UpdatedAt).HasColumnName("updated_at");
+        });
 
         modelBuilder.Entity<ChatSession>(entity =>
         {

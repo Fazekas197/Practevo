@@ -19,6 +19,23 @@ public static class AssistantEndpoints
     {
         var group = builder.MapGroup("/assistant").RequireAuthorization();
 
+        // --- GET /assistant/quota — get remaining messages and tokens ---
+        group.MapGet("/quota", async (
+            ClaimsPrincipal user,
+            [FromServices] QuotaService quotaService,
+            CancellationToken ct) =>
+        {
+            var userId = user.GetUserId();
+            var quota = await quotaService.CheckAsync(userId, ct);
+
+            return Results.Ok(new
+            {
+                quota.MessagesRemaining,
+                quota.TokensRemaining,
+                quota.WindowResetUtc
+            });
+        });
+
         // --- GET /sessions — list all sessions for the authenticated user ---
         group.MapGet("/sessions", async (
             ClaimsPrincipal user,
@@ -71,9 +88,16 @@ public static class AssistantEndpoints
             ClaimsPrincipal user,
             [FromServices] OpenRouterService openRouter,
             [FromServices] AiAssistantDbContext dbContext,
+            [FromServices] QuotaService quotaService,
             CancellationToken ct) =>
         {
             var userId = user.GetUserId();
+
+            var quota = await quotaService.CheckAsync(userId, ct);
+            if (!quota.Allowed)
+            {
+                return Results.Json(new { message = quota.RejectionReason, windowResetUtc = quota.WindowResetUtc }, statusCode: 429);
+            }
 
             // Session must already exist (created via POST /sessions)
             var session = await dbContext.ChatSessions
@@ -130,12 +154,12 @@ public static class AssistantEndpoints
                 // Pass the last 4 messages to the router so it has context of the conversation
                 var recentHistory = history.TakeLast(4);
 
-                var routerReply = await openRouter.ChatAsync(
+                var routerResult = await openRouter.ChatAsync(
                     AgentRegistry.Router.ToRequest(request.Message, routerPrompt, recentHistory), ct);
 
-                Console.WriteLine($"[Router] Raw reply: \"{routerReply}\"");
+                Console.WriteLine($"[Router] Raw reply: \"{routerResult.Reply}\"");
 
-                if (!Enum.TryParse(routerReply?.Trim(), ignoreCase: true, out agentType))
+                if (!Enum.TryParse(routerResult.Reply?.Trim(), ignoreCase: true, out agentType))
                 {
                     agentType = AgentType.Teacher;
                     Console.WriteLine($"[Router] Parse failed — defaulting to {agentType}");
@@ -148,20 +172,22 @@ public static class AssistantEndpoints
 
             // --- Main agent call ---
             var agent = AgentRegistry.Agents[agentType];
-            var reply = await openRouter.ChatAsync(agent.ToRequest(request.Message, null, history), ct);
+            var result = await openRouter.ChatAsync(agent.ToRequest(request.Message, null, history), ct);
 
             // Save assistant message — separate SaveChanges, later timestamp
             var assistantMessage = new ChatMessage
             {
                 Session = session,
-                Message = reply ?? string.Empty,
+                Message = result.Reply ?? string.Empty,
                 Role = "assistant",
                 AgentType = agentType
             };
             dbContext.ChatMessages.Add(assistantMessage);
             await dbContext.SaveChangesAsync(ct);
 
-            return Results.Ok(new ChatResponse(session.Id, reply ?? string.Empty, agentType));
+            await quotaService.ConsumeAsync(userId, result.TotalTokens, ct);
+
+            return Results.Ok(new ChatResponse(session.Id, result.Reply ?? string.Empty, agentType));
         });
     }
 }

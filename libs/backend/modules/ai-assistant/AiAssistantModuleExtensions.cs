@@ -30,6 +30,8 @@ public static class AiAssistantModuleExtensions
             client.DefaultRequestHeaders.Add("X-Title", "Practevo");
         });
 
+        services.AddScoped<QuotaService>();
+
         _ = AgentRegistry.Agents;
 
         return services;

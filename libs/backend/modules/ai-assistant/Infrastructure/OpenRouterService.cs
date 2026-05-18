@@ -4,9 +4,11 @@ using System.Text.Json.Serialization;
 
 namespace Backend.Modules.AiAssistant.Infrastructure;
 
+public record ChatResult(string? Reply, int TotalTokens);
+
 public class OpenRouterService(HttpClient httpClient)
 {
-    public async Task<string?> ChatAsync(OpenRouterRequest request, CancellationToken ct = default)
+    public async Task<ChatResult> ChatAsync(OpenRouterRequest request, CancellationToken ct = default)
     {
         var response = await httpClient.PostAsJsonAsync(
             "https://openrouter.ai/api/v1/chat/completions", request, ct);
@@ -18,12 +20,22 @@ public class OpenRouterService(HttpClient httpClient)
         }
 
         var doc = await response.Content.ReadFromJsonAsync<JsonDocument>(ct);
+        if (doc == null) return new ChatResult(null, 0);
 
-        return doc?.RootElement
+        var reply = doc.RootElement
             .GetProperty("choices")[0]
             .GetProperty("message")
             .GetProperty("content")
             .GetString();
+
+        var totalTokens = 0;
+        if (doc.RootElement.TryGetProperty("usage", out var usageElement) &&
+            usageElement.TryGetProperty("total_tokens", out var tokensElement))
+        {
+            totalTokens = tokensElement.GetInt32();
+        }
+
+        return new ChatResult(reply, totalTokens);
     }
 }
 
