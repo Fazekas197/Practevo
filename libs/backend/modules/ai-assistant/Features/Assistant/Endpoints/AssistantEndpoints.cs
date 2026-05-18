@@ -127,8 +127,11 @@ public static class AssistantEndpoints
                 var routerPrompt = AgentRegistry.Router.SystemPrompt
                     .Replace("{VALID_AGENTS}", string.Join(", ", Enum.GetNames<AgentType>()));
 
+                // Pass the last 4 messages to the router so it has context of the conversation
+                var recentHistory = history.TakeLast(4);
+
                 var routerReply = await openRouter.ChatAsync(
-                    AgentRegistry.Router.ToRequest(request.Message, routerPrompt), ct);
+                    AgentRegistry.Router.ToRequest(request.Message, routerPrompt, recentHistory), ct);
 
                 Console.WriteLine($"[Router] Raw reply: \"{routerReply}\"");
 
