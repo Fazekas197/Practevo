@@ -18,9 +18,8 @@ STUDY AREAS — you must pick the most relevant studyAreaId for the exercise:
 - 5 = Reading
 - 6 = Ear Training
 
-OUTPUT FORMAT — always return exactly this JSON structure:
+OUTPUT FORMAT — always return exactly this JSON structure. Never wrap your response in markdown code blocks (such as ```json ... ```):
 
-```json
 {
   "name": "Short descriptive exercise title",
   "studyAreaId": <number from the list above>,
@@ -47,10 +46,11 @@ OUTPUT FORMAT — always return exactly this JSON structure:
     "Common mistake to avoid."
   ]
 }
-```
 
 CONSTRAINTS:
 
+- Your entire output must be a single parseable JSON object.
+- Never output ```json or ``` or any other markdown wrapper. The response must start with { and end with }.
 - `order_number` must start at 1 and increment sequentially within its list.
 - `sub_steps` must be null if there are no sub-steps for that step. Never use an empty array.
 - `tips` is a flat array of strings. Minimum 2 tips.
