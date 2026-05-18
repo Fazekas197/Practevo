@@ -1,12 +1,16 @@
 <script setup lang="ts">
+	import type { AgentType } from "~/types/ai";
+
 	interface Props {
 		message: string;
 		role: "user" | "assistant";
 		streaming?: boolean;
+		agentType?: AgentType | null;
 	}
 
 	withDefaults(defineProps<Props>(), {
 		streaming: false,
+		agentType: null,
 	});
 </script>
 
@@ -34,7 +38,12 @@
 		:parts="[{ type: 'text', text: message }]"
 	>
 		<template #content>
+			<AIExercisePreviewCard 
+				v-if="agentType === 'ExerciseGenerator'" 
+				:jsonString="message" 
+			/>
 			<Comark
+				v-else
 				class="ai-response"
 				:markdown="message"
 				:streaming="streaming"

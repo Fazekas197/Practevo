@@ -50,11 +50,11 @@
 							:key="msg.id"
 							:message="msg.message"
 							:role="msg.role"
+							:agentType="msg.agentType"
 							:streaming="aiStore.sending && msg.id < 0"
 						/>
 					</UChatMessages>
 				</template>
-
 				<!-- Session was just created, waiting for first message -->
 				<div
 					v-else-if="
