@@ -1,4 +1,61 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { ref, computed } from "vue";
+import { useRoute, useRouter } from "vue-router";
+import { useAiStore } from "~/stores/useAiStore";
+
+definePageMeta({
+	layout: "ai",
+});
+
+const route = useRoute();
+const router = useRouter();
+const aiStore = useAiStore();
+
+const currentInput = ref("");
+const isSending = ref(false);
+
+const sessionId = computed(() => {
+	return route.params.id ? Number(route.params.id) : null;
+});
+
+const handleSend = async () => {
+	if (!currentInput.value.trim() || isSending.value) return;
+
+	const messageText = currentInput.value;
+	currentInput.value = "";
+	isSending.value = true;
+
+	// Optimistic UI update for existing session
+	if (sessionId.value) {
+		const session = aiStore.getSessionById(sessionId.value);
+		if (session) {
+			session.messages.push({
+				id: -Date.now(),
+				message: messageText,
+				role: "user",
+				agentType: null,
+				createdAt: new Date().toISOString(),
+			});
+		}
+	}
+
+	try {
+		const response = await aiStore.sendMessage({
+			sessionId: sessionId.value,
+			message: messageText,
+			agentType: null,
+		});
+
+		if (!sessionId.value && response?.sessionId) {
+			router.push(`/ai/${response.sessionId}`);
+		} else {
+			await aiStore.fetchSessions();
+		}
+	} finally {
+		isSending.value = false;
+	}
+};
+</script>
 
 <template>
 	<div
@@ -29,7 +86,29 @@
 		</div>
 
 		<!-- Child pages (index.vue or [id].vue) will render here -->
-		<NuxtPage />
+		<div class="flex-1 overflow-hidden">
+			<NuxtPage />
+		</div>
+
+		<!-- Shared UChatPrompt at the bottom of all AI views -->
+		<div class="shrink-0 py-4 px-4 w-full max-w-4xl mx-auto">
+			<UChatPrompt
+				v-model="currentInput"
+				@submit="handleSend"
+				variant="soft"
+				:maxrows="4"
+				autoresize
+				:ui="{
+					root: 'bg-bg-secondary',
+					body: 'items-center bg-bg-secondary',
+				}"
+			>
+				<UChatPromptSubmit
+					:loading="isSending"
+					class="rounded-full p-2 lg:p-2 w-fit!"
+				/>
+			</UChatPrompt>
+		</div>
 
 		<!-- Desktop-only: fixed History sidebar -->
 		<aside
