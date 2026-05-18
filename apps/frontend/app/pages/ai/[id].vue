@@ -1,4 +1,8 @@
 <script setup lang="ts">
+	definePageMeta({
+		layout: "ai",
+	});
+
 	const route = useRoute();
 	const aiStore = useAiStore();
 
@@ -29,11 +33,12 @@
 </script>
 
 <template>
-	<div class="flex-1 flex flex-col h-full overflow-hidden items-center">
-		<div
-			ref="chatContainer"
-			class="flex-1 overflow-y-auto space-y-4 py-4 px-4 w-full max-w-4xl mx-auto scroll-smooth"
-		>
+	<AIChatLayout>
+		<div class="flex flex-col h-full w-full overflow-hidden">
+			<div
+				ref="chatContainer"
+				class="flex-1 overflow-y-auto space-y-4 py-4 px-4 w-full max-w-4xl mx-auto scroll-smooth"
+			>
 			<template v-if="currentSession?.messages.length">
 				<UChatMessages :status="chatStatus" :auto-scroll="false">
 					<AIChatBubble
@@ -48,7 +53,9 @@
 
 			<!-- Session was just created, waiting for first message -->
 			<div
-				v-else-if="currentSession && !currentSession.messages.length"
+				v-else-if="
+					currentSession && !currentSession.messages.length
+				"
 				class="flex justify-center items-center h-full text-text-grey"
 			>
 				<div class="text-center space-y-2">
@@ -79,5 +86,6 @@
 				Session not found.
 			</div>
 		</div>
-	</div>
+		</div>
+	</AIChatLayout>
 </template>

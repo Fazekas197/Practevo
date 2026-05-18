@@ -1,8 +1,4 @@
 <script setup lang="ts">
-definePageMeta({
-	layout: "ai",
-});
-
 const route = useRoute();
 const router = useRouter();
 const aiStore = useAiStore();
@@ -63,9 +59,9 @@ const handleSend = async () => {
 			</USlideover>
 		</div>
 
-		<!-- Child pages (index.vue or [id].vue) will render here -->
+		<!-- Child content will render here -->
 		<div class="flex-1 overflow-hidden">
-			<NuxtPage />
+			<slot />
 		</div>
 
 		<!-- Shared UChatPrompt at the bottom of all AI views -->
