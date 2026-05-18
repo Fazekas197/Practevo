@@ -1,6 +1,7 @@
 using System.Collections.Frozen;
 using System.Reflection;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Backend.Modules.AiAssistant.Infrastructure;
 
 namespace Backend.Modules.AiAssistant.Features.Assistant.Services;
@@ -45,6 +46,7 @@ public sealed record Agent(
     }
 }
 
+[JsonConverter(typeof(JsonStringEnumConverter))]
 public enum AgentType
 {
     Teacher,
