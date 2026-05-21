@@ -149,8 +149,11 @@ export const useAiStore = defineStore("ai", () => {
 				);
 			}
 
-			// Update quota after successful message
-			await fetchQuota();
+			// Clear sending state immediately so the loading dots disappear
+			sending.value = false;
+
+			// Update quota in the background — don't block the UI
+			fetchQuota();
 
 			return response;
 		} catch (e: any) {
