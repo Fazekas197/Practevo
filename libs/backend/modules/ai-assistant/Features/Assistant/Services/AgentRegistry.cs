@@ -72,13 +72,13 @@ public class AgentRegistry
         var agents = new Dictionary<AgentType, Agent>
         {
             [AgentType.Teacher] = new(
-                ModelId: models[AgentType.Teacher.ToString()] ?? "meta-llama/llama-3-8b-instruct",
+                ModelId: models[nameof(AgentType.Teacher)] ?? "meta-llama/llama-3-8b-instruct",
                 SystemPrompt: LoadPrompt(AgentType.Teacher),
                 Temperature: 0.65f,
                 MaxTokens: 2000),
 
             [AgentType.ExerciseGenerator] = new(
-                ModelId: models[AgentType.ExerciseGenerator.ToString()] ?? "meta-llama/llama-3-8b-instruct",
+                ModelId: models[nameof(AgentType.ExerciseGenerator)] ?? "meta-llama/llama-3-8b-instruct",
                 SystemPrompt: LoadPrompt(AgentType.ExerciseGenerator),
                 Temperature: 0.3f,
                 MaxTokens: 1500)
