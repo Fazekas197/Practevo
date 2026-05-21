@@ -10,7 +10,7 @@
 	});
 
 	const isQuotaExhausted = computed(() => {
-		return aiStore.quota && (aiStore.quota.messagesRemaining <= 0 || aiStore.quota.tokensRemaining <= 0);
+		return !!aiStore.quota && (aiStore.quota.messagesRemaining <= 0 || aiStore.quota.tokensRemaining <= 0);
 	});
 
 	const resetTime = computed(() => {
