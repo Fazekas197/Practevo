@@ -11,7 +11,7 @@
 
 	onMounted(() => {
 		// Only fetch once — subsequent updates come from optimistic local mutations
-		if (aiStore.sessions.length === 0) {
+		if (!aiStore.hasFetched) {
 			aiStore.fetchSessions();
 		}
 	});

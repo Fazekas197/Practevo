@@ -12,6 +12,7 @@ export const useAiStore = defineStore("ai", () => {
 	const loading = ref(false);
 	const sending = ref(false);
 	const error = ref<string | null>(null);
+	const hasFetched = ref(false);
 
 	const quota = ref<QuotaResponse | null>(null);
 
@@ -30,6 +31,7 @@ export const useAiStore = defineStore("ai", () => {
 			console.error("fetchSessions error:", e);
 		} finally {
 			loading.value = false;
+			hasFetched.value = true;
 		}
 	};
 
@@ -196,6 +198,7 @@ export const useAiStore = defineStore("ai", () => {
 		sending,
 		error,
 		quota,
+		hasFetched,
 		fetchSessions,
 		fetchQuota,
 		createSession,
