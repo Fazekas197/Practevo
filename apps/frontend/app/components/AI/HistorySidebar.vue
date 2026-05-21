@@ -53,7 +53,9 @@
 						>
 							{{ conv.title || "New Chat" }}
 						</p>
-						<span class="text-xs text-text-grey shrink-0 tabular-nums">
+						<span
+							class="text-xs text-text-grey shrink-0 tabular-nums"
+						>
 							{{ formatDate(conv.createdAt) }}
 						</span>
 					</div>
@@ -64,7 +66,7 @@
 		<UButton
 			to="/ai"
 			variant="soft"
-			class="mt-4 mx-4 justify-center"
+			class="justify-center"
 			icon="i-lucide-plus"
 		>
 			New Chat
