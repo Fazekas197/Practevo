@@ -22,7 +22,9 @@ export const useAiStore = defineStore("ai", () => {
 		loading.value = true;
 		error.value = null;
 		try {
-			sessions.value = await apiFetch<SessionDto[]>("/assistant/sessions");
+			sessions.value = await apiFetch<SessionDto[]>(
+				"/assistant/sessions",
+			);
 		} catch (e: any) {
 			error.value = e.message || "Failed to fetch chat sessions";
 			console.error("fetchSessions error:", e);
@@ -65,6 +67,21 @@ export const useAiStore = defineStore("ai", () => {
 		}
 	};
 
+	// ── delete session ───────
+	const deleteSession = async (id: number) => {
+		loading.value = true;
+		error.value = null;
+		try {
+			await apiFetch(`/assistant/sessions/${id}`, { method: "DELETE" });
+			sessions.value = sessions.value.filter((s) => s.id !== id);
+		} catch (e: any) {
+			error.value = e.message || "Failed to delete session";
+			console.error("deleteSession error:", e);
+		} finally {
+			loading.value = false;
+		}
+	};
+
 	// ── Send a message with optimistic UI updates ─────────────────────
 	const sendMessage = async (
 		sessionId: number,
@@ -88,9 +105,13 @@ export const useAiStore = defineStore("ai", () => {
 			});
 
 			// Update title if this is the first user message
-			if (session.messages.filter((m) => m.role === "user").length === 1) {
+			if (
+				session.messages.filter((m) => m.role === "user").length === 1
+			) {
 				session.title =
-					message.length > 50 ? message.slice(0, 50) + "..." : message;
+					message.length > 50
+						? message.slice(0, 50) + "..."
+						: message;
 			}
 		}
 
@@ -102,7 +123,9 @@ export const useAiStore = defineStore("ai", () => {
 
 			if (session) {
 				// Remove the optimistic temp message
-				session.messages = session.messages.filter((m) => m.id !== tempId);
+				session.messages = session.messages.filter(
+					(m) => m.id !== tempId,
+				);
 
 				// Append the real user message + assistant response
 				session.messages.push(
@@ -130,7 +153,9 @@ export const useAiStore = defineStore("ai", () => {
 		} catch (e: any) {
 			// Rollback: remove the optimistic message
 			if (session) {
-				session.messages = session.messages.filter((m) => m.id !== tempId);
+				session.messages = session.messages.filter(
+					(m) => m.id !== tempId,
+				);
 			}
 
 			if (e.status === 429) {
