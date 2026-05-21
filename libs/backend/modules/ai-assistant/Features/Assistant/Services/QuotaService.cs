@@ -1,8 +1,18 @@
 using Backend.Modules.AiAssistant.Features.Assistant.Entities;
 using Backend.Modules.AiAssistant.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 
 namespace Backend.Modules.AiAssistant.Features.Assistant.Services;
+
+public class QuotaOptions
+{
+    public const string SectionName = "AiAssistant:Quota";
+
+    public int MessageLimit { get; set; } = 25;
+    public int TokenLimit { get; set; } = 40_000;
+    public double WindowDurationHours { get; set; } = 6;
+}
 
 public record QuotaCheckResult(
     bool Allowed,
@@ -11,27 +21,26 @@ public record QuotaCheckResult(
     int TokensRemaining,
     DateTime WindowResetUtc);
 
-public class QuotaService(AiAssistantDbContext dbContext)
+public class QuotaService(AiAssistantDbContext dbContext, IOptions<QuotaOptions> quotaOptions)
 {
-    private const int MessageLimit = 25;
-    private const int TokenLimit = 40_000;
-    private static readonly TimeSpan WindowDuration = TimeSpan.FromHours(6);
+    private readonly QuotaOptions _limits = quotaOptions.Value;
 
     public async Task<QuotaCheckResult> CheckAsync(Guid userId, CancellationToken ct)
     {
         var quota = await GetOrCreateAsync(userId, ct);
+        var windowDuration = TimeSpan.FromHours(_limits.WindowDurationHours);
 
-        var messagesRemaining = Math.Max(0, MessageLimit - quota.MessagesUsed);
-        var tokensRemaining = Math.Max(0, TokenLimit - quota.TokensUsed);
-        var windowResetUtc = quota.WindowStart.Add(WindowDuration);
+        var messagesRemaining = Math.Max(0, _limits.MessageLimit - quota.MessagesUsed);
+        var tokensRemaining = Math.Max(0, _limits.TokenLimit - quota.TokensUsed);
+        var windowResetUtc = quota.WindowStart.Add(windowDuration);
 
-        if (quota.MessagesUsed >= MessageLimit)
+        if (quota.MessagesUsed >= _limits.MessageLimit)
         {
             return new QuotaCheckResult(false, "You have reached the message limit for this 6-hour window.",
                 0, tokensRemaining, windowResetUtc);
         }
 
-        if (quota.TokensUsed >= TokenLimit)
+        if (quota.TokensUsed >= _limits.TokenLimit)
         {
             return new QuotaCheckResult(false, "You have reached the token limit for this 6-hour window.",
                 messagesRemaining, 0, windowResetUtc);
@@ -55,6 +64,7 @@ public class QuotaService(AiAssistantDbContext dbContext)
     {
         var quota = await dbContext.UserAiQuotas.FirstOrDefaultAsync(q => q.UserId == userId, ct);
         var now = DateTime.UtcNow;
+        var windowDuration = TimeSpan.FromHours(_limits.WindowDurationHours);
 
         if (quota == null)
         {
@@ -69,7 +79,7 @@ public class QuotaService(AiAssistantDbContext dbContext)
             dbContext.UserAiQuotas.Add(quota);
             await dbContext.SaveChangesAsync(ct);
         }
-        else if (now - quota.WindowStart >= WindowDuration)
+        else if (now - quota.WindowStart >= windowDuration)
         {
             quota.MessagesUsed = 0;
             quota.TokensUsed = 0;
