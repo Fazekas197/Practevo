@@ -6,6 +6,9 @@
 	const route = useRoute();
 	const router = useRouter();
 
+	const deleteModalOpen = ref(false);
+	const pendingDeleteId = ref<number | null>(null);
+
 	onMounted(() => {
 		// Only fetch once — subsequent updates come from optimistic local mutations
 		if (aiStore.sessions.length === 0) {
@@ -21,7 +24,18 @@
 		});
 	};
 
-	const handleDelete = async (id: number) => {
+	const confirmDelete = (id: number) => {
+		pendingDeleteId.value = id;
+		deleteModalOpen.value = true;
+	};
+
+	const handleDelete = async () => {
+		if (!pendingDeleteId.value) return;
+		const id = pendingDeleteId.value;
+
+		deleteModalOpen.value = false;
+		pendingDeleteId.value = null;
+
 		if (route.params.id && Number(route.params.id) === id) {
 			router.push("/ai");
 		}
@@ -76,7 +90,7 @@
 								size="xs"
 								class="cursor-pointer transition-all duration-200 lg:absolute lg:right-0 lg:opacity-0 lg:scale-90 lg:group-hover:opacity-100 lg:group-hover:scale-100"
 								icon="i-lucide-trash-2"
-								@click.stop.prevent="handleDelete(conv.id)"
+								@click.stop.prevent="confirmDelete(conv.id)"
 							/>
 						</div>
 					</div>
@@ -92,5 +106,34 @@
 		>
 			New Chat
 		</UButton>
+
+		<!-- Delete confirmation modal -->
+		<UModal
+			v-model:open="deleteModalOpen"
+			close-icon="i-lucide-x"
+			title="Delete conversation"
+		>
+			<template #body>
+				<div class="text-center">
+					<h2>
+						Are you sure you want to delete this conversation?
+					</h2>
+					<h3 class="text-text-grey">
+						This action can't be undone.
+					</h3>
+				</div>
+				<div class="flex items-center gap-4 mt-8">
+					<UButton
+						label="Cancel"
+						@click="deleteModalOpen = false"
+					/>
+					<UButton
+						label="Delete"
+						color="error"
+						@click="handleDelete"
+					/>
+				</div>
+			</template>
+		</UModal>
 	</div>
 </template>
