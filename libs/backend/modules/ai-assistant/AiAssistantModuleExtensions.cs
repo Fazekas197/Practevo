@@ -10,15 +10,18 @@ namespace Backend.Modules.AiAssistant;
 
 public static class AiAssistantModuleExtensions
 {
+    private static readonly NpgsqlNullNameTranslator NullNameTranslator = new();
+
     public static IServiceCollection AddAiAssistantModule(this IServiceCollection services,
         IConfiguration configuration)
     {
         var connectionString = configuration.GetConnectionString("DefaultConnection");
         services.AddDbContext<AiAssistantDbContext>(options =>
-            options.UseNpgsql(connectionString, npgsqlOptions =>
-            {
-                npgsqlOptions.MapEnum<AgentType>("agent_type", nameTranslator: new NpgsqlNullNameTranslator());
-            }));
+            options.UseNpgsql(connectionString,
+                npgsqlOptions =>
+                {
+                    npgsqlOptions.MapEnum<AgentType>("agent_type", nameTranslator: NullNameTranslator);
+                }));
 
         var apiKey = configuration["OpenRouter:ApiKey"]
                      ?? throw new InvalidOperationException("OpenRouter API key is missing in configuration.");
