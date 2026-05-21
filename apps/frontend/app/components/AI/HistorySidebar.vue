@@ -3,6 +3,8 @@
 	import { useAiStore } from "~/stores/useAiStore";
 
 	const aiStore = useAiStore();
+	const route = useRoute();
+	const router = useRouter();
 
 	onMounted(() => {
 		// Only fetch once — subsequent updates come from optimistic local mutations
@@ -17,6 +19,13 @@
 			month: "short",
 			day: "numeric",
 		});
+	};
+
+	const handleDelete = async (id: number) => {
+		if (route.params.id && Number(route.params.id) === id) {
+			router.push("/ai");
+		}
+		await aiStore.deleteSession(id);
 	};
 </script>
 
@@ -49,15 +58,27 @@
 				>
 					<div class="flex items-center justify-between space-x-4">
 						<p
-							class="text-sm font-semibold text-text truncate leading-tight"
+							class="text-sm font-semibold text-text truncate leading-tight flex-1 min-w-0"
 						>
 							{{ conv.title || "New Chat" }}
 						</p>
-						<span
-							class="text-xs text-text-grey shrink-0 tabular-nums"
+						<div
+							class="relative flex items-center justify-end space-x-2 lg:space-x-0 lg:w-16 h-6 shrink-0"
 						>
-							{{ formatDate(conv.createdAt) }}
-						</span>
+							<span
+								class="text-xs text-text-grey tabular-nums transition-all duration-200 lg:absolute lg:right-0 lg:group-hover:opacity-0 lg:group-hover:scale-95"
+							>
+								{{ formatDate(conv.createdAt) }}
+							</span>
+							<UButton
+								color="error"
+								variant="ghost"
+								size="xs"
+								class="cursor-pointer transition-all duration-200 lg:absolute lg:right-0 lg:opacity-0 lg:scale-90 lg:group-hover:opacity-100 lg:group-hover:scale-100"
+								icon="i-lucide-trash-2"
+								@click.stop.prevent="handleDelete(conv.id)"
+							/>
+						</div>
 					</div>
 				</NuxtLink>
 			</template>

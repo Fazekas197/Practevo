@@ -69,16 +69,19 @@ export const useAiStore = defineStore("ai", () => {
 
 	// ── delete session ───────
 	const deleteSession = async (id: number) => {
-		loading.value = true;
 		error.value = null;
+
+		// Optimistic: remove from list immediately
+		const backup = sessions.value;
+		sessions.value = sessions.value.filter((s) => s.id !== id);
+
 		try {
 			await apiFetch(`/assistant/sessions/${id}`, { method: "DELETE" });
-			sessions.value = sessions.value.filter((s) => s.id !== id);
 		} catch (e: any) {
+			// Rollback on failure
+			sessions.value = backup;
 			error.value = e.message || "Failed to delete session";
 			console.error("deleteSession error:", e);
-		} finally {
-			loading.value = false;
 		}
 	};
 
@@ -195,5 +198,6 @@ export const useAiStore = defineStore("ai", () => {
 		createSession,
 		sendMessage,
 		getSessionById,
+		deleteSession,
 	};
 });

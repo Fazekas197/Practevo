@@ -61,7 +61,7 @@ public static class AssistantEndpoints
             return Results.Ok(sessions);
         });
 
-        group.MapDelete("/session/{sessionId}", async (ClaimsPrincipal user,
+        group.MapDelete("/sessions/{sessionId}", async (ClaimsPrincipal user,
             [FromServices] AiAssistantDbContext dbContext,
             long sessionId) =>
         {
@@ -74,7 +74,7 @@ public static class AssistantEndpoints
                     .Where(x => x.Id == sessionId && x.UserId == userId)
                     .ExecuteDeleteAsync();
 
-                return rowsDeleted == 0 ? Results.NotFound() : Results.Ok();
+                return rowsDeleted == 0 ? Results.NotFound() : Results.NoContent();
             }
             catch (Exception)
             {
