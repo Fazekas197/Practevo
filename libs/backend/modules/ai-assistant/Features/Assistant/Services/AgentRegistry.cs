@@ -74,14 +74,14 @@ public class AgentRegistry
             [AgentType.Teacher] = new(
                 ModelId: models[AgentType.Teacher.ToString()] ?? "meta-llama/llama-3-8b-instruct",
                 SystemPrompt: LoadPrompt(AgentType.Teacher),
-                Temperature: 0.8f,
-                MaxTokens: 1000),
+                Temperature: 0.65f,
+                MaxTokens: 2000),
 
             [AgentType.ExerciseGenerator] = new(
                 ModelId: models[AgentType.ExerciseGenerator.ToString()] ?? "meta-llama/llama-3-8b-instruct",
                 SystemPrompt: LoadPrompt(AgentType.ExerciseGenerator),
                 Temperature: 0.3f,
-                MaxTokens: 1200)
+                MaxTokens: 1500)
         };
 
         // Validate every enum value has an entry
