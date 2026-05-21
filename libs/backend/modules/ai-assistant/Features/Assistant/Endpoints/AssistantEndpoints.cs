@@ -97,7 +97,8 @@ public static class AssistantEndpoints
             var quota = await quotaService.CheckAsync(userId, ct);
             if (!quota.Allowed)
             {
-                return Results.Json(new { message = quota.RejectionReason, windowResetUtc = quota.WindowResetUtc }, statusCode: 429);
+                return Results.Json(new { message = quota.RejectionReason, windowResetUtc = quota.WindowResetUtc },
+                    statusCode: 429);
             }
 
             // Session must already exist (created via POST /sessions)
@@ -173,7 +174,7 @@ public static class AssistantEndpoints
 
             // --- Main agent call ---
             var agent = agentRegistry.Agents[agentType];
-            var result = await openRouter.ChatAsync(agent.ToRequest(request.Message, null, history), ct);
+            var result = await openRouter.ChatAsync(agent.ToRequest(request.Message, null, history.TakeLast(10)), ct);
 
             // Save assistant message — separate SaveChanges, later timestamp
             var assistantMessage = new ChatMessage
