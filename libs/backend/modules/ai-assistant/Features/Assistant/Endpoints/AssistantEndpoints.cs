@@ -61,6 +61,27 @@ public static class AssistantEndpoints
             return Results.Ok(sessions);
         });
 
+        group.MapDelete("/session/{sessionId}", async (ClaimsPrincipal user,
+            [FromServices] AiAssistantDbContext dbContext,
+            long sessionId) =>
+        {
+            var userId = user.GetUserId();
+            if (userId == Guid.Empty) return Results.Unauthorized();
+
+            try
+            {
+                var rowsDeleted = await dbContext.ChatSessions
+                    .Where(x => x.Id == sessionId && x.UserId == userId)
+                    .ExecuteDeleteAsync();
+
+                return rowsDeleted == 0 ? Results.NotFound() : Results.Ok();
+            }
+            catch (Exception)
+            {
+                return Results.StatusCode(500);
+            }
+        });
+
         // --- POST /sessions — create an empty session, returns immediately ---
         group.MapPost("/sessions", async (
             ClaimsPrincipal user,
