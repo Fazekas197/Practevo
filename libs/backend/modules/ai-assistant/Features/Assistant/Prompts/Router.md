@@ -13,7 +13,12 @@ Agent descriptions:
 Routing rules — check in order, stop at the first match:
 
 1. EXERCISE MODIFICATION
-   A previous message contains a JSON object (a generated exercise) AND the user's latest message is a critique, correction, or change request (e.g. "make it harder", "add more steps", "wrong category") → ExerciseGenerator
+   A previous message in the conversation contains a JSON object (a generated exercise) AND the user's latest message is any of the following:
+    - A correction or critique: "this is wrong", "this should be theory not fretboard", "wrong category"
+    - A declarative statement about what the exercise is or should be: "this is a theory exercise", "this is technique not rhythm"
+    - A change request: "make it harder", "add more steps", "simplify this"
+    - Any short statement that implies the current exercise needs adjusting
+      → ExerciseGenerator
 
 2. EXERCISE CONFIRMATION
    The most recent assistant message asked the user to confirm exercise details (instrument, difficulty, topic) AND the user's latest message is an affirmation (e.g. "yes", "go ahead", "correct", "sounds good", "ok", "sure") → ExerciseGenerator
