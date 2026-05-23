@@ -24,6 +24,7 @@
 
 	const metadataStore = useMetadataStore();
 	const studyAreas = computed(() => metadataStore.studyAreas);
+	const router = useRouter();
 
 	const state = reactive<ExerciseFormState>({
 		name: props.exercise?.name ?? "",
@@ -328,7 +329,12 @@
 
 		<!-- Form Actions -->
 		<div class="flex items-center gap-4">
-			<UButton type="button" label="Cancel" variant="soft" />
+			<UButton
+				type="button"
+				label="Cancel"
+				variant="soft"
+				@click="router.back()"
+			/>
 			<UButton type="submit" label="Save Exercise" :loading="loading" />
 		</div>
 	</UForm>

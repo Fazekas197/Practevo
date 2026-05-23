@@ -67,6 +67,7 @@
 	);
 
 	const toast = useToast();
+	const router = useRouter();
 
 	const addObjective = () => {
 		state.objectives.push({
@@ -253,7 +254,12 @@
 
 		<!-- Form Actions -->
 		<div class="flex items-center gap-4">
-			<UButton type="button" label="Cancel" variant="soft" />
+			<UButton
+				type="button"
+				label="Cancel"
+				variant="soft"
+				@click="router.back()"
+			/>
 			<UButton type="submit" label="Save Plan" :loading="loading" />
 		</div>
 	</UForm>
