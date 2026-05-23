@@ -209,6 +209,7 @@
 								:label="goal.objective"
 							/>
 							<UButton
+								v-if="!plan.is_completed"
 								icon="i-lucide-x"
 								color="neutral"
 								variant="ghost"
