@@ -36,7 +36,7 @@ public class PlanCompletedHandler(AnalyticsDbContext db) : INotificationHandler<
             .GroupBy(j => j.Type)
             .ToDictionary(g => g.Key, g => g.Sum(j => j.TotalTime));
 
-        // Sessions by Week: group journals by ISO week and count
+        // Sessions by Week: group journals by ISO week and sum time
         var sessionsByWeek = notification.Journals
             .GroupBy(j =>
             {
@@ -44,7 +44,7 @@ public class PlanCompletedHandler(AnalyticsDbContext db) : INotificationHandler<
                 var week = ISOWeek.GetWeekOfYear(j.CreatedAt);
                 return $"{year}-W{week:D2}";
             })
-            .ToDictionary(g => g.Key, g => g.Count());
+            .ToDictionary(g => g.Key, g => (int)Math.Round(g.Sum(j => j.TotalTime)));
 
         // Scalar values
         var totalPracticeTime = notification.Journals.Sum(j => j.TotalTime);

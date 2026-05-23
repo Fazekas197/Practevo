@@ -40,7 +40,13 @@
 				borderColor: COLORS.bgTertiary,
 				textStyle: { color: "#fff" },
 			},
-			grid: { left: 10, right: 30, top: 10, bottom: 10, containLabel: true },
+			grid: {
+				left: 10,
+				right: 30,
+				top: 10,
+				bottom: 10,
+				containLabel: true,
+			},
 			xAxis: {
 				type: "value",
 				axisLabel: { color: COLORS.textGrey, fontSize: 12 },
@@ -59,7 +65,10 @@
 					type: "bar",
 					data: values.map((v, i) => ({
 						value: v,
-						itemStyle: { color: colors[i], borderRadius: [0, 4, 4, 0] },
+						itemStyle: {
+							color: colors[i],
+							borderRadius: [0, 4, 4, 0],
+						},
 					})),
 					barMaxWidth: 28,
 				},
@@ -98,8 +107,7 @@
 						name,
 						value: val,
 						itemStyle: {
-							color:
-								JOURNAL_TYPE_COLORS[name] || COLORS.primary,
+							color: JOURNAL_TYPE_COLORS[name] || COLORS.primary,
 						},
 					})),
 				},
@@ -117,7 +125,7 @@
 		entries.sort(([a], [b]) => a.localeCompare(b));
 
 		const weeks = entries.map(([week]) => week);
-		const counts = entries.map(([, count]) => count);
+		const times = entries.map(([, time]) => time);
 
 		return {
 			tooltip: {
@@ -126,12 +134,23 @@
 				backgroundColor: COLORS.bgSecondary,
 				borderColor: COLORS.bgTertiary,
 				textStyle: { color: "#fff" },
+				valueFormatter: (value: any) => `${value} min`,
 			},
-			grid: { left: 10, right: 10, top: 10, bottom: 10, containLabel: true },
+			grid: {
+				left: 10,
+				right: 10,
+				top: 10,
+				bottom: 10,
+				containLabel: true,
+			},
 			xAxis: {
 				type: "category",
 				data: weeks,
-				axisLabel: { color: COLORS.textGrey, fontSize: 11, rotate: weeks.length > 6 ? 30 : 0 },
+				axisLabel: {
+					color: COLORS.textGrey,
+					fontSize: 11,
+					rotate: weeks.length > 6 ? 30 : 0,
+				},
 				axisLine: { lineStyle: { color: COLORS.bgTertiary } },
 				axisTick: { show: false },
 			},
@@ -145,7 +164,7 @@
 			series: [
 				{
 					type: "bar",
-					data: counts,
+					data: times,
 					itemStyle: {
 						color: COLORS.secondary,
 						borderRadius: [4, 4, 0, 0],
@@ -196,7 +215,8 @@
 				</p>
 				<p class="text-lg lg:text-2xl text-text font-bold">
 					{{ analytics.total_practice_time }}
-					<span class="text-text-grey text-sm lg:text-base font-normal"
+					<span
+						class="text-text-grey text-sm lg:text-base font-normal"
 						>min</span
 					>
 				</p>
@@ -221,7 +241,8 @@
 				</p>
 				<p class="text-lg lg:text-2xl text-text font-bold">
 					{{ analytics.average_session_duration }}
-					<span class="text-text-grey text-sm lg:text-base font-normal"
+					<span
+						class="text-text-grey text-sm lg:text-base font-normal"
 						>min</span
 					>
 				</p>
@@ -235,7 +256,8 @@
 				</p>
 				<p class="text-lg lg:text-2xl text-text font-bold">
 					{{ analytics.objectives_completed }}
-					<span class="text-text-grey text-base lg:text-lg font-normal"
+					<span
+						class="text-text-grey text-base lg:text-lg font-normal"
 						>/ {{ analytics.objectives_total }}</span
 					>
 				</p>
@@ -249,7 +271,7 @@
 				<p
 					class="font-extrabold lg:font-bold text-xs lg:text-sm text-text-grey uppercase tracking-wider"
 				>
-					Time by Study Area
+					Practice Time by Study Area
 				</p>
 				<div v-if="hasStudyAreaData" class="h-48 lg:h-56">
 					<VChart
@@ -266,7 +288,7 @@
 				<p
 					class="font-extrabold lg:font-bold text-xs lg:text-sm text-text-grey uppercase tracking-wider"
 				>
-					Time by Type
+					Practice Time by Journal Type
 				</p>
 				<div v-if="hasJournalTypeData" class="h-48 lg:h-56">
 					<VChart
@@ -279,11 +301,11 @@
 			</div>
 
 			<!-- Sessions by Week -->
-			<div class="p-4 lg:p-5 bg-bg-secondary rounded-xl space-y-3">
+			<div class="space-y-4 p-4 lg:p-6 rounded-2xl bg-bg-secondary">
 				<p
 					class="font-extrabold lg:font-bold text-xs lg:text-sm text-text-grey uppercase tracking-wider"
 				>
-					Weekly Consistency
+					Weekly Practice Time
 				</p>
 				<div v-if="hasWeekData" class="h-48 lg:h-56">
 					<VChart
