@@ -160,6 +160,7 @@
 					<h2>Your Exercises</h2>
 					<!-- Add Entry Form -->
 					<UButton
+						v-if="!plan?.is_completed"
 						icon="i-lucide-plus"
 						label="New Entry"
 						class="w-fit rounded-xl px-8! py-2! font-semibold"
@@ -281,6 +282,7 @@
 						v-for="(entry, index) in displayEntries"
 						:key="entry.id"
 						v-bind="entry"
+						:readonly="plan?.is_completed"
 						@remove="
 							journalStore.removeJournalExercise(
 								journalId,
@@ -292,6 +294,7 @@
 			</div>
 
 			<UModal
+				v-if="!plan?.is_completed"
 				v-model:open="open"
 				close-icon="i-lucide-x"
 				title="Delete session"

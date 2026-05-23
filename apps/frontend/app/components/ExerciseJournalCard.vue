@@ -8,6 +8,7 @@
 			description?: string;
 			notes?: string;
 			to?: string | object | null;
+			readonly?: boolean;
 		}>(),
 		{
 			type: "Theory",
@@ -41,6 +42,7 @@
 					</div>
 				</div>
 				<UButton
+					v-if="!readonly"
 					variant="ghost"
 					icon="i-lucide-trash-2"
 					class="text-text-grey hover:text-red-400"

@@ -40,18 +40,28 @@
 	callOnce(() => plansStore.fetchPlans());
 	callOnce(() => journalStore.fetchJournals());
 
-	// Fetch analytics when plan is completed
-	watch(
-		() => plan.value?.is_completed,
-		(isCompleted) => {
-			if (isCompleted) {
-				analyticsStore.fetchPlanAnalytics(planId);
-			} else {
-				analyticsStore.clearAnalytics();
-			}
-		},
-		{ immediate: true },
-	);
+	// Fetch analytics on initial load if plan is already completed
+	callOnce(async () => {
+		await plansStore.fetchPlans();
+		if (plan.value?.is_completed) {
+			analyticsStore.fetchPlanAnalytics(planId);
+		}
+	});
+
+	const isToggling = ref(false);
+
+	const handleToggleCompletion = async () => {
+		isToggling.value = true;
+		await plansStore.togglePlanCompletion(planId);
+
+		// After the API call completes, fetch or clear analytics
+		if (plan.value?.is_completed) {
+			await analyticsStore.fetchPlanAnalytics(planId);
+		} else {
+			analyticsStore.clearAnalytics();
+		}
+		isToggling.value = false;
+	};
 
 	const isDeleting = ref(false);
 
@@ -99,23 +109,42 @@
 				</p>
 			</div>
 
+			<!-- Toggle Completion Button -->
+			<UButton
+				icon="i-lucide:check"
+				:label="
+					plan?.is_completed
+						? 'Mark as in progress'
+						: 'Mark as completed'
+				"
+				class="lg:w-fit px-4"
+				:loading="isToggling"
+				:disabled="isToggling"
+				@click="handleToggleCompletion"
+			/>
+
+			<!-- Analytics Section (above journals when completed) -->
+			<div
+				v-if="plan.is_completed || analyticsStore.loading"
+				class="space-y-4 lg:space-y-6"
+			>
+				<h2>Practice Analytics</h2>
+				<PlanAnalyticsSection
+					:analytics="analyticsStore.analytics"
+					:loading="analyticsStore.loading || isToggling"
+				/>
+			</div>
+
 			<!-- Main Content -->
 			<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
 				<!-- Journals Column -->
 				<div class="space-y-2 lg:space-y-6">
-					<UButton
-						icon="i-lucide:check"
-						:label="
-							plan?.is_completed
-								? 'Mark as in progress'
-								: 'Mark as completed'
-						"
-						class="lg:w-fit px-4"
-						@click="plansStore.togglePlanCompletion(planId)"
-					/>
 					<div class="flex items-center justify-between gap-5">
 						<h2>Your Journals</h2>
-						<UPopover :ui="{ content: 'ring-0' }">
+						<UPopover
+							v-if="!plan.is_completed"
+							:ui="{ content: 'ring-0' }"
+						>
 							<UButton
 								icon="i-lucide-plus"
 								label="New Entry"
@@ -191,6 +220,7 @@
 						</div>
 
 						<div
+							v-if="!plan.is_completed"
 							class="flex items-center gap-3 mt-4 opacity-50 focus-within:opacity-100 transition-opacity"
 						>
 							<UCheckbox disabled />
@@ -206,18 +236,10 @@
 				</div>
 			</div>
 
-			<!-- Analytics Section -->
-			<div v-if="plan.is_completed" class="space-y-4 lg:space-y-6">
-				<h2>Practice Analytics</h2>
-				<PlanAnalyticsSection
-					:analytics="analyticsStore.analytics"
-					:loading="analyticsStore.loading"
-				/>
-			</div>
-
 			<!-- Buttons -->
 			<div class="space-x-4 space-y-2 md:space-y-0 md:flex">
 				<UButton
+					v-if="!plan.is_completed"
 					color="primary"
 					class="lg:w-fit px-15"
 					icon="i-lucide:pen-line"
