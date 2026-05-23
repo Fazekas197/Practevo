@@ -3,6 +3,7 @@
 
 	const plansStore = usePlanStore();
 	const journalStore = useJournalStore();
+	const analyticsStore = useAnalyticsStore();
 
 	const open = ref(false);
 	const route = useRoute();
@@ -38,6 +39,19 @@
 	// Fetch plans and journals if they aren't already in the store
 	callOnce(() => plansStore.fetchPlans());
 	callOnce(() => journalStore.fetchJournals());
+
+	// Fetch analytics when plan is completed
+	watch(
+		() => plan.value?.is_completed,
+		(isCompleted) => {
+			if (isCompleted) {
+				analyticsStore.fetchPlanAnalytics(planId);
+			} else {
+				analyticsStore.clearAnalytics();
+			}
+		},
+		{ immediate: true },
+	);
 
 	const isDeleting = ref(false);
 
@@ -190,6 +204,15 @@
 						</div>
 					</div>
 				</div>
+			</div>
+
+			<!-- Analytics Section -->
+			<div v-if="plan.is_completed" class="space-y-4 lg:space-y-6">
+				<h2>Practice Analytics</h2>
+				<PlanAnalyticsSection
+					:analytics="analyticsStore.analytics"
+					:loading="analyticsStore.loading"
+				/>
 			</div>
 
 			<!-- Buttons -->

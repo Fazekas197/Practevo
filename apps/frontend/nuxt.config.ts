@@ -7,7 +7,12 @@ export default defineNuxtConfig({
 	},
 	srcDir: "app",
 	devtools: { enabled: false },
-	modules: ["@comark/nuxt", "@nuxt/ui", "@pinia/nuxt", "@nuxtjs/supabase"],
+	modules: ["@comark/nuxt", "@nuxt/ui", "@pinia/nuxt", "@nuxtjs/supabase", "nuxt-echarts"],
+	echarts: {
+		charts: ["BarChart", "PieChart"],
+		components: ["TooltipComponent", "GridComponent", "LegendComponent"],
+		renderer: "canvas",
+	},
 	supabase: {
 		redirectOptions: {
 			login: "/auth",

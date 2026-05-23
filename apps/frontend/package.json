@@ -25,6 +25,8 @@
 	"devDependencies": {
 		"@iconify-json/lucide": "^1.2.103",
 		"@iconify-json/simple-icons": "^1.2.79",
-		"@nuxtjs/supabase": "^2.0.6"
+		"@nuxtjs/supabase": "^2.0.6",
+		"echarts": "^6.1.0",
+		"nuxt-echarts": "^1.0.1"
 	}
 }

@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using Backend.Modules.Core.Features.Plans.DTOs;
 using Backend.Modules.Core.Features.Exercises.DTOs;
 using Backend.Modules.Core.Infrastructure.Data;
+using MediatR;
 
 
 namespace Backend.Modules.Core.Features.Plans.Endpoints;
@@ -267,7 +268,7 @@ public static class PlanEndpoints
         });
 
         // MARK PLAN COMPLETED
-        group.MapPut("/{planId}/complete", async (long planId, CoreDbContext db, ClaimsPrincipal user) =>
+        group.MapPut("/{planId}/complete", async (long planId, CoreDbContext db, ClaimsPrincipal user, IPublisher publisher) =>
         {
             var userId = user.GetUserId();
             if (userId == Guid.Empty) return Results.Unauthorized();
@@ -281,6 +282,57 @@ public static class PlanEndpoints
                 if (plan.IsCompleted) plan.FinishDate = DateTime.UtcNow;
                 else plan.FinishDate = null;
                 await db.SaveChangesAsync();
+
+                if (plan.IsCompleted)
+                {
+                    // Load all journals with their exercises for this plan
+                    var journals = await db.Journals
+                        .Where(j => j.PlanId == planId)
+                        .Include(j => j.JournalExercises)
+                        .ToListAsync();
+
+                    // Build journal entries for event
+                    var journalEntries = journals.Select(j => new Shared.Events.JournalEntry(
+                        j.Id, j.Type.ToString(), j.CreatedAt, j.TotalTime
+                    )).ToList();
+
+                    // Build journal exercise entries for event
+                    var journalExerciseEntries = journals
+                        .SelectMany(j => j.JournalExercises)
+                        .Select(je => new Shared.Events.JournalExerciseEntry(
+                            je.JournalId, je.ExerciseId, je.StudyTime
+                        )).ToList();
+
+                    // Get distinct exercise IDs that have a value
+                    var exerciseIds = journals
+                        .SelectMany(j => j.JournalExercises)
+                        .Where(je => je.ExerciseId.HasValue)
+                        .Select(je => je.ExerciseId!.Value)
+                        .Distinct()
+                        .ToList();
+
+                    // Load exercise → study area mappings
+                    var exerciseStudyAreas = await db.Exercises
+                        .Where(e => exerciseIds.Contains(e.Id))
+                        .Include(e => e.StudyArea)
+                        .Select(e => new Shared.Events.ExerciseStudyAreaMapping(
+                            e.Id, e.StudyAreaId, e.StudyArea.Name
+                        ))
+                        .ToListAsync();
+
+                    // Count objectives
+                    var objectivesTotal = await db.PlanObjectives.CountAsync(o => o.PlanId == planId);
+                    var objectivesCompleted = await db.PlanObjectives.CountAsync(o => o.PlanId == planId && o.IsCompleted);
+
+                    await publisher.Publish(new Shared.Events.PlanCompletedEvent(
+                        planId, journalEntries, journalExerciseEntries, exerciseStudyAreas,
+                        objectivesCompleted, objectivesTotal
+                    ));
+                }
+                else
+                {
+                    await publisher.Publish(new Shared.Events.PlanUncompletedEvent(planId));
+                }
 
                 return Results.Ok($"Plan marked as {plan.IsCompleted} successfully");
             }

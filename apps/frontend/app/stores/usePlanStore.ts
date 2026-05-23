@@ -133,10 +133,17 @@ export const usePlanStore = defineStore("plan", () => {
 		error.value = null;
 
 		const plan = getPlanById(planId);
+		let previousIsCompleted: boolean | undefined;
+		let previousFinishDate: string | undefined;
 
 		// Optimistic Update
 		if (plan) {
+			previousIsCompleted = plan.is_completed;
+			previousFinishDate = plan.finish_date;
 			plan.is_completed = !plan.is_completed;
+			plan.finish_date = plan.is_completed
+				? new Date().toISOString()
+				: undefined;
 		}
 
 		try {
@@ -145,8 +152,9 @@ export const usePlanStore = defineStore("plan", () => {
 			});
 		} catch (e: any) {
 			// Rollback on failure
-			if (plan) {
-				plan.is_completed = !plan.is_completed;
+			if (plan && previousIsCompleted !== undefined) {
+				plan.is_completed = previousIsCompleted;
+				plan.finish_date = previousFinishDate;
 			}
 			error.value = e.message || "Failed to toggle plan completion";
 			console.error("togglePlanCompletion error:", e);
