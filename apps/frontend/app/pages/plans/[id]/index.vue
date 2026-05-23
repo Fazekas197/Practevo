@@ -117,7 +117,7 @@
 						? 'Mark as in progress'
 						: 'Mark as completed'
 				"
-				class="lg:w-fit px-4"
+				class="w-fit px-4"
 				:loading="isToggling"
 				:disabled="isToggling"
 				@click="handleToggleCompletion"
