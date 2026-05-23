@@ -72,6 +72,7 @@
 			<div class="space-y-1 lg:space-y-3">
 				<h1>{{ plan?.instrument?.name }} Plan</h1>
 				<div class="flex items-center gap-2 lg:gap-3 flex-wrap">
+					<Label v-if="plan.is_completed" type="Completed" />
 					<Label
 						v-for="label in plan?.study_areas"
 						:key="label.name"
@@ -88,6 +89,16 @@
 			<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
 				<!-- Journals Column -->
 				<div class="space-y-2 lg:space-y-6">
+					<UButton
+						icon="i-lucide:check"
+						:label="
+							plan?.is_completed
+								? 'Mark as in progress'
+								: 'Mark as completed'
+						"
+						class="lg:w-fit px-4"
+						@click="plansStore.togglePlanCompletion(planId)"
+					/>
 					<div class="flex items-center justify-between gap-5">
 						<h2>Your Journals</h2>
 						<UPopover :ui="{ content: 'ring-0' }">

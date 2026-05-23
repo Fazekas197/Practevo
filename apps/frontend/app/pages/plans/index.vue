@@ -95,7 +95,9 @@
 								.length
 						"
 						:goalsTotal="plan.objectives?.length"
-						:journalsCount="0"
+						:journalsCount="
+							journalStore.getJournalsByPlanId(plan.id).length
+						"
 						:is-completed="plan.is_completed"
 						:completation-date="plan.finish_date"
 						:to="getPlanRoute(plan.id)"

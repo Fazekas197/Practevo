@@ -129,6 +129,30 @@ export const usePlanStore = defineStore("plan", () => {
 		}
 	};
 
+	const togglePlanCompletion = async (planId: number) => {
+		error.value = null;
+
+		const plan = getPlanById(planId);
+
+		// Optimistic Update
+		if (plan) {
+			plan.is_completed = !plan.is_completed;
+		}
+
+		try {
+			await apiFetch(`/plan/${planId}/complete`, {
+				method: "PUT",
+			});
+		} catch (e: any) {
+			// Rollback on failure
+			if (plan) {
+				plan.is_completed = !plan.is_completed;
+			}
+			error.value = e.message || "Failed to toggle plan completion";
+			console.error("togglePlanCompletion error:", e);
+		}
+	};
+
 	const toggleObjectiveCompletion = async (
 		planId: number,
 		objectiveId: number,
@@ -178,6 +202,7 @@ export const usePlanStore = defineStore("plan", () => {
 		getPlanById,
 		addObjective,
 		removeObjective,
+		togglePlanCompletion,
 		toggleObjectiveCompletion,
 	};
 });
