@@ -97,16 +97,21 @@
 	});
 
 	const displayEntries = computed(() =>
-		reversedExercises.value.map((entry) => ({
-			title: entry.name ?? "Untitled",
-			description: entry.description ?? "No description",
-			type: "Exercise",
-			to: entry.exercise_id ? getExerciseRoute(entry.exercise_id) : null,
-			duration: entry.study_time,
-			bpm: entry.bpm,
-			notes: entry.notes,
-			id: entry.id,
-		})),
+		reversedExercises.value.map((entry) => {
+			const exercise = exerciseStore.exercises.find(
+				(e) => e.id === entry.exercise_id,
+			);
+			return {
+				title: entry.name ?? "Untitled",
+				description: entry.description ?? "No description",
+				type: exercise?.study_area?.name ?? "Exercise",
+				to: entry.exercise_id ? getExerciseRoute(entry.exercise_id) : null,
+				duration: entry.study_time,
+				bpm: entry.bpm,
+				notes: entry.notes,
+				id: entry.id,
+			};
+		}),
 	);
 
 	// Fetch data without blocking navigation
