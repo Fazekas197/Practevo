@@ -23,7 +23,7 @@ public class PlanCompletedHandler(AnalyticsDbContext db) : INotificationHandler<
             if (je.ExerciseId.HasValue && studyAreaLookup.TryGetValue(je.ExerciseId.Value, out var name))
                 areaName = name;
             else
-                areaName = "Uncategorized";
+                areaName = "Custom";
 
             if (timeByStudyArea.ContainsKey(areaName))
                 timeByStudyArea[areaName] += je.StudyTime;
