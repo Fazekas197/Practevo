@@ -131,7 +131,13 @@
 				<h2>Practice Analytics</h2>
 				<PlanAnalyticsSection
 					:analytics="analyticsStore.analytics"
-					:loading="analyticsStore.loading || isToggling"
+					:loading="
+						analyticsStore.loading ||
+						isToggling ||
+						(plan.is_completed &&
+							!analyticsStore.analytics &&
+							!analyticsStore.error)
+					"
 				/>
 			</div>
 
