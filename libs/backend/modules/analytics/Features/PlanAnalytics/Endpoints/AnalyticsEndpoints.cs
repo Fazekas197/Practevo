@@ -1,5 +1,7 @@
+using System.Security.Claims;
 using Backend.Modules.Analytics.Features.PlanAnalytics.DTOs;
 using Backend.Modules.Analytics.Infrastructure.Data;
+using Backend.Shared.Extensions;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
@@ -11,11 +13,14 @@ public static class AnalyticsEndpoints
 {
     public static void MapAnalyticsEndpoints(this IEndpointRouteBuilder builder)
     {
-        var group = builder.MapGroup("/analytics");
+        var group = builder.MapGroup("/analytics").RequireAuthorization();
 
         // GET PLAN ANALYTICS
-        group.MapGet("/plans/{planId}", async (long planId, AnalyticsDbContext db) =>
+        group.MapGet("/plans/{planId}", async (long planId, AnalyticsDbContext db, ClaimsPrincipal user) =>
         {
+            var userId = user.GetUserId();
+            if (userId == Guid.Empty) return Results.Unauthorized();
+
             var analytics = await db.PlanAnalytics
                 .FirstOrDefaultAsync(pa => pa.PlanId == planId);
 
