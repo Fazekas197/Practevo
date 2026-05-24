@@ -212,6 +212,7 @@
 										goal.id,
 									)
 								"
+								:disabled="plan.is_completed"
 								:label="goal.objective"
 							/>
 							<UButton
