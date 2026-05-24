@@ -17,7 +17,7 @@ export const useJournalStore = defineStore("journal", () => {
 		error.value = null;
 		try {
 			const data = await apiFetch<Journal[]>("/journal");
-			journals.value = data;
+			journals.value = data.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
 		} catch (e: any) {
 			error.value = e.message || "Failed to fetch journals";
 			console.error("fetchJournals error:", e);
@@ -35,7 +35,7 @@ export const useJournalStore = defineStore("journal", () => {
 				body: payload,
 			});
 
-			journals.value.push(savedJournal);
+			journals.value.unshift(savedJournal);
 			return savedJournal;
 		} catch (e: any) {
 			error.value = e.message || "Failed to create journal";
