@@ -1,5 +1,6 @@
 <script setup lang="ts">
 	import { CalendarDate } from "@internationalized/date";
+	import type { DateValue } from "@internationalized/date";
 	import type { Instrument, StudyArea } from "~/types/common";
 	import type { Plan } from "~/types/plans";
 
@@ -66,6 +67,16 @@
 		},
 	);
 
+	// Synchronize endDate when startDate changes
+	watch(
+		() => state.startDate,
+		(newStartDate) => {
+			if (newStartDate) {
+				state.endDate = newStartDate;
+			}
+		},
+	);
+
 	const toast = useToast();
 	const router = useRouter();
 
@@ -122,6 +133,11 @@
 			return;
 		}
 		emit("submit", state);
+	};
+
+	const isEndDateUnavailable = (date: DateValue) => {
+		if (!state.startDate) return false;
+		return date.compare(state.startDate) < 0;
 	};
 </script>
 
@@ -185,7 +201,11 @@
 			</UFormField>
 
 			<UFormField name="endDate" class="flex-1" label="End Date">
-				<UInputDate v-model="state.endDate" class="w-full">
+				<UInputDate
+					v-model="state.endDate"
+					:is-date-unavailable="isEndDateUnavailable"
+					class="w-full"
+				>
 					<template #trailing>
 						<UPopover>
 							<UButton
@@ -200,6 +220,7 @@
 							<template #content>
 								<UCalendar
 									v-model="state.endDate"
+									:is-date-unavailable="isEndDateUnavailable"
 									class="p-2"
 								/>
 							</template>
