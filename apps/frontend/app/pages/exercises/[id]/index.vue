@@ -101,14 +101,14 @@
 
 				<ul class="space-y-3">
 					<li
-						class="flex items-center gap-2"
+						class="flex items-start gap-2"
 						v-for="(tip, index) in exercise.exercise_tips"
 						:key="index"
 					>
 						<div class="flex justify-center w-6 lg:w-7 shrink-0">
 							<UIcon
 								name="i-lucide:circle-check"
-								class="size-4 lg:size-5 text-secondary"
+								class="size-4 lg:size-5 text-secondary mt-0.5"
 							/>
 						</div>
 						<p>
