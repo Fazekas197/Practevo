@@ -71,6 +71,15 @@
 			});
 			return;
 		}
+		if (!state.bpm || state.bpm <= 0) {
+			toast.add({
+				title: "Invalid BPM",
+				description: "BPM must be greater than 0.",
+				color: "error",
+				icon: "i-lucide-alert-circle",
+			});
+			return;
+		}
 
 		journalStore.addJournalExercise(journalId, {
 			...(isCustomEntry.value
@@ -105,7 +114,9 @@
 				title: entry.name ?? "Untitled",
 				description: entry.description ?? "No description",
 				type: exercise?.study_area?.name ?? "Exercise",
-				to: entry.exercise_id ? getExerciseRoute(entry.exercise_id) : null,
+				to: entry.exercise_id
+					? getExerciseRoute(entry.exercise_id)
+					: null,
 				duration: entry.study_time,
 				bpm: entry.bpm,
 				notes: entry.notes,
@@ -249,6 +260,7 @@
 										label="BPM"
 									>
 										<UInputNumber
+											:min="1"
 											v-model="state.bpm"
 											class="w-full"
 										/>
