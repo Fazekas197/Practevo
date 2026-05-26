@@ -71,7 +71,7 @@
 	watch(
 		() => state.startDate,
 		(newStartDate) => {
-			if (newStartDate) {
+			if (newStartDate && state.endDate.compare(newStartDate) < 0) {
 				state.endDate = newStartDate;
 			}
 		},
