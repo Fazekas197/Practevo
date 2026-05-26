@@ -48,6 +48,28 @@
 				}
 			},
 		},
+		// {
+		// 	label: "Facebook",
+		// 	icon: "i-simple-icons-facebook",
+		// 	variant: "soft",
+		// 	onClick: async () => {
+		// 		const { error } = await supabase.auth.signInWithOAuth({
+		// 			provider: "facebook",
+		// 			options: {
+		// 				// Redirect the user to /confirm to process the auth token before redirecting to the app
+		// 				redirectTo: `${window.location.origin}/auth/confirm`,
+		// 			},
+		// 		});
+
+		// 		// Supabase redirects the page on success, so we only need to handle errors
+		// 		if (error) {
+		// 			toast.add({
+		// 				title: "Authentication Failed",
+		// 				description: error.message,
+		// 			});
+		// 		}
+		// 	},
+		// },
 	];
 
 	// Login fields
