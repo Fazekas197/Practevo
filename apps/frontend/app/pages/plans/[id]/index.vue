@@ -181,7 +181,7 @@
 							"
 							message="No sessions yet."
 							link-text="Use the New Entry button above to log your first session."
-							class="w-full"
+							class="w-full cursor-default!"
 						/>
 						<SessionCard
 							v-for="journal in journalStore.getJournalsByPlanId(
