@@ -63,7 +63,10 @@
 			</div>
 
 			<!-- Recent Sessions -->
-			<div class="flex-1 w-full xl:w-fit shrink-0 space-y-3 lg:space-y-5">
+			<div
+				v-if="journalStore.journals.length > 0"
+				class="flex-1 w-full xl:w-fit shrink-0 space-y-3 lg:space-y-5"
+			>
 				<h2>Recent Sessions</h2>
 
 				<div class="flex flex-col gap-4">
