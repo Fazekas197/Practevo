@@ -52,6 +52,10 @@
 				<div
 					class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 lg:gap-6"
 				>
+					<PlanCardPlaceholder
+						v-if="activePlans.length === 0"
+						class="snap-start shrink-0"
+					/>
 					<PlanCard
 						v-for="plan in activePlans"
 						:key="plan.id"
@@ -83,6 +87,13 @@
 				<div
 					class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 lg:gap-6"
 				>
+					<PlanCardPlaceholder
+						v-if="completedPlans.length === 0"
+						message="No completed plans yet."
+						link-text="Complete your first plan"
+						:to="activePlans.length > 0 ? getPlanRoute(activePlans[0]!.id) : '/plans/add'"
+						class="snap-start shrink-0"
+					/>
 					<PlanCard
 						v-for="plan in completedPlans"
 						:key="plan.id"

@@ -38,27 +38,36 @@
 						<USkeleton class="h-4 w-full" />
 						<USkeleton class="h-4 w-full mt-auto" />
 					</div>
-					<PlanCard
-						v-else
-						v-for="plan in planStore.plans
-							.slice(0, 2)
-							.filter((plan) => !plan.is_completed)"
-						:key="plan.id"
-						class="snap-start shrink-0"
-						:title="plan.instrument.name"
-						:dateRange="`${formatDate(plan.start_date)} - ${formatDate(plan.end_date)}`"
-						:goalsCompleted="
-							plan.objectives?.filter((o) => o.is_completed)
-								.length
-						"
-						:goalsTotal="plan.objectives?.length"
-						:journalsCount="
-							journalStore.getJournalsByPlanId(plan.id).length
-						"
-						:is-completed="plan.is_completed"
-						:completation-date="plan.finish_date"
-						:to="getPlanRoute(plan.id)"
-					/>
+					<template v-else>
+						<PlanCardPlaceholder
+							v-if="
+								planStore.plans.filter(
+									(plan) => !plan.is_completed,
+								).length === 0
+							"
+							class="snap-start shrink-0"
+						/>
+						<PlanCard
+							v-for="plan in planStore.plans
+								.filter((plan) => !plan.is_completed)
+								.slice(0, 2)"
+							:key="plan.id"
+							class="snap-start shrink-0"
+							:title="plan.instrument.name"
+							:dateRange="`${formatDate(plan.start_date)} - ${formatDate(plan.end_date)}`"
+							:goalsCompleted="
+								plan.objectives?.filter((o) => o.is_completed)
+									.length
+							"
+							:goalsTotal="plan.objectives?.length"
+							:journalsCount="
+								journalStore.getJournalsByPlanId(plan.id).length
+							"
+							:is-completed="plan.is_completed"
+							:completation-date="plan.finish_date"
+							:to="getPlanRoute(plan.id)"
+						/>
+					</template>
 				</div>
 			</div>
 
