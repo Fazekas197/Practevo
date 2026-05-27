@@ -174,6 +174,15 @@
 					</div>
 
 					<div class="flex flex-col gap-4">
+						<EmptyPlaceholder
+							v-if="
+								journalStore.getJournalsByPlanId(planId)
+									.length === 0
+							"
+							message="No sessions yet."
+							link-text="Use the New Entry button above to log your first session."
+							class="w-full"
+						/>
 						<SessionCard
 							v-for="journal in journalStore.getJournalsByPlanId(
 								planId,

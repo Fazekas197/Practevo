@@ -39,14 +39,17 @@
 						<USkeleton class="h-4 w-full mt-auto" />
 					</div>
 					<template v-else>
-						<PlanCardPlaceholder
-							v-if="
-								planStore.plans.filter(
-									(plan) => !plan.is_completed,
-								).length === 0
-							"
-							class="snap-start shrink-0"
-						/>
+						<EmptyPlaceholder
+						v-if="
+							planStore.plans.filter(
+								(plan) => !plan.is_completed,
+							).length === 0
+						"
+						message="There are no plans."
+						link-text="Click here to create one"
+						to="/plans/add"
+						class="snap-start shrink-0"
+					/>
 						<PlanCard
 							v-for="plan in planStore.plans
 								.filter((plan) => !plan.is_completed)

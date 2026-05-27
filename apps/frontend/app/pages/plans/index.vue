@@ -52,8 +52,11 @@
 				<div
 					class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 lg:gap-6"
 				>
-					<PlanCardPlaceholder
+					<EmptyPlaceholder
 						v-if="activePlans.length === 0"
+						message="There are no plans."
+						link-text="Click here to create one"
+						to="/plans/add"
 						class="snap-start shrink-0"
 					/>
 					<PlanCard
@@ -87,10 +90,10 @@
 				<div
 					class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 lg:gap-6"
 				>
-					<PlanCardPlaceholder
+					<EmptyPlaceholder
 						v-if="completedPlans.length === 0"
 						message="No completed plans yet."
-						link-text="Complete plans will appear here."
+						link-text="Completed plans will appear here."
 						:to="
 							activePlans.length > 0
 								? getPlanRoute(activePlans[0]!.id)
