@@ -1,3 +1,4 @@
+using System.Threading.RateLimiting;
 using Backend.Modules.Core;
 using Backend.Modules.Identity;
 using Backend.Modules.AiAssistant;
@@ -21,6 +22,24 @@ builder.Services.AddCors(options =>
     });
 });
 
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(context =>
+    {
+        var userId = context.User.FindFirst("sub")?.Value
+                  ?? context.Connection.RemoteIpAddress?.ToString()
+                  ?? "anonymous";
+
+        return RateLimitPartition.GetFixedWindowLimiter(userId, _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 100,
+            Window = TimeSpan.FromMinutes(1),
+            QueueLimit = 0
+        });
+    });
+});
+
 builder.Services.AddCoreModule(builder.Configuration);
 builder.Services.AddIdentityModule(builder.Configuration);
 builder.Services.AddAiAssistantModule(builder.Configuration);
@@ -35,6 +54,8 @@ builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblies(
 var app = builder.Build();
 
 app.UseCors();
+
+app.UseRateLimiter();
 
 app.UseAuthentication();
 
