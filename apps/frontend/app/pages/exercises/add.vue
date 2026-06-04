@@ -26,6 +26,17 @@
 		await exerciseStore.addExercise(payload);
 		router.push("/exercises");
 	};
+
+	useSeoMeta({
+		title: 'Add Exercise | Practevo',
+		description: 'Create a new practice exercise with step-by-step instructions and tips.',
+		robots: 'noindex, nofollow',
+		ogTitle: 'Add Exercise | Practevo',
+		ogDescription: 'Create a new practice exercise with step-by-step instructions and tips.',
+		ogType: 'website',
+		ogSiteName: 'Practevo',
+		twitterCard: 'summary',
+	});
 </script>
 
 <template>

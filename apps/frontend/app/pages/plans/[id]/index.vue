@@ -75,6 +75,17 @@
 			});
 		}
 	});
+
+	useSeoMeta({
+		title: () => plan.value?.instrument?.name ? `${plan.value.instrument.name} Plan | Practevo` : 'Plan | Practevo',
+		description: () => plan.value?.instrument?.name ? `View journals, goals, and analytics for your ${plan.value.instrument.name} study plan.` : 'View your study plan details, journals, and practice goals.',
+		robots: 'noindex, nofollow',
+		ogTitle: () => plan.value?.instrument?.name ? `${plan.value.instrument.name} Plan | Practevo` : 'Plan | Practevo',
+		ogDescription: () => plan.value?.instrument?.name ? `View journals, goals, and analytics for your ${plan.value.instrument.name} study plan.` : 'View your study plan details, journals, and practice goals.',
+		ogType: 'website',
+		ogSiteName: 'Practevo',
+		twitterCard: 'summary',
+	});
 </script>
 
 <template>

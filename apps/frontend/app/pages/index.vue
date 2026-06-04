@@ -7,6 +7,17 @@
 
 	callOnce(() => planStore.fetchPlans());
 	callOnce(() => journalStore.fetchJournals());
+
+	useSeoMeta({
+		title: 'Dashboard | Practevo',
+		description: 'View your active study plans, recent practice sessions, and track your musical progress.',
+		robots: 'noindex, nofollow',
+		ogTitle: 'Dashboard | Practevo',
+		ogDescription: 'View your active study plans, recent practice sessions, and track your musical progress.',
+		ogType: 'website',
+		ogSiteName: 'Practevo',
+		twitterCard: 'summary',
+	});
 </script>
 
 <template>

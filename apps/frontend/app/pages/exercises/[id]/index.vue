@@ -22,6 +22,17 @@
 			});
 		}
 	});
+
+	useSeoMeta({
+		title: () => exercise.value?.name ? `${exercise.value.name} | Practevo` : 'Exercise | Practevo',
+		description: () => exercise.value?.name ? `View steps, tips, and details for the ${exercise.value.name} exercise.` : 'View exercise instructions and practice tips.',
+		robots: 'noindex, nofollow',
+		ogTitle: () => exercise.value?.name ? `${exercise.value.name} | Practevo` : 'Exercise | Practevo',
+		ogDescription: () => exercise.value?.name ? `View steps, tips, and details for the ${exercise.value.name} exercise.` : 'View exercise instructions and practice tips.',
+		ogType: 'website',
+		ogSiteName: 'Practevo',
+		twitterCard: 'summary',
+	});
 </script>
 
 <template>

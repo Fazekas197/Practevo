@@ -129,6 +129,17 @@
 	callOnce(() => journalStore.fetchJournals());
 	callOnce(() => planStore.fetchPlans());
 	callOnce(() => exerciseStore.fetchExercises());
+
+	useSeoMeta({
+		title: () => journal.value ? `${journal.value.journal_type} Session – ${formatDate(journal.value.created_at)} | Practevo` : 'Session | Practevo',
+		description: () => journal.value ? `Review exercises and notes from your ${journal.value.journal_type} practice session.` : 'View your practice session details and logged exercises.',
+		robots: 'noindex, nofollow',
+		ogTitle: () => journal.value ? `${journal.value.journal_type} Session – ${formatDate(journal.value.created_at)} | Practevo` : 'Session | Practevo',
+		ogDescription: () => journal.value ? `Review exercises and notes from your ${journal.value.journal_type} practice session.` : 'View your practice session details and logged exercises.',
+		ogType: 'website',
+		ogSiteName: 'Practevo',
+		twitterCard: 'summary',
+	});
 </script>
 
 <template>

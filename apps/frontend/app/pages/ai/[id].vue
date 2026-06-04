@@ -30,6 +30,17 @@
 		},
 		{ immediate: true },
 	);
+
+	useSeoMeta({
+		title: 'AI Chat | Practevo',
+		description: 'Continue your conversation with the Practevo AI music coach.',
+		robots: 'noindex, nofollow',
+		ogTitle: 'AI Chat | Practevo',
+		ogDescription: 'Continue your conversation with the Practevo AI music coach.',
+		ogType: 'website',
+		ogSiteName: 'Practevo',
+		twitterCard: 'summary',
+	});
 </script>
 
 <template>

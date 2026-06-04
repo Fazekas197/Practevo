@@ -30,6 +30,17 @@
 		await exerciseStore.updateExercise(exerciseId, payload);
 		router.push(`/exercises/${exerciseId}`);
 	};
+
+	useSeoMeta({
+		title: exercise?.name ? `Edit ${exercise.name} | Practevo` : 'Edit Exercise | Practevo',
+		description: exercise?.name ? `Modify the steps, tips, and details of the ${exercise.name} exercise.` : 'Edit your practice exercise instructions and tips.',
+		robots: 'noindex, nofollow',
+		ogTitle: exercise?.name ? `Edit ${exercise.name} | Practevo` : 'Edit Exercise | Practevo',
+		ogDescription: exercise?.name ? `Modify the steps, tips, and details of the ${exercise.name} exercise.` : 'Edit your practice exercise instructions and tips.',
+		ogType: 'website',
+		ogSiteName: 'Practevo',
+		twitterCard: 'summary',
+	});
 </script>
 
 <template>

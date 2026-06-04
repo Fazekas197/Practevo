@@ -2,6 +2,17 @@
 	definePageMeta({
 		layout: "ai",
 	});
+
+	useSeoMeta({
+		title: 'AI Assistant | Practevo',
+		description: 'Get personalized music coaching, theory explanations, and practice exercises from your AI assistant.',
+		robots: 'noindex, nofollow',
+		ogTitle: 'AI Assistant | Practevo',
+		ogDescription: 'Get personalized music coaching, theory explanations, and practice exercises from your AI assistant.',
+		ogType: 'website',
+		ogSiteName: 'Practevo',
+		twitterCard: 'summary',
+	});
 </script>
 
 <template>

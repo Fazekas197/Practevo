@@ -17,6 +17,17 @@
 		},
 		{ immediate: true },
 	);
+
+	useSeoMeta({
+		title: 'Confirming Your Account | Practevo',
+		description: 'Please wait while we verify your email and complete your sign-in.',
+		robots: 'noindex, nofollow',
+		ogTitle: 'Confirming Your Account | Practevo',
+		ogDescription: 'Please wait while we verify your email and complete your sign-in.',
+		ogType: 'website',
+		ogSiteName: 'Practevo',
+		twitterCard: 'summary',
+	});
 </script>
 
 <template>

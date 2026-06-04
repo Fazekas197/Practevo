@@ -23,6 +23,17 @@
 		await planStore.updatePlan(planId, payload);
 		router.push(`/plans/${planId}`);
 	};
+
+	useSeoMeta({
+		title: () => plan?.instrument?.name ? `Edit ${plan.instrument.name} Plan | Practevo` : 'Edit Plan | Practevo',
+		description: () => plan?.instrument?.name ? `Modify the schedule, goals, and details of your ${plan.instrument.name} study plan.` : 'Edit your study plan details and practice goals.',
+		robots: 'noindex, nofollow',
+		ogTitle: () => plan?.instrument?.name ? `Edit ${plan.instrument.name} Plan | Practevo` : 'Edit Plan | Practevo',
+		ogDescription: () => plan?.instrument?.name ? `Modify the schedule, goals, and details of your ${plan.instrument.name} study plan.` : 'Edit your study plan details and practice goals.',
+		ogType: 'website',
+		ogSiteName: 'Practevo',
+		twitterCard: 'summary',
+	});
 </script>
 
 <template>

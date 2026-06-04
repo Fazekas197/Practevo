@@ -19,6 +19,17 @@
 		await planStore.addPlan(payload);
 		router.push("/plans");
 	};
+
+	useSeoMeta({
+		title: 'Create Study Plan | Practevo',
+		description: 'Set up a new music study plan with goals, instruments, and a practice schedule.',
+		robots: 'noindex, nofollow',
+		ogTitle: 'Create Study Plan | Practevo',
+		ogDescription: 'Set up a new music study plan with goals, instruments, and a practice schedule.',
+		ogType: 'website',
+		ogSiteName: 'Practevo',
+		twitterCard: 'summary',
+	});
 </script>
 
 <template>

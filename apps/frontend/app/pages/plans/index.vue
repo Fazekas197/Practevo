@@ -10,6 +10,17 @@
 	);
 	callOnce(() => planStore.fetchPlans());
 	callOnce(() => journalStore.fetchJournals());
+
+	useSeoMeta({
+		title: 'Study Plans | Practevo',
+		description: 'Browse and manage all your active and completed music study plans in one place.',
+		robots: 'noindex, nofollow',
+		ogTitle: 'Study Plans | Practevo',
+		ogDescription: 'Browse and manage all your active and completed music study plans in one place.',
+		ogType: 'website',
+		ogSiteName: 'Practevo',
+		twitterCard: 'summary',
+	});
 </script>
 
 <template>

@@ -57,6 +57,17 @@
 			});
 		}
 	}
+
+	useSeoMeta({
+		title: 'Complete Your Profile | Practevo',
+		description: 'Tell us about your musical background to personalize your Practevo experience.',
+		robots: 'noindex, nofollow',
+		ogTitle: 'Complete Your Profile | Practevo',
+		ogDescription: 'Tell us about your musical background to personalize your Practevo experience.',
+		ogType: 'website',
+		ogSiteName: 'Practevo',
+		twitterCard: 'summary',
+	});
 </script>
 
 <template>

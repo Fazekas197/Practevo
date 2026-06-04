@@ -212,6 +212,17 @@
 		isRegister.value = !isRegister.value;
 	}
 
+	useSeoMeta({
+		title: 'Log In or Sign Up | Practevo',
+		description: 'Sign in to your Practevo account or create a new one to start tracking your music practice.',
+		robots: 'noindex, nofollow',
+		ogTitle: 'Log In or Sign Up | Practevo',
+		ogDescription: 'Sign in to your Practevo account or create a new one to start tracking your music practice.',
+		ogType: 'website',
+		ogSiteName: 'Practevo',
+		twitterCard: 'summary',
+	});
+
 	const isResettingPassword = ref(false);
 
 	async function forgotPassword() {

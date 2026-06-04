@@ -1,6 +1,17 @@
 <script setup lang="ts">
 	const exerciseStore = useExerciseStore();
 	callOnce(() => exerciseStore.fetchExercises());
+
+	useSeoMeta({
+		title: 'Exercises | Practevo',
+		description: 'Browse your personal exercise database and find routines to add to your practice sessions.',
+		robots: 'noindex, nofollow',
+		ogTitle: 'Exercises | Practevo',
+		ogDescription: 'Browse your personal exercise database and find routines to add to your practice sessions.',
+		ogType: 'website',
+		ogSiteName: 'Practevo',
+		twitterCard: 'summary',
+	});
 </script>
 
 <template>
