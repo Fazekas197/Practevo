@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="stem" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#c0c1ff" />
+      <stop offset="100%" stop-color="#7c3aed" />
+    </linearGradient>
+    <linearGradient id="bowl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed" />
+      <stop offset="100%" stop-color="#c0c1ff" />
+    </linearGradient>
+  </defs>
+
+  <g id="icon-bg">
+    <rect width="512" height="512" rx="96" ry="96" fill="#1c1b1b" />
+  </g>
+
+  <g id="icon-mark">
+    <!-- Back layer: Bowl D-shape with counter -->
+    <path fill-rule="evenodd" fill="url(#bowl)" d="
+      M198 118
+      L271 118
+      A90 90 0 0 1 271 298
+      L198 298
+      L198 238
+      L259 238
+      A30 30 0 0 0 259 178
+      L198 178
+      Z
+    " />
+
+    <!-- Front layer: Stem bar with gradient -->
+    <rect x="151" y="118" width="60" height="276" rx="14" fill="url(#stem)" />
+  </g>
+</svg>
