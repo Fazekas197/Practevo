@@ -30,7 +30,9 @@
 
 		const names = entries.map(([name]) => name);
 		const values = entries.map(([, val]) => val);
-		const colors = names.map((name) => useHashColor(name).text);
+		const colors = names.map(
+			(name) => JOURNAL_TYPE_COLORS[name] || useHashColor(name).text,
+		);
 
 		return {
 			tooltip: {

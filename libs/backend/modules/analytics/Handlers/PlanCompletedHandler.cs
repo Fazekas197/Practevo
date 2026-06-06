@@ -15,6 +15,10 @@ public class PlanCompletedHandler(AnalyticsDbContext db) : INotificationHandler<
         var studyAreaLookup = notification.ExerciseStudyAreas
             .ToDictionary(e => e.ExerciseId, e => e.StudyAreaName);
 
+        // Build journal ID → journal type lookup for fallback
+        var journalTypeLookup = notification.Journals
+            .ToDictionary(j => j.Id, j => j.Type);
+
         // Time by Study Area: group journal exercises by study area and sum study time
         var timeByStudyArea = new Dictionary<string, decimal>();
         foreach (var je in notification.JournalExercises)
@@ -23,7 +27,7 @@ public class PlanCompletedHandler(AnalyticsDbContext db) : INotificationHandler<
             if (je.ExerciseId.HasValue && studyAreaLookup.TryGetValue(je.ExerciseId.Value, out var name))
                 areaName = name;
             else
-                areaName = "Custom";
+                areaName = journalTypeLookup.TryGetValue(je.JournalId, out var journalType) ? journalType : "Other";
 
             if (timeByStudyArea.ContainsKey(areaName))
                 timeByStudyArea[areaName] += je.StudyTime;
