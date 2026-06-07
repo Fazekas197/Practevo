@@ -13,6 +13,10 @@
 
 	const types = ref(["Core Concepts", "Application", "Creativity"]);
 
+	const visibleJournalCount = ref(4);
+	const allJournals = computed(() => journalStore.getJournalsByPlanId(planId));
+	const visibleJournals = computed(() => allJournals.value.slice(0, visibleJournalCount.value));
+
 	const newGoal = ref("");
 
 	const addGoal = async () => {
@@ -186,18 +190,13 @@
 
 					<div class="flex flex-col gap-4">
 						<EmptyPlaceholder
-							v-if="
-								journalStore.getJournalsByPlanId(planId)
-									.length === 0
-							"
+							v-if="allJournals.length === 0"
 							message="No sessions yet."
 							link-text="Use the New Entry button above to log your first session."
 							class="w-full cursor-default!"
 						/>
 						<SessionCard
-							v-for="journal in journalStore.getJournalsByPlanId(
-								planId,
-							)"
+							v-for="journal in visibleJournals"
 							:key="journal.id"
 							:created_at="journal.created_at"
 							:title="journal.journal_type"
@@ -210,6 +209,15 @@
 								)
 							"
 							class="w-full max-w-none lg:max-w-none"
+						/>
+						<UButton
+							v-if="visibleJournalCount < allJournals.length"
+							label="Show more"
+							variant="ghost"
+							color="neutral"
+							icon="i-lucide-chevron-down"
+							class="w-full"
+							@click="visibleJournalCount += 4"
 						/>
 					</div>
 				</div>
