@@ -14,8 +14,12 @@
 	const types = ref(["Core Concepts", "Application", "Creativity"]);
 
 	const visibleJournalCount = ref(4);
-	const allJournals = computed(() => journalStore.getJournalsByPlanId(planId));
-	const visibleJournals = computed(() => allJournals.value.slice(0, visibleJournalCount.value));
+	const allJournals = computed(() =>
+		journalStore.getJournalsByPlanId(planId),
+	);
+	const visibleJournals = computed(() =>
+		allJournals.value.slice(0, visibleJournalCount.value),
+	);
 
 	const newGoal = ref("");
 
@@ -54,12 +58,35 @@
 
 	const isToggling = ref(false);
 
+	const fireConfetti = async () => {
+		const confetti = (await import("canvas-confetti")).default;
+		// Left side burst aimed right
+		confetti({
+			angle: 60,
+			spread: 55,
+			particleCount: 80,
+			origin: { x: 0, y: 0.65 },
+		});
+		// Right side burst aimed left
+		confetti({
+			angle: 120,
+			spread: 55,
+			particleCount: 80,
+			origin: { x: 1, y: 0.65 },
+		});
+	};
+
 	const handleToggleCompletion = async () => {
 		isToggling.value = true;
+		const wasCompleted = plan.value?.is_completed;
 		await plansStore.togglePlanCompletion(planId);
 
 		// After the API call completes, fetch or clear analytics
 		if (plan.value?.is_completed) {
+			// Fire confetti only when transitioning to completed
+			if (!wasCompleted) {
+				fireConfetti();
+			}
 			await analyticsStore.fetchPlanAnalytics(planId);
 		} else {
 			analyticsStore.clearAnalytics();
@@ -81,14 +108,26 @@
 	});
 
 	useSeoMeta({
-		title: () => plan.value?.instrument?.name ? `${plan.value.instrument.name} Plan | Practevo` : 'Plan | Practevo',
-		description: () => plan.value?.instrument?.name ? `View journals, goals, and analytics for your ${plan.value.instrument.name} study plan.` : 'View your study plan details, journals, and practice goals.',
-		robots: 'noindex, nofollow',
-		ogTitle: () => plan.value?.instrument?.name ? `${plan.value.instrument.name} Plan | Practevo` : 'Plan | Practevo',
-		ogDescription: () => plan.value?.instrument?.name ? `View journals, goals, and analytics for your ${plan.value.instrument.name} study plan.` : 'View your study plan details, journals, and practice goals.',
-		ogType: 'website',
-		ogSiteName: 'Practevo',
-		twitterCard: 'summary',
+		title: () =>
+			plan.value?.instrument?.name
+				? `${plan.value.instrument.name} Plan | Practevo`
+				: "Plan | Practevo",
+		description: () =>
+			plan.value?.instrument?.name
+				? `View journals, goals, and analytics for your ${plan.value.instrument.name} study plan.`
+				: "View your study plan details, journals, and practice goals.",
+		robots: "noindex, nofollow",
+		ogTitle: () =>
+			plan.value?.instrument?.name
+				? `${plan.value.instrument.name} Plan | Practevo`
+				: "Plan | Practevo",
+		ogDescription: () =>
+			plan.value?.instrument?.name
+				? `View journals, goals, and analytics for your ${plan.value.instrument.name} study plan.`
+				: "View your study plan details, journals, and practice goals.",
+		ogType: "website",
+		ogSiteName: "Practevo",
+		twitterCard: "summary",
 	});
 </script>
 
