@@ -55,6 +55,13 @@
 				<template #content>
 					<div class="p-1 w-full min-w-48">
 						<UButton
+							variant="ghost"
+							icon="i-lucide-info"
+							label="More info"
+							class="w-full justify-start text-white"
+							@click="navigateTo('/welcome')"
+						/>
+						<UButton
 							color="error"
 							variant="ghost"
 							icon="i-lucide-log-out"
