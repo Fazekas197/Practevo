@@ -15,8 +15,8 @@
 		lastName: "",
 		practiceHours: 1,
 		instruments: [],
-		newsletter: false,
-		terms: false,
+		newsletter: true,
+		terms: true,
 	});
 
 	const schema = z.object({
@@ -142,10 +142,19 @@
 					</UFormField>
 
 					<UFormField name="terms">
-						<UCheckbox
-							v-model="state.terms"
-							label="I agree to the Terms and Conditions"
-						/>
+						<UCheckbox v-model="state.terms">
+							<template #label>
+								I agree to the
+								<NuxtLink
+									to="/policy.pdf"
+									target="_blank"
+									class="text-primary font-medium hover:underline transition-all"
+									@click.stop
+								>
+									Terms and Conditions
+								</NuxtLink>
+							</template>
+						</UCheckbox>
 					</UFormField>
 				</div>
 
