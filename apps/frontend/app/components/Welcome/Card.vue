@@ -1,15 +1,28 @@
 <script setup lang="ts">
-defineProps<{
-	currentSlide: number;
-	totalSlides: number;
-	currentSlideTitle: string;
-}>();
+	import { ref, watch } from "vue";
 
-defineEmits<{
-	(e: "prev"): void;
-	(e: "next"): void;
-	(e: "skip"): void;
-}>();
+	const props = defineProps<{
+		currentSlide: number;
+		totalSlides: number;
+		currentSlideTitle: string;
+	}>();
+
+	defineEmits<{
+		(e: "prev"): void;
+		(e: "next"): void;
+		(e: "skip"): void;
+	}>();
+
+	const scrollContainer = ref<HTMLDivElement | null>(null);
+
+	watch(
+		() => props.currentSlide,
+		() => {
+			if (scrollContainer.value) {
+				scrollContainer.value.scrollTop = 0;
+			}
+		},
+	);
 </script>
 
 <template>
@@ -27,7 +40,7 @@ defineEmits<{
 
 		<!-- Main Card -->
 		<div
-			class="w-full bg-bg-secondary border border-bg-tertiary/50 relative overflow-hidden flex flex-col rounded-2xl shadow-xl"
+			class="w-full h-[70dvh] lg:h-auto bg-bg-secondary border border-bg-tertiary/50 relative overflow-hidden flex flex-col rounded-2xl shadow-xl"
 		>
 			<!-- Progress Bar inside the card top -->
 			<div class="absolute top-0 left-0 w-full h-1 bg-bg-tertiary z-20">
@@ -39,7 +52,8 @@ defineEmits<{
 
 			<!-- Content Area with Transition -->
 			<div
-				class="flex-1 min-h-95 lg:min-h-115 flex flex-col justify-stretch"
+				ref="scrollContainer"
+				class="flex-1 min-h-0 lg:min-h-115 flex flex-col justify-stretch overflow-y-auto"
 			>
 				<Transition name="fade" mode="out-in">
 					<div
@@ -48,7 +62,7 @@ defineEmits<{
 					>
 						<!-- Left Column (Text & Header) -->
 						<div
-							class="p-6 lg:p-10 flex flex-col justify-center bg-bg-secondary space-y-4 lg:space-y-6"
+							class="p-5 lg:p-10 flex flex-col justify-center bg-bg-secondary space-y-3 lg:space-y-6"
 						>
 							<p
 								class="text-secondary text-xs font-bold uppercase tracking-widest"
@@ -57,14 +71,14 @@ defineEmits<{
 								{{ currentSlideTitle }}
 							</p>
 
-							<div class="space-y-4 lg:space-y-6">
+							<div class="space-y-3 lg:space-y-6">
 								<slot name="left" />
 							</div>
 						</div>
 
 						<!-- Right Column (Mockups) -->
 						<div
-							class="p-6 lg:p-10 flex justify-center items-center bg-bg border-t lg:border-t-0 lg:border-l border-bg-tertiary/50"
+							class="p-5 lg:p-10 flex justify-center items-center bg-bg border-t lg:border-t-0 lg:border-l border-bg-tertiary/50"
 						>
 							<slot name="right" />
 						</div>
