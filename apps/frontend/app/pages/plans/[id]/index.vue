@@ -78,15 +78,11 @@
 
 	const handleToggleCompletion = async () => {
 		isToggling.value = true;
-		const wasCompleted = plan.value?.is_completed;
+		if (!plan.value?.is_completed) fireConfetti();
 		await plansStore.togglePlanCompletion(planId);
 
 		// After the API call completes, fetch or clear analytics
 		if (plan.value?.is_completed) {
-			// Fire confetti only when transitioning to completed
-			if (!wasCompleted) {
-				fireConfetti();
-			}
 			await analyticsStore.fetchPlanAnalytics(planId);
 		} else {
 			analyticsStore.clearAnalytics();
