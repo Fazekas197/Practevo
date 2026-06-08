@@ -48,25 +48,28 @@
 				description: `Welcome, ${event.data.firstName}!`,
 			});
 			// Navigate to the dashboard. The middleware will also allow this now that onboarded is true.
-			navigateTo("/");
+			navigateTo("/welcome");
 		} else {
 			toast.add({
 				title: "Onboarding Failed",
-				description: "There was an error saving your profile. Please try again.",
+				description:
+					"There was an error saving your profile. Please try again.",
 				color: "error",
 			});
 		}
 	}
 
 	useSeoMeta({
-		title: 'Complete Your Profile | Practevo',
-		description: 'Tell us about your musical background to personalize your Practevo experience.',
-		robots: 'noindex, nofollow',
-		ogTitle: 'Complete Your Profile | Practevo',
-		ogDescription: 'Tell us about your musical background to personalize your Practevo experience.',
-		ogType: 'website',
-		ogSiteName: 'Practevo',
-		twitterCard: 'summary',
+		title: "Complete Your Profile | Practevo",
+		description:
+			"Tell us about your musical background to personalize your Practevo experience.",
+		robots: "noindex, nofollow",
+		ogTitle: "Complete Your Profile | Practevo",
+		ogDescription:
+			"Tell us about your musical background to personalize your Practevo experience.",
+		ogType: "website",
+		ogSiteName: "Practevo",
+		twitterCard: "summary",
 	});
 </script>
 
