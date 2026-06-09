@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 	import * as z from "zod";
 	import type { FormSubmitEvent, AuthFormField, ButtonProps } from "@nuxt/ui";
+	import { p } from "#build/ui/prose";
 
 	const supabase = useSupabaseClient();
 
@@ -213,14 +214,16 @@
 	}
 
 	useSeoMeta({
-		title: 'Log In or Sign Up | Practevo',
-		description: 'Sign in to your Practevo account or create a new one to start tracking your music practice.',
-		robots: 'noindex, nofollow',
-		ogTitle: 'Log In or Sign Up | Practevo',
-		ogDescription: 'Sign in to your Practevo account or create a new one to start tracking your music practice.',
-		ogType: 'website',
-		ogSiteName: 'Practevo',
-		twitterCard: 'summary',
+		title: "Log In or Sign Up | Practevo",
+		description:
+			"Sign in to your Practevo account or create a new one to start tracking your music practice.",
+		robots: "noindex, nofollow",
+		ogTitle: "Log In or Sign Up | Practevo",
+		ogDescription:
+			"Sign in to your Practevo account or create a new one to start tracking your music practice.",
+		ogType: "website",
+		ogSiteName: "Practevo",
+		twitterCard: "summary",
 	});
 
 	const isResettingPassword = ref(false);
@@ -284,7 +287,7 @@
 			<template #footer>
 				<template v-if="!isRegister">
 					<div
-						class="flex flex-col items-center justify-center gap-3 text-sm text-text-grey mt-2"
+						class="flex flex-col items-center justify-center text-sm text-text-grey mt-2"
 					>
 						<p>
 							Don't have an account?
@@ -295,12 +298,12 @@
 								Sign up</span
 							>
 						</p>
-						<span
+						<p
 							class="text-primary font-medium cursor-pointer hover:underline transition-all"
 							@click="forgotPassword"
 						>
 							Forgot your password?
-						</span>
+						</p>
 					</div>
 				</template>
 				<template v-else>
@@ -318,6 +321,26 @@
 						</p>
 					</div>
 				</template>
+				<p class="text-text-grey mt-3 text-xs">
+					By {{ isRegister ? "signing up" : "signing in" }} you agree
+					to our
+					<NuxtLink
+						to="/policy.pdf"
+						target="_blank"
+						class="underline"
+					>
+						Terms of Service
+					</NuxtLink>
+					and
+					<NuxtLink
+						to="/policy.pdf"
+						target="_blank"
+						class="underline"
+					>
+						Privacy Policy
+					</NuxtLink>
+					.
+				</p>
 			</template>
 		</UAuthForm>
 	</UPageCard>

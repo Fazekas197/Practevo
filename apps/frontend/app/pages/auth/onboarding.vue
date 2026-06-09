@@ -25,9 +25,6 @@
 		practiceHours: z.number().min(1, "Practice hours cannot be negative"),
 		instruments: z.array(z.any()).min(1, "Select at least one instrument"),
 		newsletter: z.boolean(),
-		terms: z.boolean().refine((val) => val === true, {
-			message: "You must agree to the Terms and Conditions",
-		}),
 	});
 
 	type Schema = z.output<typeof schema>;
@@ -38,7 +35,7 @@
 			last_name: event.data.lastName,
 			disponibility: event.data.practiceHours,
 			marketing: event.data.newsletter,
-			gdpr: event.data.terms,
+			gdpr: true,
 			instruments: event.data.instruments,
 		});
 
@@ -139,22 +136,6 @@
 							v-model="state.newsletter"
 							label="I agree to receive newsletter and marketing emails"
 						/>
-					</UFormField>
-
-					<UFormField name="terms">
-						<UCheckbox v-model="state.terms">
-							<template #label>
-								I agree to the
-								<NuxtLink
-									to="/policy.pdf"
-									target="_blank"
-									class="text-primary font-medium hover:underline transition-all"
-									@click.stop
-								>
-									Terms and Conditions
-								</NuxtLink>
-							</template>
-						</UCheckbox>
 					</UFormField>
 				</div>
 
