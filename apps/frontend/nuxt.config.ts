@@ -119,9 +119,11 @@ export default defineNuxtConfig({
 	},
 	pwa: {
 		registerType: "autoUpdate",
+		registerWebManifestInRouteRules: true,
 		manifest: {
 			name: "Practevo",
 			short_name: "Practevo",
+			start_url: "/",
 			description: "Music Study Tracker",
 			theme_color: "#121212",
 			background_color: "#121212",
@@ -136,6 +138,12 @@ export default defineNuxtConfig({
 					src: "/icon-512.png",
 					sizes: "512x512",
 					type: "image/png",
+				},
+				{
+					src: "/maskable-icon.png",
+					sizes: "512x512",
+					type: "image/png",
+					purpose: "maskable",
 				},
 			],
 			screenshots: [
