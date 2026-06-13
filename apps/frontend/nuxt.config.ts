@@ -38,6 +38,7 @@ export default defineNuxtConfig({
 		"@pinia/nuxt",
 		"@nuxtjs/supabase",
 		"nuxt-echarts",
+		"@vite-pwa/nuxt",
 	],
 	echarts: {
 		charts: ["BarChart", "PieChart"],
@@ -84,6 +85,24 @@ export default defineNuxtConfig({
 		},
 	},
 	vite: {
+		plugins: [
+			{
+				name: "fix-windows-backslash-imports",
+				enforce: "post",
+				transform(code: string) {
+					// @comark/nuxt injects imports with Windows backslash paths
+					// into Vue SFC compiled output. Backslashes like \utils → \u
+					// get misinterpreted as Unicode escape sequences by Rollup.
+					if (code.includes("'") && code.includes("\\")) {
+						const fixed = code.replace(
+							/from\s+'([^']*\\[^']*)'/g,
+							(_, p: string) => `from '${p.replace(/\\/g, "/")}'`,
+						);
+						if (fixed !== code) return { code: fixed, map: null };
+					}
+				},
+			},
+		],
 		optimizeDeps: {
 			include: ["vue", "vue-router", "pinia"],
 		},
@@ -95,6 +114,102 @@ export default defineNuxtConfig({
 				"@vue/reactivity",
 				"@vue/shared",
 				"pinia",
+			],
+		},
+	},
+	pwa: {
+		registerType: "autoUpdate",
+		manifest: {
+			name: "Practevo",
+			short_name: "Practevo",
+			description: "Music Study Tracker",
+			theme_color: "#121212",
+			background_color: "#121212",
+			display: "standalone",
+			icons: [
+				{
+					src: "/icon-192.png",
+					sizes: "192x192",
+					type: "image/png",
+				},
+				{
+					src: "/icon-512.png",
+					sizes: "512x512",
+					type: "image/png",
+				},
+			],
+			screenshots: [
+				{
+					src: "/screenshots/dashboard.jpeg",
+					sizes: "826x1600",
+					type: "image/jpeg",
+					form_factor: "narrow",
+					label: "Dashboard",
+				},
+				{
+					src: "/screenshots/exercise.jpeg",
+					sizes: "827x1599",
+					type: "image/jpeg",
+					form_factor: "narrow",
+					label: "Exercise library",
+				},
+				{
+					src: "/screenshots/plan.jpeg",
+					sizes: "830x1600",
+					type: "image/jpeg",
+					form_factor: "narrow",
+					label: "Training plan",
+				},
+				{
+					src: "/screenshots/session.jpeg",
+					sizes: "826x1600",
+					type: "image/jpeg",
+					form_factor: "narrow",
+					label: "Study session",
+				},
+				{
+					src: "/screenshots/ai.jpeg",
+					sizes: "1080x2097",
+					type: "image/jpeg",
+					form_factor: "narrow",
+					label: "AI assistant",
+				},
+				{
+					src: "/screenshots/db.jpeg",
+					sizes: "830x1600",
+					type: "image/jpeg",
+					form_factor: "narrow",
+					label: "Exercise Library",
+				},
+			],
+		},
+		client: {
+			installPrompt: true,
+		},
+		workbox: {
+			navigateFallback: null,
+			globPatterns: ["**/*.{js,css,ico,png,svg,woff,woff2}"],
+			runtimeCaching: [
+				{
+					urlPattern:
+						/\.(?:png|jpe?g|svg|gif|webp|avif|ico|woff2?)$/i,
+					handler: "CacheFirst",
+					options: {
+						cacheName: "static-assets",
+						expiration: {
+							maxEntries: 100,
+							maxAgeSeconds: 30 * 24 * 60 * 60,
+						},
+					},
+				},
+				{
+					urlPattern: /^\/api\/.*/i,
+					handler: "NetworkOnly",
+				},
+				{
+					urlPattern: /\.supabase\.co/i,
+					handler: "NetworkOnly",
+				},
 			],
 		},
 	},
