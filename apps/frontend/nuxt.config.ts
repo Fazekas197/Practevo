@@ -39,6 +39,8 @@ export default defineNuxtConfig({
 		"@nuxtjs/supabase",
 		"nuxt-echarts",
 		"@vite-pwa/nuxt",
+		"@vercel/speed-insights",
+		"@vercel/analytics",
 	],
 	echarts: {
 		charts: ["BarChart", "PieChart"],

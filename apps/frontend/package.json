@@ -14,6 +14,8 @@
 		"@internationalized/date": "^3.12.1",
 		"@nuxt/ui": "4.6.1",
 		"@pinia/nuxt": "0.11.3",
+		"@vercel/analytics": "^2.0.1",
+		"@vercel/speed-insights": "^2.0.0",
 		"canvas-confetti": "^1.9.4",
 		"cookie-es": "^3.1.1",
 		"nuxt": "^4.4.2",
@@ -24,11 +26,11 @@
 		"zod": "^4.3.6"
 	},
 	"devDependencies": {
-		"@vite-pwa/nuxt": "^0.10.6",
 		"@iconify-json/lucide": "^1.2.103",
 		"@iconify-json/simple-icons": "^1.2.79",
 		"@nuxtjs/supabase": "^2.0.6",
 		"@types/canvas-confetti": "^1.9.0",
+		"@vite-pwa/nuxt": "^0.10.6",
 		"echarts": "^6.1.0",
 		"nuxt-echarts": "^1.0.1"
 	}
