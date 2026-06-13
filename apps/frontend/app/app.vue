@@ -39,7 +39,9 @@
 					/>
 					<div>
 						<p class="text-sm font-semibold text-white">Practevo</p>
-						<p class="text-xs text-gray-400">Add to Home Screen</p>
+						<p class="text-xs text-gray-400">
+							Install Practevo on your device
+						</p>
 					</div>
 				</div>
 				<div class="flex gap-2">
