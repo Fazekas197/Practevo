@@ -39,12 +39,10 @@
 					/>
 					<div>
 						<p class="text-sm font-semibold text-white">Practevo</p>
-						<p class="text-xs text-gray-400">
-							Install Practevo on your device
-						</p>
+						<p class="text-xs text-gray-400">Install the app</p>
 					</div>
 				</div>
-				<div class="flex gap-2">
+				<div class="flex gap-2 shrink-0 whitespace-nowrap">
 					<UButton
 						variant="ghost"
 						size="sm"
