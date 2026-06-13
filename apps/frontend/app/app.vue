@@ -18,6 +18,7 @@
 
 <template>
 	<UApp :locale="locale">
+		<VitePwaManifest />
 		<NuxtLayout>
 			<NuxtPage />
 		</NuxtLayout>
