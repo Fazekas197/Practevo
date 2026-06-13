@@ -12,10 +12,12 @@
 
 <template>
 	<UDashboardSidebar
-		class="hidden lg:flex sticky top-0 h-dvh bg-bg-secondary border-r border-bg-tertiary"
+		class="hidden lg:flex sticky top-0 h-dvh bg-bg-secondary border-r border-bg-tertiary min-w-1/5 2xl:min-w-16"
 	>
 		<template #header>
-			<p class="text-xl font-bold text-text leading-tight">Practevo</p>
+			<p class="text-2xl 2lx:text-3xl font-bold text-text leading-tight">
+				Practevo
+			</p>
 		</template>
 
 		<template #default>
