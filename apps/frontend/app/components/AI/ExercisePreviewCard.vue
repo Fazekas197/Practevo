@@ -1,4 +1,5 @@
 <script setup lang="ts">
+	import { motion } from "motion-v";
 	import type { CreateExercisePayload } from "~/types/exercises";
 
 	const props = defineProps<{
@@ -58,9 +59,12 @@
 	</div>
 
 	<!-- Rendered Exercise Card -->
-	<div
+	<motion.div
 		v-else
 		class="ai-response border border-border rounded-xl p-4 lg:p-5 bg-bg-secondary space-y-4 max-w-2xl text-left"
+		:initial="{ opacity: 0, scale: 0.95 }"
+		:animate="{ opacity: 1, scale: 1 }"
+		:transition="{ duration: 0.35 }"
 	>
 		<!-- Header -->
 		<div class="space-y-2">
@@ -158,5 +162,5 @@
 				{{ hasSaved ? "Saved to Library" : "Save to library" }}
 			</UButton>
 		</div>
-	</div>
+	</motion.div>
 </template>

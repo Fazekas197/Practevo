@@ -1,4 +1,5 @@
 <script setup lang="ts">
+	import { motion } from "motion-v";
 	import type { CreatePlanPayload } from "~/types/plans";
 	import type { PlanFormState } from "~/components/Form/Plan.vue";
 
@@ -33,12 +34,17 @@
 </script>
 
 <template>
-	<div class="space-y-7 lg:space-y-10 max-w-3xl">
+	<motion.div
+		class="space-y-7 lg:space-y-10 max-w-3xl"
+		:initial="{ opacity: 0, y: 20 }"
+		:animate="{ opacity: 1, y: 0 }"
+		:transition="{ duration: 0.4 }"
+	>
 		<PageHeader
 			title="Add Study Plan"
 			description="Define a new study plan for your Digital Studio library. Focus on clarity and flow."
 		/>
 
 		<FormPlan @submit="onSubmit" :loading="planStore.loading" />
-	</div>
+	</motion.div>
 </template>

@@ -41,6 +41,7 @@ export default defineNuxtConfig({
 		"@vite-pwa/nuxt",
 		"@vercel/speed-insights",
 		"@vercel/analytics",
+		"motion-v/nuxt",
 	],
 	echarts: {
 		charts: ["BarChart", "PieChart"],

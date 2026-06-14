@@ -1,4 +1,5 @@
 <script setup lang="ts">
+	import { motion } from "motion-v";
 	import type { PlanAnalytics } from "~/types/analytics";
 
 	const props = defineProps<{
@@ -209,7 +210,12 @@
 	<div v-else-if="analytics" class="space-y-6 lg:space-y-8">
 		<!-- Stat Cards -->
 		<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4">
-			<div class="p-4 bg-bg-secondary rounded-xl space-y-1">
+			<motion.div
+				class="p-4 bg-bg-secondary rounded-xl space-y-1"
+				:initial="{ opacity: 0, y: 15 }"
+				:animate="{ opacity: 1, y: 0 }"
+				:transition="{ duration: 0.3, delay: 0 * 0.05 }"
+			>
 				<p
 					class="font-extrabold lg:font-bold text-xs lg:text-sm text-text-grey uppercase tracking-wider"
 				>
@@ -222,9 +228,14 @@
 						>min</span
 					>
 				</p>
-			</div>
+			</motion.div>
 
-			<div class="p-4 bg-bg-secondary rounded-xl space-y-1">
+			<motion.div
+				class="p-4 bg-bg-secondary rounded-xl space-y-1"
+				:initial="{ opacity: 0, y: 15 }"
+				:animate="{ opacity: 1, y: 0 }"
+				:transition="{ duration: 0.3, delay: 1 * 0.05 }"
+			>
 				<p
 					class="font-extrabold lg:font-bold text-xs lg:text-sm text-text-grey uppercase tracking-wider"
 				>
@@ -233,9 +244,14 @@
 				<p class="text-lg lg:text-2xl text-text font-bold">
 					{{ analytics.session_count }}
 				</p>
-			</div>
+			</motion.div>
 
-			<div class="p-4 bg-bg-secondary rounded-xl space-y-1">
+			<motion.div
+				class="p-4 bg-bg-secondary rounded-xl space-y-1"
+				:initial="{ opacity: 0, y: 15 }"
+				:animate="{ opacity: 1, y: 0 }"
+				:transition="{ duration: 0.3, delay: 2 * 0.05 }"
+			>
 				<p
 					class="font-extrabold lg:font-bold text-xs lg:text-sm text-text-grey uppercase tracking-wider"
 				>
@@ -248,9 +264,14 @@
 						>min</span
 					>
 				</p>
-			</div>
+			</motion.div>
 
-			<div class="p-4 bg-bg-secondary rounded-xl space-y-1">
+			<motion.div
+				class="p-4 bg-bg-secondary rounded-xl space-y-1"
+				:initial="{ opacity: 0, y: 15 }"
+				:animate="{ opacity: 1, y: 0 }"
+				:transition="{ duration: 0.3, delay: 3 * 0.05 }"
+			>
 				<p
 					class="font-extrabold lg:font-bold text-xs lg:text-sm text-text-grey uppercase tracking-wider"
 				>
@@ -263,7 +284,7 @@
 						>/ {{ analytics.objectives_total }}</span
 					>
 				</p>
-			</div>
+			</motion.div>
 		</div>
 
 		<!-- Charts -->

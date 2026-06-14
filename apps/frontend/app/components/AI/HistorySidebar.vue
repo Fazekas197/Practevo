@@ -1,5 +1,6 @@
 <script setup lang="ts">
 	import { onMounted } from "vue";
+	import { motion } from "motion-v";
 	import { useAiStore } from "~/stores/useAiStore";
 
 	const aiStore = useAiStore();
@@ -63,13 +64,18 @@
 				</div>
 			</template>
 			<template v-else>
-				<NuxtLink
-					v-for="conv in aiStore.sessions"
+				<motion.div
+					v-for="(conv, index) in aiStore.sessions"
 					:key="conv.id"
-					:to="`/ai/${conv.id}`"
-					active-class="bg-bg-tertiary/50 ring-1 ring-primary/20"
-					class="group flex flex-col gap-1 w-full p-4 rounded-xl transition-colors hover:bg-bg-tertiary/50 cursor-pointer"
+					:initial="{ opacity: 0, x: 10 }"
+					:animate="{ opacity: 1, x: 0 }"
+					:transition="{ duration: 0.25, delay: index * 0.05 }"
 				>
+					<NuxtLink
+						:to="`/ai/${conv.id}`"
+						active-class="bg-bg-tertiary/50 ring-1 ring-primary/20"
+						class="group flex flex-col gap-1 w-full p-4 rounded-xl transition-colors hover:bg-bg-tertiary/50 cursor-pointer"
+					>
 					<div class="flex items-center justify-between space-x-4">
 						<p
 							class="text-sm font-semibold text-text truncate leading-tight flex-1 min-w-0"
@@ -94,7 +100,8 @@
 							/>
 						</div>
 					</div>
-				</NuxtLink>
+					</NuxtLink>
+				</motion.div>
 			</template>
 		</div>
 

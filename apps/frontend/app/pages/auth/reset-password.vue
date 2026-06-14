@@ -56,14 +56,14 @@
 	}
 
 	useSeoMeta({
-		title: 'Reset Password | Practevo',
-		description: 'Choose a new password for your Practevo account.',
-		robots: 'noindex, nofollow',
-		ogTitle: 'Reset Password | Practevo',
-		ogDescription: 'Choose a new password for your Practevo account.',
-		ogType: 'website',
-		ogSiteName: 'Practevo',
-		twitterCard: 'summary',
+		title: "Reset Password | Practevo",
+		description: "Choose a new password for your Practevo account.",
+		robots: "noindex, nofollow",
+		ogTitle: "Reset Password | Practevo",
+		ogDescription: "Choose a new password for your Practevo account.",
+		ogType: "website",
+		ogSiteName: "Practevo",
+		twitterCard: "summary",
 	});
 </script>
 

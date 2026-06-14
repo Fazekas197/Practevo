@@ -1,4 +1,5 @@
 <script setup lang="ts">
+	import { motion } from "motion-v";
 	import { CalendarDate } from "@internationalized/date";
 	import type { DateValue } from "@internationalized/date";
 	import type { Instrument, StudyArea } from "~/types/common";
@@ -247,10 +248,13 @@
 			</div>
 
 			<div class="space-y-3">
-				<div
+				<motion.div
 					v-for="(obj, index) in state.objectives"
 					:key="index"
 					class="flex items-center gap-4 bg-bg-secondary p-4 rounded-xl border-l-4 border-bg-tertiary"
+					:initial="{ opacity: 0, x: -10 }"
+					:animate="{ opacity: 1, x: 0 }"
+					:transition="{ duration: 0.25, delay: index * 0.05 }"
 				>
 					<span
 						class="text-2xl lg:text-3xl font-black text-bg-tertiary select-none"
@@ -269,7 +273,7 @@
 						@click="removeObjective(Number(index))"
 						class="text-text-grey hover:text-red-400"
 					/>
-				</div>
+				</motion.div>
 			</div>
 		</div>
 

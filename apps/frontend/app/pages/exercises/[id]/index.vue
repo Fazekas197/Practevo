@@ -1,4 +1,5 @@
 <script setup lang="ts">
+	import { motion } from "motion-v";
 	const exerciseStore = useExerciseStore();
 	const route = useRoute();
 
@@ -24,19 +25,36 @@
 	});
 
 	useSeoMeta({
-		title: () => exercise.value?.name ? `${exercise.value.name} | Practevo` : 'Exercise | Practevo',
-		description: () => exercise.value?.name ? `View steps, tips, and details for the ${exercise.value.name} exercise.` : 'View exercise instructions and practice tips.',
-		robots: 'noindex, nofollow',
-		ogTitle: () => exercise.value?.name ? `${exercise.value.name} | Practevo` : 'Exercise | Practevo',
-		ogDescription: () => exercise.value?.name ? `View steps, tips, and details for the ${exercise.value.name} exercise.` : 'View exercise instructions and practice tips.',
-		ogType: 'website',
-		ogSiteName: 'Practevo',
-		twitterCard: 'summary',
+		title: () =>
+			exercise.value?.name
+				? `${exercise.value.name} | Practevo`
+				: "Exercise | Practevo",
+		description: () =>
+			exercise.value?.name
+				? `View steps, tips, and details for the ${exercise.value.name} exercise.`
+				: "View exercise instructions and practice tips.",
+		robots: "noindex, nofollow",
+		ogTitle: () =>
+			exercise.value?.name
+				? `${exercise.value.name} | Practevo`
+				: "Exercise | Practevo",
+		ogDescription: () =>
+			exercise.value?.name
+				? `View steps, tips, and details for the ${exercise.value.name} exercise.`
+				: "View exercise instructions and practice tips.",
+		ogType: "website",
+		ogSiteName: "Practevo",
+		twitterCard: "summary",
 	});
 </script>
 
 <template>
-	<div class="space-y-7 lg:space-y-10 max-w-4xl">
+	<motion.div
+		class="space-y-7 lg:space-y-10 max-w-4xl"
+		:initial="{ opacity: 0, y: 20 }"
+		:animate="{ opacity: 1, y: 0 }"
+		:transition="{ duration: 0.4 }"
+	>
 		<template v-if="exerciseStore.loading && !exercise">
 			<div class="space-y-6">
 				<USkeleton class="h-12 w-3/4" />
@@ -75,10 +93,13 @@
 				<ol
 					class="list-decimal pl-5 space-y-3 marker:text-secondary text-text-secondary"
 				>
-					<li
+					<motion.li
 						class="pl-2"
 						v-for="(step, index) in exercise.steps"
 						:key="index"
+						:initial="{ opacity: 0, x: -10 }"
+						:animate="{ opacity: 1, x: 0 }"
+						:transition="{ duration: 0.25, delay: index * 0.05 }"
 					>
 						<p>{{ step.content }}</p>
 
@@ -94,7 +115,7 @@
 								<p>{{ subStep.content }}</p>
 							</li>
 						</ul>
-					</li>
+					</motion.li>
 				</ol>
 			</div>
 
@@ -111,10 +132,13 @@
 				</div>
 
 				<ul class="space-y-3">
-					<li
+					<motion.li
 						class="flex items-start gap-2"
 						v-for="(tip, index) in exercise.exercise_tips"
 						:key="index"
+						:initial="{ opacity: 0, x: -10 }"
+						:animate="{ opacity: 1, x: 0 }"
+						:transition="{ duration: 0.25, delay: index * 0.05 }"
 					>
 						<div class="flex justify-center w-6 lg:w-7 shrink-0">
 							<UIcon
@@ -125,7 +149,7 @@
 						<p>
 							{{ tip.content }}
 						</p>
-					</li>
+					</motion.li>
 				</ul>
 			</div>
 
@@ -179,5 +203,5 @@
 				</UModal>
 			</div>
 		</template>
-	</div>
+	</motion.div>
 </template>

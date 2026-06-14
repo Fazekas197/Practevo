@@ -1,4 +1,5 @@
 <script setup lang="ts">
+	import { motion } from "motion-v";
 	const props = withDefaults(
 		defineProps<{
 			icon?: string;
@@ -25,9 +26,12 @@
 </script>
 
 <template>
-	<div
+	<motion.div
 		class="w-fit space-y-6 lg:space-y-8 p-4 lg:p-6 rounded-2xl bg-bg-secondary"
 		:class="{ 'bg-bg-tertiary/20': isCompleted }"
+		:whileHover="{ scale: 1.02, y: -2 }"
+		:whileTap="{ scale: 0.98 }"
+		:transition="{ duration: 0.2 }"
 	>
 		<!-- TOP SECTION -->
 		<div class="flex items-center gap-x-3 lg:gap-x-5">
@@ -92,5 +96,5 @@
 		<UButton v-else :to="to" variant="soft" trailing-icon="i-lucide-history"
 			>Review Plan</UButton
 		>
-	</div>
+	</motion.div>
 </template>

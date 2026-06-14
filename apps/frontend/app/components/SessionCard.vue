@@ -1,4 +1,5 @@
 <script setup lang="ts">
+	import { motion } from "motion-v";
 	const props = withDefaults(
 		defineProps<{
 			created_at?: string;
@@ -54,22 +55,29 @@
 <template>
 	<NuxtLink
 		:to="to"
-		class="p-3 lg:p-6 bg-bg-secondary rounded-xl lg:rounded-2xl lg:max-w-md flex items-center gap-x-3 lg:gap-x-6"
+		class="block"
 	>
-		<div class="w-fit">
-			<p
-				class="text-center capitalize font-extrabold lg:font-bold text-xs lg:text-sm text-text-grey"
-			>
-				{{ month }}
-			</p>
-			<p class="text-center text-text text-2xl lg:text-3xl">{{ day }}</p>
-		</div>
+		<motion.div
+			class="p-3 lg:p-6 bg-bg-secondary rounded-xl lg:rounded-2xl lg:max-w-md flex items-center gap-x-3 lg:gap-x-6"
+			:whileHover="{ scale: 1.02, y: -2 }"
+			:whileTap="{ scale: 0.98 }"
+			:transition="{ duration: 0.2 }"
+		>
+			<div class="w-fit">
+				<p
+					class="text-center capitalize font-extrabold lg:font-bold text-xs lg:text-sm text-text-grey"
+				>
+					{{ month }}
+				</p>
+				<p class="text-center text-text text-2xl lg:text-3xl">{{ day }}</p>
+			</div>
 
-		<div class="w-0.5 self-stretch bg-bg-tertiary rounded-full"></div>
+			<div class="w-0.5 self-stretch bg-bg-tertiary rounded-full"></div>
 
-		<div>
-			<h3>{{ title }}</h3>
-			<p class="text-text-grey">{{ instrument }} • {{ total_time }}m</p>
-		</div>
+			<div>
+				<h3>{{ title }}</h3>
+				<p class="text-text-grey">{{ instrument }} • {{ total_time }}m</p>
+			</div>
+		</motion.div>
 	</NuxtLink>
 </template>

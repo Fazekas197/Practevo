@@ -1,4 +1,5 @@
 <script setup lang="ts">
+	import { motion } from "motion-v";
 	const props = withDefaults(
 		defineProps<{
 			type?: string;
@@ -23,7 +24,11 @@
 </script>
 
 <template>
-	<div class="w-full space-y-4 p-4 lg:p-6 rounded-2xl bg-bg-secondary">
+	<motion.div
+		class="w-full space-y-4 p-4 lg:p-6 rounded-2xl bg-bg-secondary"
+		:whileHover="{ scale: 1.01 }"
+		:transition="{ duration: 0.2 }"
+	>
 		<!-- TOP SECTION -->
 		<div class="space-y-2">
 			<div class="flex justify-between">
@@ -94,5 +99,5 @@
 				{{ notes }}
 			</p>
 		</div>
-	</div>
+	</motion.div>
 </template>

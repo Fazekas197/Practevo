@@ -1,4 +1,6 @@
 <script setup lang="ts">
+	import { motion } from "motion-v";
+
 	const props = withDefaults(
 		defineProps<{
 			type?: string;
@@ -17,8 +19,11 @@
 </script>
 
 <template>
-	<div
+	<motion.div
 		class="w-full lg:max-w-xs flex flex-col p-4 lg:p-6 pb-0! rounded-2xl bg-bg-secondary"
+		:whileHover="{ scale: 1.02, y: -2 }"
+		:whileTap="{ scale: 0.98 }"
+		:transition="{ duration: 0.2 }"
 	>
 		<div class="space-y-3 mb-5 lg:mb-6">
 			<Label :type="type" />
@@ -40,5 +45,6 @@
 				>VIEW DETAILS</UButton
 			>
 		</div>
-	</div>
+	</motion.div>
 </template>
+

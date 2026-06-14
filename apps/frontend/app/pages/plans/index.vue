@@ -1,4 +1,6 @@
 <script setup lang="ts">
+	import { motion } from "motion-v";
+
 	const planStore = usePlanStore();
 	const journalStore = useJournalStore();
 
@@ -24,7 +26,12 @@
 </script>
 
 <template>
-	<div class="space-y-7 lg:space-y-10">
+	<motion.div
+		class="space-y-7 lg:space-y-10"
+		:initial="{ opacity: 0, y: 20 }"
+		:animate="{ opacity: 1, y: 0 }"
+		:transition="{ duration: 0.4 }"
+	>
 		<PageHeader
 			title="Study Plans"
 			description="Manage your musical evolution and practice sessions."
@@ -70,24 +77,30 @@
 						to="/plans/add"
 						class="snap-start shrink-0"
 					/>
-					<PlanCard
-						v-for="plan in activePlans"
+					<motion.div
+						v-for="(plan, index) in activePlans"
 						:key="plan.id"
 						class="snap-start shrink-0"
-						:title="plan.instrument.name"
-						:dateRange="`${formatDate(plan.start_date)} - ${formatDate(plan.end_date)}`"
-						:goalsCompleted="
-							plan.objectives?.filter((o) => o.is_completed)
-								.length
-						"
-						:goalsTotal="plan.objectives?.length"
-						:journalsCount="
-							journalStore.getJournalsByPlanId(plan.id).length
-						"
-						:is-completed="plan.is_completed"
-						:completation-date="plan.finish_date"
-						:to="getPlanRoute(plan.id)"
-					/>
+						:initial="{ opacity: 0, y: 15 }"
+						:animate="{ opacity: 1, y: 0 }"
+						:transition="{ duration: 0.3, delay: index * 0.05 }"
+					>
+						<PlanCard
+							:title="plan.instrument.name"
+							:dateRange="`${formatDate(plan.start_date)} - ${formatDate(plan.end_date)}`"
+							:goalsCompleted="
+								plan.objectives?.filter((o) => o.is_completed)
+									.length
+							"
+							:goalsTotal="plan.objectives?.length"
+							:journalsCount="
+								journalStore.getJournalsByPlanId(plan.id).length
+							"
+							:is-completed="plan.is_completed"
+							:completation-date="plan.finish_date"
+							:to="getPlanRoute(plan.id)"
+						/>
+					</motion.div>
 				</div>
 			</div>
 
@@ -112,27 +125,33 @@
 						"
 						class="snap-start shrink-0"
 					/>
-					<PlanCard
-						v-for="plan in completedPlans"
+					<motion.div
+						v-for="(plan, index) in completedPlans"
 						:key="plan.id"
 						class="snap-start shrink-0"
-						icon="i-lucide:music-2"
-						:title="plan.instrument.name"
-						:dateRange="`${formatDate(plan.start_date)} - ${formatDate(plan.end_date)}`"
-						:goalsCompleted="
-							plan.objectives?.filter((o) => o.is_completed)
-								.length
-						"
-						:goalsTotal="plan.objectives?.length"
-						:journalsCount="
-							journalStore.getJournalsByPlanId(plan.id).length
-						"
-						:is-completed="plan.is_completed"
-						:completation-date="plan.finish_date"
-						:to="getPlanRoute(plan.id)"
-					/>
+						:initial="{ opacity: 0, y: 15 }"
+						:animate="{ opacity: 1, y: 0 }"
+						:transition="{ duration: 0.3, delay: index * 0.05 }"
+					>
+						<PlanCard
+							icon="i-lucide:music-2"
+							:title="plan.instrument.name"
+							:dateRange="`${formatDate(plan.start_date)} - ${formatDate(plan.end_date)}`"
+							:goalsCompleted="
+								plan.objectives?.filter((o) => o.is_completed)
+									.length
+							"
+							:goalsTotal="plan.objectives?.length"
+							:journalsCount="
+								journalStore.getJournalsByPlanId(plan.id).length
+							"
+							:is-completed="plan.is_completed"
+							:completation-date="plan.finish_date"
+							:to="getPlanRoute(plan.id)"
+						/>
+					</motion.div>
 				</div>
 			</div>
 		</template>
-	</div>
+	</motion.div>
 </template>

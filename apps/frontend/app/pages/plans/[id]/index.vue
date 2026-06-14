@@ -1,4 +1,5 @@
 <script setup lang="ts">
+	import { motion } from "motion-v";
 	import type { JournalType } from "~/types/common";
 
 	const plansStore = usePlanStore();
@@ -128,7 +129,12 @@
 </script>
 
 <template>
-	<div class="space-y-7 lg:space-y-10">
+	<motion.div
+		class="space-y-7 lg:space-y-10"
+		:initial="{ opacity: 0, y: 20 }"
+		:animate="{ opacity: 1, y: 0 }"
+		:transition="{ duration: 0.4 }"
+	>
 		<template v-if="plansStore.loading && !plan">
 			<div class="space-y-6">
 				<USkeleton class="h-12 w-1/3" />
@@ -230,21 +236,27 @@
 							link-text="Use the New Entry button above to log your first session."
 							class="w-full cursor-default!"
 						/>
-						<SessionCard
-							v-for="journal in visibleJournals"
+						<motion.div
+							v-for="(journal, index) in visibleJournals"
 							:key="journal.id"
-							:created_at="journal.created_at"
-							:title="journal.journal_type"
-							:instrument="journal.instrument_name"
-							:total_time="journal.total_time"
-							:to="
-								getJournalRoute(
-									$route.params.id as string,
-									journal.id,
-								)
-							"
-							class="w-full max-w-none lg:max-w-none"
-						/>
+							:initial="{ opacity: 0, y: 15 }"
+							:animate="{ opacity: 1, y: 0 }"
+							:transition="{ duration: 0.3, delay: index * 0.05 }"
+						>
+							<SessionCard
+								:created_at="journal.created_at"
+								:title="journal.journal_type"
+								:instrument="journal.instrument_name"
+								:total_time="journal.total_time"
+								:to="
+									getJournalRoute(
+										$route.params.id as string,
+										journal.id,
+									)
+								"
+								class="w-full max-w-none lg:max-w-none"
+							/>
+						</motion.div>
 						<UButton
 							v-if="visibleJournalCount < allJournals.length"
 							label="Show more"
@@ -262,10 +274,16 @@
 					<h2>Your Goals</h2>
 
 					<div class="space-y-2 lg:space-y-3 pt-1 w-fit">
-						<div
+						<motion.div
 							v-for="(goal, index) in plan?.objectives"
-							:key="index"
+							:key="goal.id || index"
 							class="flex items-center justify-between w-full gap-2"
+							:initial="{ opacity: 0, x: -10 }"
+							:animate="{ opacity: 1, x: 0 }"
+							:transition="{
+								duration: 0.25,
+								delay: index * 0.04,
+							}"
 						>
 							<UCheckbox
 								:model-value="goal.is_completed"
@@ -288,7 +306,7 @@
 									plansStore.removeObjective(planId, goal.id)
 								"
 							/>
-						</div>
+						</motion.div>
 
 						<div
 							v-if="!plan.is_completed"
@@ -354,5 +372,5 @@
 				</UModal>
 			</div>
 		</template>
-	</div>
+	</motion.div>
 </template>

@@ -1,21 +1,29 @@
 <script setup lang="ts">
+	import { motion } from "motion-v";
 	const exerciseStore = useExerciseStore();
 	callOnce(() => exerciseStore.fetchExercises());
 
 	useSeoMeta({
-		title: 'Exercises | Practevo',
-		description: 'Browse your personal exercise database and find routines to add to your practice sessions.',
-		robots: 'noindex, nofollow',
-		ogTitle: 'Exercises | Practevo',
-		ogDescription: 'Browse your personal exercise database and find routines to add to your practice sessions.',
-		ogType: 'website',
-		ogSiteName: 'Practevo',
-		twitterCard: 'summary',
+		title: "Exercises | Practevo",
+		description:
+			"Browse your personal exercise database and find routines to add to your practice sessions.",
+		robots: "noindex, nofollow",
+		ogTitle: "Exercises | Practevo",
+		ogDescription:
+			"Browse your personal exercise database and find routines to add to your practice sessions.",
+		ogType: "website",
+		ogSiteName: "Practevo",
+		twitterCard: "summary",
 	});
 </script>
 
 <template>
-	<div class="space-y-7 lg:space-y-10">
+	<motion.div
+		class="space-y-7 lg:space-y-10"
+		:initial="{ opacity: 0, y: 20 }"
+		:animate="{ opacity: 1, y: 0 }"
+		:transition="{ duration: 0.4 }"
+	>
 		<PageHeader
 			title="Exercises Database"
 			description="Curate your personal technical repertoire."
@@ -47,14 +55,20 @@
 			v-else
 			class="flex flex-col md:flex-row md:flex-wrap gap-4 lg:gap-6"
 		>
-			<ExerciseCard
-				v-for="exercise in exerciseStore.exercises"
+			<motion.div
+				v-for="(exercise, index) in exerciseStore.exercises"
 				:key="exercise.id"
-				:type="exercise.study_area?.name ?? 'Uncategorized'"
-				:title="exercise.name"
-				:description="exercise.description"
-				:to="`/exercises/${exercise.id}`"
-			/>
+				:initial="{ opacity: 0, y: 15 }"
+				:animate="{ opacity: 1, y: 0 }"
+				:transition="{ duration: 0.3, delay: index * 0.05 }"
+			>
+				<ExerciseCard
+					:type="exercise.study_area?.name ?? 'Uncategorized'"
+					:title="exercise.name"
+					:description="exercise.description"
+					:to="`/exercises/${exercise.id}`"
+				/>
+			</motion.div>
 		</div>
-	</div>
+	</motion.div>
 </template>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+	import { motion } from "motion-v";
 	const planStore = usePlanStore();
 	const journalStore = useJournalStore();
 
@@ -9,19 +10,26 @@
 	callOnce(() => journalStore.fetchJournals());
 
 	useSeoMeta({
-		title: 'Dashboard | Practevo',
-		description: 'View your active study plans, recent practice sessions, and track your musical progress.',
-		robots: 'noindex, nofollow',
-		ogTitle: 'Dashboard | Practevo',
-		ogDescription: 'View your active study plans, recent practice sessions, and track your musical progress.',
-		ogType: 'website',
-		ogSiteName: 'Practevo',
-		twitterCard: 'summary',
+		title: "Dashboard | Practevo",
+		description:
+			"View your active study plans, recent practice sessions, and track your musical progress.",
+		robots: "noindex, nofollow",
+		ogTitle: "Dashboard | Practevo",
+		ogDescription:
+			"View your active study plans, recent practice sessions, and track your musical progress.",
+		ogType: "website",
+		ogSiteName: "Practevo",
+		twitterCard: "summary",
 	});
 </script>
 
 <template>
-	<div class="space-y-7 lg:space-y-10">
+	<motion.div
+		class="space-y-7 lg:space-y-10"
+		:initial="{ opacity: 0, y: 20 }"
+		:animate="{ opacity: 1, y: 0 }"
+		:transition="{ duration: 0.4 }"
+	>
 		<PageHeader :title="greeting" />
 
 		<div class="flex flex-col xl:flex-row gap-3 xl:gap-12 w-full">
@@ -51,36 +59,45 @@
 					</div>
 					<template v-else>
 						<EmptyPlaceholder
-						v-if="
-							planStore.plans.filter(
-								(plan) => !plan.is_completed,
-							).length === 0
-						"
-						message="There are no plans."
-						link-text="Click here to create one"
-						to="/plans/add"
-						class="snap-start shrink-0"
-					/>
-						<PlanCard
-							v-for="plan in planStore.plans
+							v-if="
+								planStore.plans.filter(
+									(plan) => !plan.is_completed,
+								).length === 0
+							"
+							message="There are no plans."
+							link-text="Click here to create one"
+							to="/plans/add"
+							class="snap-start shrink-0"
+						/>
+						<motion.div
+							v-for="(plan, index) in planStore.plans
 								.filter((plan) => !plan.is_completed)
 								.slice(0, 2)"
 							:key="plan.id"
+							:initial="{ opacity: 0, y: 15 }"
+							:animate="{ opacity: 1, y: 0 }"
+							:transition="{ duration: 0.3, delay: index * 0.05 }"
 							class="snap-start shrink-0"
-							:title="plan.instrument.name"
-							:dateRange="`${formatDate(plan.start_date)} - ${formatDate(plan.end_date)}`"
-							:goalsCompleted="
-								plan.objectives?.filter((o) => o.is_completed)
-									.length
-							"
-							:goalsTotal="plan.objectives?.length"
-							:journalsCount="
-								journalStore.getJournalsByPlanId(plan.id).length
-							"
-							:is-completed="plan.is_completed"
-							:completation-date="plan.finish_date"
-							:to="getPlanRoute(plan.id)"
-						/>
+						>
+							<PlanCard
+								class="snap-start shrink-0"
+								:title="plan.instrument.name"
+								:dateRange="`${formatDate(plan.start_date)} - ${formatDate(plan.end_date)}`"
+								:goalsCompleted="
+									plan.objectives?.filter(
+										(o) => o.is_completed,
+									).length
+								"
+								:goalsTotal="plan.objectives?.length"
+								:journalsCount="
+									journalStore.getJournalsByPlanId(plan.id)
+										.length
+								"
+								:is-completed="plan.is_completed"
+								:completation-date="plan.finish_date"
+								:to="getPlanRoute(plan.id)"
+							/>
+						</motion.div>
 					</template>
 				</div>
 			</div>
@@ -100,20 +117,26 @@
 						<USkeleton class="h-4 w-full" />
 						<USkeleton class="h-8 w-2/3" />
 					</div>
-					<SessionCard
+					<motion.div
 						v-for="(journal, index) in journalStore.journals.slice(
 							0,
 							3,
 						)"
 						:key="index"
-						:created_at="journal.created_at"
-						:title="journal.journal_type"
-						:instrument="journal.instrument_name"
-						:total_time="journal.total_time"
-						:to="getJournalRoute(journal.plan_id, journal.id)"
-					/>
+						:initial="{ opacity: 0, y: 15 }"
+						:animate="{ opacity: 1, y: 0 }"
+						:transition="{ duration: 0.3, delay: index * 0.05 }"
+					>
+						<SessionCard
+							:created_at="journal.created_at"
+							:title="journal.journal_type"
+							:instrument="journal.instrument_name"
+							:total_time="journal.total_time"
+							:to="getJournalRoute(journal.plan_id, journal.id)"
+						/>
+					</motion.div>
 				</div>
 			</div>
 		</div>
-	</div>
+	</motion.div>
 </template>

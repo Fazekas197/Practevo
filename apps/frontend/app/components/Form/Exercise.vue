@@ -1,4 +1,5 @@
 <script setup lang="ts">
+	import { motion } from "motion-v";
 	import type { StudyArea } from "~/types/common";
 	import type { Exercise } from "~/types/exercises";
 
@@ -218,10 +219,13 @@
 			</div>
 
 			<div class="space-y-3">
-				<div
+				<motion.div
 					v-for="(step, index) in state.steps"
 					:key="index"
 					class="bg-bg-secondary p-4 rounded-xl border-l-4 border-bg-tertiary"
+					:initial="{ opacity: 0, x: -10 }"
+					:animate="{ opacity: 1, x: 0 }"
+					:transition="{ duration: 0.25, delay: index * 0.05 }"
 				>
 					<!-- Create a step -->
 					<div class="flex items-center md:items-center gap-4">
@@ -282,7 +286,7 @@
 							/>
 						</div>
 					</div>
-				</div>
+				</motion.div>
 			</div>
 		</div>
 
@@ -294,10 +298,13 @@
 			<div
 				class="bg-bg-secondary/20 border border-bg-secondary p-5 rounded-xl flex flex-col gap-4 shadow-sm"
 			>
-				<div
+				<motion.div
 					v-for="(tip, index) in state.tips"
 					:key="index"
 					class="flex items-center gap-3 group"
+					:initial="{ opacity: 0, x: -10 }"
+					:animate="{ opacity: 1, x: 0 }"
+					:transition="{ duration: 0.2, delay: index * 0.04 }"
 				>
 					<UIcon
 						name="i-lucide-lightbulb"
@@ -311,7 +318,7 @@
 						class="text-text-grey hover:text-red-400 p-1"
 						@click="removeTip(index)"
 					/>
-				</div>
+				</motion.div>
 
 				<div class="flex items-center gap-3">
 					<UIcon

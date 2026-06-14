@@ -1,4 +1,6 @@
 <script setup lang="ts">
+	import { motion } from "motion-v";
+
 	definePageMeta({
 		layout: "ai",
 	});
@@ -32,20 +34,27 @@
 	);
 
 	useSeoMeta({
-		title: 'AI Chat | Practevo',
-		description: 'Continue your conversation with the Practevo AI music coach.',
-		robots: 'noindex, nofollow',
-		ogTitle: 'AI Chat | Practevo',
-		ogDescription: 'Continue your conversation with the Practevo AI music coach.',
-		ogType: 'website',
-		ogSiteName: 'Practevo',
-		twitterCard: 'summary',
+		title: "AI Chat | Practevo",
+		description:
+			"Continue your conversation with the Practevo AI music coach.",
+		robots: "noindex, nofollow",
+		ogTitle: "AI Chat | Practevo",
+		ogDescription:
+			"Continue your conversation with the Practevo AI music coach.",
+		ogType: "website",
+		ogSiteName: "Practevo",
+		twitterCard: "summary",
 	});
 </script>
 
 <template>
 	<AIChatLayout>
-		<div class="flex flex-col h-full w-full overflow-hidden">
+		<motion.div
+			class="flex flex-col h-full w-full overflow-hidden"
+			:initial="{ opacity: 0 }"
+			:animate="{ opacity: 1 }"
+			:transition="{ duration: 0.3 }"
+		>
 			<div
 				ref="chatContainer"
 				class="flex-1 overflow-y-auto space-y-4 py-4 px-4 w-full max-w-4xl mx-auto scroll-smooth"
@@ -101,6 +110,6 @@
 					Session not found.
 				</div>
 			</div>
-		</div>
+		</motion.div>
 	</AIChatLayout>
 </template>

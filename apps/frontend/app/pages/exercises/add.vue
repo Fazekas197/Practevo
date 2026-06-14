@@ -1,4 +1,5 @@
 <script setup lang="ts">
+	import { motion } from "motion-v";
 	import type { CreateExercisePayload } from "~/types/exercises";
 	import type { ExerciseFormState } from "~/components/Form/Exercise.vue";
 
@@ -40,12 +41,17 @@
 </script>
 
 <template>
-	<div class="space-y-7 lg:space-y-10 max-w-3xl">
+	<motion.div
+		class="space-y-7 lg:space-y-10 max-w-3xl"
+		:initial="{ opacity: 0, y: 20 }"
+		:animate="{ opacity: 1, y: 0 }"
+		:transition="{ duration: 0.4 }"
+	>
 		<PageHeader
 			title="Add New Exercise"
 			description="Define a new practice routine. Focus on clarity and flow."
 		/>
 
 		<FormExercise @submit="onSubmit" :loading="exerciseStore.loading" />
-	</div>
+	</motion.div>
 </template>

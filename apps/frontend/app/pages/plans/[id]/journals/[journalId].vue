@@ -1,4 +1,5 @@
 <script setup lang="ts">
+	import { motion } from "motion-v";
 	import type { Exercise } from "~/types/exercises";
 
 	const open = ref(false);
@@ -131,19 +132,36 @@
 	callOnce(() => exerciseStore.fetchExercises());
 
 	useSeoMeta({
-		title: () => journal.value ? `${journal.value.journal_type} Session – ${formatDate(journal.value.created_at)} | Practevo` : 'Session | Practevo',
-		description: () => journal.value ? `Review exercises and notes from your ${journal.value.journal_type} practice session.` : 'View your practice session details and logged exercises.',
-		robots: 'noindex, nofollow',
-		ogTitle: () => journal.value ? `${journal.value.journal_type} Session – ${formatDate(journal.value.created_at)} | Practevo` : 'Session | Practevo',
-		ogDescription: () => journal.value ? `Review exercises and notes from your ${journal.value.journal_type} practice session.` : 'View your practice session details and logged exercises.',
-		ogType: 'website',
-		ogSiteName: 'Practevo',
-		twitterCard: 'summary',
+		title: () =>
+			journal.value
+				? `${journal.value.journal_type} Session – ${formatDate(journal.value.created_at)} | Practevo`
+				: "Session | Practevo",
+		description: () =>
+			journal.value
+				? `Review exercises and notes from your ${journal.value.journal_type} practice session.`
+				: "View your practice session details and logged exercises.",
+		robots: "noindex, nofollow",
+		ogTitle: () =>
+			journal.value
+				? `${journal.value.journal_type} Session – ${formatDate(journal.value.created_at)} | Practevo`
+				: "Session | Practevo",
+		ogDescription: () =>
+			journal.value
+				? `Review exercises and notes from your ${journal.value.journal_type} practice session.`
+				: "View your practice session details and logged exercises.",
+		ogType: "website",
+		ogSiteName: "Practevo",
+		twitterCard: "summary",
 	});
 </script>
 
 <template>
-	<div class="space-y-7 lg:space-y-10">
+	<motion.div
+		class="space-y-7 lg:space-y-10"
+		:initial="{ opacity: 0, y: 20 }"
+		:animate="{ opacity: 1, y: 0 }"
+		:transition="{ duration: 0.4 }"
+	>
 		<template v-if="journalStore.loading && !journal">
 			<div class="space-y-6">
 				<USkeleton class="h-6 w-1/4" />
@@ -306,18 +324,24 @@
 				</div>
 
 				<div class="space-y-4 lg:space-y-6 max-w-4xl">
-					<ExerciseJournalCard
+					<motion.div
 						v-for="(entry, index) in displayEntries"
 						:key="entry.id"
-						v-bind="entry"
-						:readonly="plan?.is_completed"
-						@remove="
-							journalStore.removeJournalExercise(
-								journalId,
-								entry.id,
-							)
-						"
-					/>
+						:initial="{ opacity: 0, y: 15 }"
+						:animate="{ opacity: 1, y: 0 }"
+						:transition="{ duration: 0.3, delay: index * 0.05 }"
+					>
+						<ExerciseJournalCard
+							v-bind="entry"
+							:readonly="plan?.is_completed"
+							@remove="
+								journalStore.removeJournalExercise(
+									journalId,
+									entry.id,
+								)
+							"
+						/>
+					</motion.div>
 				</div>
 			</div>
 
@@ -357,5 +381,5 @@
 				</template>
 			</UModal>
 		</template>
-	</div>
+	</motion.div>
 </template>
