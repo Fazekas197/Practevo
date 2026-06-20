@@ -1,0 +1,1885 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Practevo — Your Journey to Music Mastery</title>
+		<link rel="icon" type="image/x-icon" href="favicon.ico" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+		<style>
+			*,
+			*::before,
+			*::after {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+			}
+
+			:root {
+				--bg: #121212;
+				--bg-deep: #0e0e0e;
+				--bg-card: #1c1b1b;
+				--bg-card-2: #181818;
+				--bg-card-3: #1e1e1e;
+				--bg-overlay: rgba(14, 14, 14, 0.5);
+				--border: rgba(39, 39, 42, 0.5);
+				--border-card: rgba(70, 69, 84, 0.1);
+				--primary: #7c3aed;
+				--primary-btn: #7844e9;
+				--text: #ffffff;
+				--text-muted: #9ca3af;
+				--text-dim: #a0a0a0;
+				--text-card: #e5e2e1;
+				--text-label: #c7c4d7;
+				--text-grey: #71717a;
+				--accent-tech: #fb923c;
+				--accent-theory: #c0c1ff;
+				--accent-warm: #ffb783;
+				--divider: #27272a;
+			}
+
+			html {
+				scroll-behavior: smooth;
+			}
+
+			body {
+				font-family: "Inter", sans-serif;
+				background: var(--bg);
+				color: var(--text);
+				overflow-x: hidden;
+			}
+
+			/* ─── NAVBAR ─── */
+			.navbar {
+				position: fixed;
+				top: 0;
+				left: 0;
+				right: 0;
+				z-index: 100;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				padding: 20px 48px;
+				backdrop-filter: blur(12px);
+				-webkit-backdrop-filter: blur(12px);
+				background: rgba(18, 18, 18, 0.35);
+				border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+			}
+			.navbar-logo {
+				font-size: 28px;
+				font-weight: 700;
+				color: var(--text);
+				text-decoration: none;
+			}
+			.navbar-links {
+				display: flex;
+				align-items: center;
+				gap: 32px;
+			}
+			.navbar-links a {
+				font-size: 15px;
+				color: var(--text-muted);
+				text-decoration: none;
+				transition: color 0.2s;
+			}
+			.navbar-links a:hover {
+				color: var(--text);
+			}
+			.btn-primary {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				padding: 9px 24px;
+				background: var(--primary-btn);
+				color: #ffffff !important;
+				font-size: 15px;
+				font-weight: 700;
+				border-radius: 7px;
+				border: none;
+				cursor: pointer;
+				text-decoration: none;
+				transition:
+					opacity 0.2s,
+					transform 0.15s;
+			}
+			.btn-primary:hover {
+				opacity: 0.88;
+				transform: translateY(-1px);
+			}
+
+			/* ─── HERO ─── */
+			.hero {
+				position: relative;
+				min-height: 100vh;
+				min-height: 100dvh;
+				display: flex;
+				align-items: center;
+				padding: 140px;
+				overflow: hidden;
+			}
+			.hero-video-bg {
+				position: absolute;
+				inset: 0;
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				opacity: 0.55;
+				z-index: 0;
+				pointer-events: none;
+			}
+			.hero-overlay {
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(
+					to right,
+					rgba(18, 18, 18, 0) 40%,
+					rgba(18, 18, 18, 0) 100%
+				);
+				z-index: 1;
+			}
+			.hero-content {
+				position: relative;
+				z-index: 2;
+				max-width: 567px;
+				display: flex;
+				flex-direction: column;
+				gap: 16px;
+			}
+			.hero-content h1 {
+				font-size: 52px;
+				font-weight: 800;
+				line-height: 1.1;
+				color: var(--text);
+			}
+			.hero-content p {
+				font-size: 16px;
+				color: var(--text-muted);
+				line-height: 1.65;
+			}
+			.hero-actions {
+				display: flex;
+				align-items: center;
+				gap: 16px;
+				margin-top: 8px;
+			}
+			.btn-ghost {
+				font-size: 15px;
+				color: var(--text-muted);
+				text-decoration: underline;
+				text-underline-offset: 3px;
+				background: none;
+				border: none;
+				cursor: pointer;
+				padding: 9px 16px;
+				transition: color 0.2s;
+			}
+			.btn-ghost:hover {
+				color: var(--text);
+			}
+
+			/* ─── SECTION WRAPPER ─── */
+			.section {
+				background: var(--bg);
+				padding: 80px 120px;
+			}
+			.section--deep {
+				background: var(--bg-deep);
+				padding: 80px 120px;
+			}
+			.section-title {
+				text-align: center;
+				font-size: 46px;
+				font-weight: 800;
+				max-width: 672px;
+				margin: 0 auto 72px;
+				line-height: 1.18;
+			}
+
+			/* ─── FEATURES ─── */
+			#features {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+			}
+
+			.features-stack {
+				display: flex;
+				flex-direction: column;
+				gap: 120px;
+			}
+			.feature-row {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 48px;
+			}
+			.feature-row.reverse {
+				flex-direction: row-reverse;
+			}
+			.feature-text {
+				max-width: 471px;
+				display: flex;
+				flex-direction: column;
+				gap: 14px;
+			}
+			.feature-text h2 {
+				font-size: 32px;
+				font-weight: 700;
+				color: var(--text);
+				line-height: 1.2;
+			}
+			.feature-text p {
+				font-size: 15px;
+				color: var(--text-muted);
+				line-height: 1.65;
+			}
+			.feature-text p strong {
+				color: var(--text);
+				font-weight: 700;
+			}
+
+			/* ─── PLAN CARD ─── */
+			.plan-card {
+				background: var(--bg-card);
+				border-radius: 8px;
+				padding: 4px;
+				width: 318px;
+				flex-shrink: 0;
+			}
+			.plan-card-inner {
+				padding: 24px;
+				display: flex;
+				flex-direction: column;
+				gap: 28px;
+			}
+			.plan-card-header {
+				display: flex;
+				align-items: flex-start;
+				gap: 18px;
+			}
+			.plan-icon {
+				width: 64px;
+				height: 64px;
+				background: #2a2a2a;
+				border: 1px solid rgba(70, 69, 84, 0.1);
+				border-radius: 8px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				flex-shrink: 0;
+			}
+			.plan-icon svg {
+				width: 32px;
+			}
+			.plan-title {
+				font-size: 20px;
+				font-weight: 700;
+				color: var(--text-card);
+				letter-spacing: -0.5px;
+			}
+			.plan-date {
+				font-size: 12px;
+				font-weight: 500;
+				color: var(--text-label);
+				margin-top: 4px;
+			}
+			.plan-stats {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 14px;
+			}
+			.plan-stat {
+				background: rgba(14, 14, 14, 0.5);
+				border: 1px solid rgba(70, 69, 84, 0.05);
+				border-radius: 4px;
+				padding: 16px;
+				display: flex;
+				flex-direction: column;
+				gap: 6px;
+			}
+			.plan-stat-label {
+				font-size: 10px;
+				font-weight: 700;
+				color: var(--text-label);
+				text-transform: uppercase;
+				letter-spacing: 1px;
+			}
+			.plan-stat-value {
+				display: flex;
+				align-items: flex-end;
+				gap: 4px;
+			}
+			.plan-stat-num {
+				font-size: 24px;
+				font-weight: 700;
+				color: var(--text-card);
+			}
+			.plan-stat-denom {
+				font-size: 13px;
+				font-weight: 500;
+				color: var(--text-label);
+				margin-bottom: 3px;
+			}
+			.plan-open-btn {
+				background: var(--primary);
+				color: #fff;
+				font-size: 15px;
+				font-weight: 700;
+				border: none;
+				border-radius: 4px;
+				padding: 15px;
+				cursor: pointer;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: 8px;
+				transition: opacity 0.2s;
+			}
+			.plan-open-btn:hover {
+				opacity: 0.85;
+			}
+
+			/* ─── JOURNAL CARD ─── */
+			.journal-card {
+				background: var(--bg-card-2);
+				border: 1px solid var(--border);
+				border-radius: 14px;
+				padding: 22px 24px;
+				display: flex;
+				align-items: center;
+				gap: 20px;
+				width: 318px;
+			}
+			.journal-date {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 2px;
+				flex-shrink: 0;
+			}
+			.journal-month {
+				font-size: 10px;
+				font-weight: 700;
+				color: var(--text-grey);
+				text-transform: uppercase;
+				letter-spacing: 1px;
+			}
+			.journal-day {
+				font-size: 30px;
+				font-weight: 800;
+				color: var(--text);
+			}
+			.journal-divider {
+				width: 1px;
+				height: 40px;
+				background: var(--divider);
+				flex-shrink: 0;
+			}
+			.journal-info {
+				display: flex;
+				flex-direction: column;
+				gap: 4px;
+			}
+			.journal-title {
+				font-size: 19px;
+				font-weight: 700;
+				color: var(--text);
+			}
+			.journal-meta {
+				font-size: 13px;
+				font-weight: 500;
+				color: var(--text-grey);
+			}
+
+			/* ─── EXERCISE CARD ─── */
+			.exercise-card {
+				background: #1e1e1e;
+				border: 1px solid var(--border);
+				border-radius: 14px;
+				padding: 25px;
+				width: 300px;
+				display: flex;
+				flex-direction: column;
+				gap: 16px;
+				min-height: 280px;
+			}
+			.exercise-tag {
+				display: inline-flex;
+				padding: 2px 8px;
+				border-radius: 4px;
+				font-size: 10px;
+				font-weight: 700;
+				text-transform: uppercase;
+				letter-spacing: 1px;
+			}
+			.tag-technique {
+				width: fit-content;
+				background: rgba(124, 45, 18, 0.3);
+				color: var(--accent-tech);
+			}
+			.tag-theory {
+				background: rgba(192, 193, 255, 0.1);
+				color: var(--accent-theory);
+			}
+			.exercise-title {
+				font-size: 19px;
+				font-weight: 700;
+				color: var(--text);
+			}
+			.exercise-desc {
+				font-size: 13px;
+				color: var(--text-dim);
+				line-height: 1.6;
+				flex: 1;
+			}
+			.exercise-footer {
+				border-top: 1px solid rgba(42, 42, 42, 0.5);
+				padding-top: 15px;
+				font-size: 10px;
+				color: var(--text-dim);
+				text-transform: uppercase;
+				letter-spacing: 0.5px;
+			}
+
+			/* ─── JOURNAL STACK ─── */
+			.journal-stack {
+				display: flex;
+				flex-direction: column;
+				gap: 14px;
+			}
+			.journal-card-wide {
+				background: var(--bg-card-2);
+				border: 1px solid var(--border);
+				border-radius: 14px;
+				padding: 22px 24px;
+				display: flex;
+				align-items: center;
+				gap: 20px;
+				width: 389px;
+			}
+
+			/* ─── DETAILED EXERCISE CARD ─── */
+			.exercise-detail-card {
+				background: var(--bg-card);
+				border: 1px solid rgba(255, 255, 255, 0.06);
+				border-radius: 10px;
+				padding: 28px;
+				width: 389px;
+				display: flex;
+				flex-direction: column;
+				gap: 14px;
+			}
+			.exercise-detail-title {
+				font-size: 19px;
+				font-weight: 700;
+				color: var(--text-card);
+				letter-spacing: -0.5px;
+			}
+			.exercise-detail-meta {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				flex-wrap: wrap;
+			}
+			.meta-dot {
+				color: #464554;
+				font-size: 12px;
+				font-weight: 600;
+				letter-spacing: 1.2px;
+			}
+			.meta-item {
+				display: flex;
+				align-items: center;
+				gap: 4px;
+				font-size: 13px;
+				font-weight: 500;
+				color: var(--text-card);
+			}
+			.meta-item svg {
+				flex-shrink: 0;
+			}
+			.exercise-detail-desc {
+				font-size: 13px;
+				color: var(--text-label);
+				line-height: 1.65;
+			}
+			.exercise-notes {
+				background: var(--bg-overlay);
+				border-radius: 4px;
+				padding: 14px;
+				display: flex;
+				flex-direction: column;
+				gap: 6px;
+			}
+			.notes-label {
+				font-size: 10px;
+				font-weight: 700;
+				color: var(--text-label);
+				text-transform: uppercase;
+				letter-spacing: 1px;
+				opacity: 0.6;
+			}
+			.notes-text {
+				font-size: 13px;
+				font-style: italic;
+				color: var(--text-label);
+				line-height: 1.65;
+			}
+
+			/* ─── ANALYTICS MOCKUP ─── */
+			.analytics-mockup {
+				width: 360px;
+				flex-shrink: 0;
+				transform: scale(0.95);
+				transform-origin: center left;
+				display: flex;
+				flex-direction: column;
+				gap: 14px;
+			}
+			.stat-grid {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 10px;
+			}
+			.stat-card {
+				background: #1c1c1c;
+				border: 1px solid rgba(70, 69, 84, 0.35);
+				border-radius: 12px;
+				padding: 12px 14px;
+				display: flex;
+				flex-direction: column;
+				gap: 4px;
+			}
+			.stat-label {
+				font-size: 9px;
+				font-weight: 700;
+				color: #6b7280;
+				text-transform: uppercase;
+				letter-spacing: 0.8px;
+			}
+			.stat-value {
+				font-size: 17px;
+				font-weight: 700;
+				color: #e5e5e5;
+			}
+			.charts-row {
+				display: grid;
+				grid-template-columns: 1fr 1fr 1fr;
+				gap: 10px;
+			}
+			.chart-card {
+				background: #1c1c1c;
+				border: 1px solid rgba(70, 69, 84, 0.35);
+				border-radius: 12px;
+				padding: 12px;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				min-height: 130px;
+			}
+			.chart-title {
+				font-size: 8.5px;
+				font-weight: 700;
+				color: #6b7280;
+				text-transform: uppercase;
+				letter-spacing: 0.7px;
+				margin-bottom: 8px;
+			}
+			/* Bar chart in analytics */
+			.area-bars {
+				display: flex;
+				flex-direction: column;
+				gap: 7px;
+				flex: 1;
+				justify-content: center;
+			}
+			.area-bar-row {
+				display: flex;
+				flex-direction: column;
+				gap: 2px;
+			}
+			.area-bar-label {
+				display: flex;
+				justify-content: space-between;
+				font-size: 7.5px;
+				color: #6b7280;
+			}
+			.area-bar-track {
+				height: 5px;
+				background: #2a2a2a;
+				border-radius: 99px;
+				overflow: hidden;
+			}
+			.area-bar-fill {
+				height: 100%;
+				border-radius: 99px;
+			}
+			.fill-primary {
+				background: var(--primary);
+			}
+			.fill-secondary {
+				background: var(--accent-theory);
+			}
+			/* Donut */
+			.donut-wrap {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				flex: 1;
+			}
+			/* Bar chart (weekly) */
+			.weekly-bars {
+				display: flex;
+				align-items: flex-end;
+				justify-content: space-between;
+				height: 56px;
+				padding-top: 8px;
+				flex: 1;
+			}
+			.wbar {
+				width: 9px;
+				border-radius: 2px 2px 0 0;
+				background: var(--accent-theory);
+				opacity: 0.7;
+			}
+			.wbar.active {
+				background: var(--primary);
+				opacity: 1;
+			}
+
+			/* ─── AI MOCKUP ─── */
+			.ai-mockup {
+				width: 360px;
+				flex-shrink: 0;
+				display: flex;
+				flex-direction: column;
+				gap: 12px;
+			}
+			.chat-bubble-user {
+				align-self: flex-end;
+				background: rgba(124, 58, 237, 0.2);
+				border: 1px solid rgba(124, 58, 237, 0.2);
+				border-radius: 16px 16px 3px 16px;
+				padding: 12px 16px;
+				max-width: 85%;
+				font-size: 14px;
+				color: #fff;
+			}
+			.chat-bubble-ai {
+				align-self: flex-start;
+				background: #1c1c1c;
+				border: 1px solid rgba(70, 69, 84, 0.4);
+				border-radius: 16px 16px 16px 3px;
+				padding: 16px;
+				max-width: 85%;
+				display: flex;
+				flex-direction: column;
+				gap: 8px;
+			}
+			.chat-bubble-ai p {
+				font-size: 13.5px;
+				color: #a0a0a0;
+				line-height: 1.55;
+			}
+			.chat-bubble-ai strong {
+				color: #d1d5db;
+			}
+			.chat-save-btn {
+				align-self: flex-start;
+				background: var(--primary);
+				color: #fff;
+				font-size: 14px;
+				font-weight: 700;
+				padding: 10px 20px;
+				border-radius: 7px;
+				border: none;
+				cursor: pointer;
+				margin-top: 4px;
+				transition: opacity 0.2s;
+			}
+			.chat-save-btn:hover {
+				opacity: 0.85;
+			}
+
+			/* ─── FLOW SECTION ─── */
+			.flow-section {
+				position: relative;
+				overflow: hidden;
+			}
+
+			/*
+      Layout: 3-column grid
+        [card-left] [num] [card-right]
+        Odd steps  → card in left  col, right col empty
+        Even steps → card in right col, left  col empty
+      The centre column (num bubble) is always populated.
+      A pseudo-element draws the vertical line through the centre column.
+    */
+			.flow-steps {
+				display: grid;
+				grid-template-columns: 1fr 56px 1fr;
+				row-gap: 0;
+				column-gap: 0;
+				position: relative;
+				max-width: 760px;
+				margin: 0 auto;
+			}
+
+			/* Continuous vertical line running through the centre column */
+			.flow-steps::before {
+				content: "";
+				position: absolute;
+				left: calc(50% - 1px);
+				top: 0;
+				bottom: 0;
+				width: 2px;
+				background: linear-gradient(
+					to bottom,
+					var(--primary-btn) 0%,
+					rgba(120, 68, 233, 0.25) 100%
+				);
+				z-index: 0;
+			}
+
+			/* Each row: 3 cells — left card slot, centre bubble, right card slot */
+			.flow-row {
+				display: contents; /* participates in parent grid */
+			}
+
+			.flow-cell-left,
+			.flow-cell-right {
+				padding: 16px 20px;
+			}
+			.flow-cell-left {
+				grid-column: 1;
+				display: flex;
+				justify-content: flex-end;
+				align-items: flex-start;
+			}
+			.flow-cell-right {
+				grid-column: 3;
+				display: flex;
+				justify-content: flex-start;
+				align-items: flex-start;
+			}
+			.flow-cell-mid {
+				grid-column: 2;
+				display: flex;
+				justify-content: center;
+				align-items: flex-start;
+				padding-top: 20px;
+				position: relative;
+				z-index: 2;
+			}
+
+			.flow-step-card {
+				background: var(--bg-card-3);
+				border-radius: 10px;
+				padding: 18px 20px;
+				width: 300px;
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+			}
+			.flow-step-card h3 {
+				font-size: 15px;
+				font-weight: 700;
+				color: var(--text);
+			}
+			.flow-step-card p {
+				font-size: 14px;
+				color: var(--text-muted);
+				line-height: 1.65;
+			}
+
+			.flow-num {
+				width: 44px;
+				height: 44px;
+				border: 2px solid var(--primary-btn);
+				border-radius: 50%;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 21px;
+				font-weight: 700;
+				color: var(--text);
+				background: var(--bg-deep);
+				flex-shrink: 0;
+				position: relative;
+				z-index: 2;
+			}
+
+			/* empty cells just provide spacing */
+			.flow-cell-empty {
+				padding: 16px 20px;
+			}
+
+			/* ─── PRICING ─── */
+			.pricing-section {
+				position: relative;
+				overflow: hidden;
+				padding: 80px 120px;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 32px;
+			}
+			.pricing-bg {
+				position: absolute;
+				inset: 0;
+				background-image:
+					radial-gradient(
+						ellipse 60% 50% at 50% 100%,
+						rgba(124, 58, 237, 0.22) 0%,
+						transparent 70%
+					),
+					linear-gradient(
+						135deg,
+						rgba(30, 30, 40, 0.9) 0%,
+						var(--bg-deep) 100%
+					);
+				z-index: 0;
+			}
+			#pricing .pricing-bg {
+				background-image:
+					linear-gradient(
+						135deg,
+						rgba(14, 14, 14, 0.8) 0%,
+						rgba(14, 14, 14, 0.95) 100%
+					),
+					url("freestocks-Fx5rrxSaUtI-unsplash.jpg");
+				background-size: cover;
+				background-position: center;
+			}
+			.pricing-card {
+				position: relative;
+				z-index: 1;
+				background: var(--bg-card);
+				border: 1px solid var(--primary-btn);
+				border-radius: 24px;
+				padding: 40px;
+				display: flex;
+				flex-direction: column;
+				gap: 32px;
+				min-width: 340px;
+			}
+			.pricing-title-block {
+				display: flex;
+				flex-direction: column;
+				gap: 4px;
+			}
+			.pricing-price {
+				font-size: 52px;
+				font-weight: 700;
+				color: var(--text);
+			}
+			.pricing-sub {
+				font-size: 15px;
+				color: var(--text-muted);
+			}
+			.pricing-features {
+				display: flex;
+				flex-direction: column;
+				gap: 14px;
+			}
+			.pricing-feature {
+				display: flex;
+				align-items: center;
+				gap: 14px;
+				font-size: 15px;
+				color: var(--text-muted);
+			}
+			.check-icon {
+				font-size: 17px;
+				flex-shrink: 0;
+			}
+
+			/* ─── FOOTER ─── */
+			.footer {
+				background: var(--bg-deep);
+				padding: 56px 100px;
+				display: flex;
+				align-items: flex-start;
+				justify-content: space-between;
+				gap: 32px;
+				border-top: 1px solid rgba(255, 255, 255, 0.05);
+			}
+			.footer-brand {
+				display: flex;
+				flex-direction: column;
+				gap: 8px;
+			}
+			.footer-logo {
+				font-size: 22px;
+				font-weight: 700;
+				color: var(--text);
+			}
+			.footer-tagline,
+			.footer-email {
+				font-size: 15px;
+				color: var(--text-muted);
+			}
+			.footer-nav {
+				display: flex;
+				align-items: center;
+				gap: 28px;
+				flex-wrap: wrap;
+			}
+			.footer-nav a {
+				font-size: 15px;
+				color: var(--text-muted);
+				text-decoration: none;
+				transition: color 0.2s;
+			}
+			.footer-nav a:hover {
+				color: var(--text);
+			}
+			.footer-bottom {
+				background: #000;
+				text-align: center;
+				padding: 12px;
+				font-size: 12px;
+				color: rgba(255, 255, 255, 0.5);
+			}
+
+			/* ─── SCREENSHOT IMAGES ─── */
+			.feature-screenshot {
+				border-radius: 12px;
+				overflow: hidden;
+				flex-shrink: 0;
+			}
+			.feature-screenshot img {
+				display: block;
+				max-width: 100%;
+				height: auto;
+			}
+
+			/* ─── SCROLL ANIMATION ─── */
+			.reveal {
+				opacity: 0;
+				transform: translateY(28px);
+				transition:
+					opacity 0.55s ease,
+					transform 0.55s ease;
+			}
+			.reveal.visible {
+				opacity: 1;
+				transform: translateY(0);
+			}
+
+			/* ─── RESPONSIVE ─── */
+			@media (max-width: 1100px) {
+				.hero {
+					padding: 120px 60px;
+				}
+				.section,
+				.section--deep {
+					padding: 64px 48px;
+				}
+				.feature-row,
+				.feature-row.reverse {
+					flex-direction: column;
+					align-items: center;
+					gap: 48px;
+				}
+				.feature-text {
+					max-width: 100%;
+					width: 100%;
+				}
+				/* Center and make all mockups/cards responsive */
+				.feature-row > div:not(.feature-text),
+				.plan-card,
+				.journal-card,
+				.journal-stack,
+				.journal-card-wide,
+				.exercise-card,
+				.exercise-detail-card,
+				.analytics-mockup,
+				.ai-mockup {
+					width: 100%;
+					max-width: 389px;
+					margin: 0 auto;
+				}
+				.analytics-mockup {
+					transform: none;
+					transform-origin: initial;
+				}
+				.pricing-section {
+					padding: 64px 48px;
+				}
+				.features-stack {
+					gap: 80px;
+				}
+				.footer {
+					padding: 48px 48px;
+				}
+			}
+			@media (max-width: 760px) {
+				.hero {
+					padding: 100px 24px;
+					min-height: 100vh;
+					min-height: 100dvh;
+				}
+				.hero-content h1 {
+					font-size: 36px;
+				}
+				.navbar {
+					padding: 16px 24px;
+				}
+				.navbar-links span {
+					display: none;
+				}
+				.section,
+				.section--deep,
+				.pricing-section {
+					padding: 40px 20px;
+				}
+				.section-title {
+					font-size: 32px;
+					margin-bottom: 40px;
+				}
+				.features-stack {
+					gap: 64px;
+				}
+				.feature-text h2 {
+					font-size: 26px;
+				}
+				/* Adjust card paddings slightly on mobile for more content space */
+				.plan-card-inner,
+				.exercise-card,
+				.exercise-detail-card,
+				.journal-card,
+				.journal-card-wide {
+					padding: 16px 20px;
+				}
+				/* Flow grid collapses: bubble left, card right */
+				.flow-steps {
+					grid-template-columns: 56px 1fr;
+					grid-auto-flow: dense;
+					max-width: 100%;
+				}
+				.flow-steps::before {
+					left: 27px;
+					transform: none;
+				}
+				.flow-cell-left {
+					grid-column: 2;
+					justify-content: flex-start;
+				}
+				.flow-cell-right {
+					grid-column: 2;
+					justify-content: flex-start;
+				}
+				.flow-cell-mid {
+					grid-column: 1;
+				}
+				.flow-cell-left:not(:has(.flow-step-card)),
+				.flow-cell-right:not(:has(.flow-step-card)) {
+					display: none;
+				}
+				.flow-step-card {
+					width: 100%;
+				}
+				.footer {
+					flex-direction: column;
+					gap: 24px;
+					padding: 40px 24px;
+				}
+			}
+
+			/* chart-card: equal height columns */
+			.charts-row .chart-card {
+				align-self: stretch;
+			}
+
+			/* ─── XXL SCREENS ─── */
+			@media (min-width: 1536px) {
+				.feature-row {
+					gap: 160px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<!-- ─── NAVBAR ─── -->
+		<nav class="navbar">
+			<a href="#" class="navbar-logo">Practevo</a>
+			<div class="navbar-links">
+				<span><a href="#features">About</a></span>
+				<span><a href="#flow">The Flow</a></span>
+				<span><a href="#pricing">Pricing</a></span>
+				<span><a href="#footer">Contact</a></span>
+				<a
+					href="https://app.practevo.app"
+					target="_blank"
+					class="btn-primary"
+					>Get the App</a
+				>
+			</div>
+		</nav>
+
+		<!-- ─── HERO ─── -->
+		<section class="hero">
+			<video
+				class="hero-video-bg"
+				autoplay
+				muted
+				loop
+				playsinline
+				preload="auto"
+			>
+				<source src="practevo.mp4" type="video/mp4" />
+			</video>
+			<div class="hero-overlay"></div>
+			<div class="hero-content">
+				<h1>Your Journey to Music Mastery</h1>
+				<p>
+					Practevo is a deliberate practice tracker built for serious
+					musicians. Structure your sessions, track your progress, and
+					grow with purpose — one practice at a time.
+				</p>
+				<div class="hero-actions">
+					<a
+						href="https://app.practevo.app"
+						target="_blank"
+						class="btn-primary"
+						>Get the App</a
+					>
+					<button class="btn-ghost">See how it works</button>
+				</div>
+			</div>
+		</section>
+
+		<!-- ─── FEATURES ─── -->
+		<section id="features" class="section">
+			<h2 class="section-title">
+				Everything You Need to Practice Smarter
+			</h2>
+
+			<div class="features-stack">
+				<!-- Feature 1: Three-pillar system -->
+				<div class="feature-row reveal">
+					<div class="feature-text">
+						<h2>Your Journey to Music Mastery</h2>
+						<p>
+							Practevo is built around a three-pillar system
+							designed to streamline your music practice. By
+							organizing your learning into a structured workflow,
+							you build long-term muscle memory and deep
+							theoretical understanding.
+						</p>
+						<p>
+							Curate your <strong>Exercise Database</strong>,
+							organize them into goal-oriented
+							<strong>Study Plans</strong>, and log details of
+							your practice in <strong>Practice Journals</strong>.
+						</p>
+					</div>
+					<div
+						style="display: flex; flex-direction: column; gap: 14px"
+					>
+						<!-- Plan Card -->
+						<div class="plan-card">
+							<div class="plan-card-inner">
+								<div class="plan-card-header">
+									<div class="plan-icon">
+										<svg
+											xmlns="http://www.w3.org/2000/svg"
+											width="32"
+											height="32"
+											viewBox="0 0 24 24"
+										>
+											<!-- Icon from Material Symbols by Google - https://github.com/google/material-design-icons/blob/master/LICENSE -->
+											<path
+												fill="currentColor"
+												d="M10 21q-1.65 0-2.825-1.175T6 17t1.175-2.825T10 13q.575 0 1.063.138t.937.412V3h6v4h-4v10q0 1.65-1.175 2.825T10 21"
+											/>
+										</svg>
+									</div>
+									<div>
+										<div class="plan-title">
+											Guitar Plan
+										</div>
+										<div class="plan-date">
+											12.03.2026 – 12.07.2026
+										</div>
+									</div>
+								</div>
+								<div class="plan-stats">
+									<div class="plan-stat">
+										<div class="plan-stat-label">Goals</div>
+										<div class="plan-stat-value">
+											<span class="plan-stat-num">0</span>
+											<span class="plan-stat-denom"
+												>/ 10</span
+											>
+										</div>
+									</div>
+									<div class="plan-stat">
+										<div class="plan-stat-label">
+											Journals
+										</div>
+										<div class="plan-stat-value">
+											<span class="plan-stat-num"
+												>10</span
+											>
+										</div>
+									</div>
+								</div>
+								<button class="plan-open-btn">
+									Open Plan
+									<svg
+										width="12"
+										height="12"
+										viewBox="0 0 12 12"
+										fill="none"
+										xmlns="http://www.w3.org/2000/svg"
+									>
+										<path
+											d="M2 6h8M7 3l3 3-3 3"
+											stroke="#fff"
+											stroke-width="1.5"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+										/>
+									</svg>
+								</button>
+							</div>
+						</div>
+						<!-- Journal Card -->
+						<div class="journal-card">
+							<div class="journal-date">
+								<div class="journal-month">OCT</div>
+								<div class="journal-day">24</div>
+							</div>
+							<div class="journal-divider"></div>
+							<div class="journal-info">
+								<div class="journal-title">Core Concepts</div>
+								<div class="journal-meta">
+									Guitar &nbsp;•&nbsp; 45m
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Feature 2: Exercise DB -->
+				<div class="feature-row reverse reveal">
+					<div class="feature-text">
+						<h2>Personal Technical Repertoire</h2>
+						<p>
+							Exercises are the building blocks of your technical
+							growth. Design detailed drills mapped to specific
+							Study Areas like Technique, Rhythm, or Theory.
+						</p>
+						<p>
+							Add steps, sub-steps, tempo targets, and performance
+							tips so that when you sit down to practice, you know
+							exactly what to play and how to execute it
+							perfectly.
+						</p>
+					</div>
+					<div class="exercise-card">
+						<div
+							style="
+								display: flex;
+								flex-direction: column;
+								gap: 6px;
+							"
+						>
+							<span class="exercise-tag tag-technique"
+								>Technique</span
+							>
+							<div class="exercise-title">
+								Chromatic Speed Burst
+							</div>
+						</div>
+						<div class="exercise-desc">
+							Short, high-intensity finger movement drills for
+							muscle memory development.
+						</div>
+						<div class="exercise-footer">View Details</div>
+					</div>
+				</div>
+
+				<!-- Feature 3: Study Plans -->
+				<div class="feature-row reveal">
+					<div class="feature-text">
+						<h2>Goal-Oriented Practice Timelines</h2>
+						<p>
+							Study Plans help you define clear,
+							instrument-specific practice schedules. Set starting
+							dates, deadlines, and objectives to keep your study
+							sessions focused.
+						</p>
+						<p>
+							Link specific study areas and goals to each plan to
+							ensure you are focusing on the exact skills you need
+							to achieve your personal milestones.
+						</p>
+					</div>
+					<div class="plan-card">
+						<div class="plan-card-inner">
+							<div class="plan-card-header">
+								<div class="plan-icon">
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										width="32"
+										height="32"
+										viewBox="0 0 24 24"
+									>
+										<!-- Icon from Material Symbols by Google - https://github.com/google/material-design-icons/blob/master/LICENSE -->
+										<path
+											fill="currentColor"
+											d="M10 21q-1.65 0-2.825-1.175T6 17t1.175-2.825T10 13q.575 0 1.063.138t.937.412V3h6v4h-4v10q0 1.65-1.175 2.825T10 21"
+										/>
+									</svg>
+								</div>
+								<div>
+									<div class="plan-title">Guitar Plan</div>
+									<div class="plan-date">
+										12.03.2026 – 12.07.2026
+									</div>
+								</div>
+							</div>
+							<div class="plan-stats">
+								<div class="plan-stat">
+									<div class="plan-stat-label">Goals</div>
+									<div class="plan-stat-value">
+										<span class="plan-stat-num">0</span>
+										<span class="plan-stat-denom"
+											>/ 10</span
+										>
+									</div>
+								</div>
+								<div class="plan-stat">
+									<div class="plan-stat-label">Journals</div>
+									<div class="plan-stat-value">
+										<span class="plan-stat-num">10</span>
+									</div>
+								</div>
+							</div>
+							<button class="plan-open-btn">
+								Open Plan
+								<svg
+									width="12"
+									height="12"
+									viewBox="0 0 12 12"
+									fill="none"
+								>
+									<path
+										d="M2 6h8M7 3l3 3-3 3"
+										stroke="#fff"
+										stroke-width="1.5"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/>
+								</svg>
+							</button>
+						</div>
+					</div>
+				</div>
+
+				<!-- Feature 4: 3 Modes -->
+				<div class="feature-row reverse reveal">
+					<div class="feature-text">
+						<h2>3 Modes of Practice</h2>
+						<p>
+							Practevo structures your practice sessions across
+							three distinct cognitive modalities.
+						</p>
+						<p>
+							The framework spans
+							<strong>Core Concepts</strong> to build technical
+							muscle memory, <strong>Application</strong> to
+							practice exercises within real pieces and
+							performances, and <strong>Creativity</strong> to
+							express yourself through songwriting, improvisation,
+							and jamming.
+						</p>
+						<p>
+							This division helps you avoid repetitive burnouts,
+							tracks exactly where your time is spent, and
+							encourages you to dedicate time to actual
+							songwriting and improvisation alongside technical
+							drills.
+						</p>
+					</div>
+					<div class="journal-stack">
+						<div class="journal-card-wide">
+							<div class="journal-date">
+								<div class="journal-month">OCT</div>
+								<div class="journal-day">24</div>
+							</div>
+							<div class="journal-divider"></div>
+							<div class="journal-info">
+								<div class="journal-title">Core Concepts</div>
+								<div class="journal-meta">
+									Guitar &nbsp;•&nbsp; 45m
+								</div>
+							</div>
+						</div>
+						<div class="journal-card-wide">
+							<div class="journal-date">
+								<div class="journal-month">OCT</div>
+								<div class="journal-day">22</div>
+							</div>
+							<div class="journal-divider"></div>
+							<div class="journal-info">
+								<div class="journal-title">Applications</div>
+								<div class="journal-meta">
+									Piano &nbsp;•&nbsp; 120m
+								</div>
+							</div>
+						</div>
+						<div class="journal-card-wide">
+							<div class="journal-date">
+								<div class="journal-month">OCT</div>
+								<div class="journal-day">21</div>
+							</div>
+							<div class="journal-divider"></div>
+							<div class="journal-info">
+								<div class="journal-title">Creativity</div>
+								<div class="journal-meta">
+									Guitar &nbsp;•&nbsp; 30m
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Feature 5: Track Every Metric -->
+				<div class="feature-row reveal">
+					<div class="feature-text">
+						<h2>Track Every Metric</h2>
+						<p>
+							Each practice entry in a journal lets you log
+							specific stats for every exercise. Keep record of
+							exercise duration in minutes and track your current
+							speed in beats per minute (BPM).
+						</p>
+						<p>
+							Add qualitative notes at the end of the session to
+							record physical sensations, stiff transitions, or
+							areas to focus on next time.
+						</p>
+					</div>
+					<div class="exercise-detail-card">
+						<div class="exercise-detail-title">
+							Circle of Fifths Arpeggios
+						</div>
+						<div class="exercise-detail-meta">
+							<span class="exercise-tag tag-theory">Theory</span>
+							<span class="meta-dot">•</span>
+							<span class="meta-item">
+								<svg
+									width="12"
+									height="12"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="#e5e2e1"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<circle cx="12" cy="12" r="10" />
+									<polyline points="12 6 12 12 16 14" />
+								</svg>
+								10 min
+							</span>
+							<span class="meta-dot">•</span>
+							<span class="meta-item">
+								<svg
+									width="12"
+									height="10"
+									viewBox="0 0 24 20"
+									fill="none"
+									stroke="#e5e2e1"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<path d="M3 3h18M3 10h18M3 17h18" />
+								</svg>
+								112 BPM
+							</span>
+						</div>
+						<div class="exercise-detail-desc">
+							This advanced harmonic mapping exercise focuses on
+							internalizing the voice-leading relationships
+							between dominant and major tonalities. By navigating
+							the circle of fifths using structured arpeggio
+							patterns…
+						</div>
+						<div class="exercise-notes">
+							<div class="notes-label">Your Notes</div>
+							<div class="notes-text">
+								"Focus on the transition between G7 and Cmaj7.
+								Thumb position felt a bit stiff in the third
+								octave."
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Feature 6: Post-Plan Intelligence (Analytics mockup) -->
+				<div class="feature-row reverse reveal">
+					<div class="feature-text">
+						<h2>Post-Plan Intelligence</h2>
+						<p>
+							Completing a study plan generates a comprehensive
+							analytics report detailing your efforts.
+						</p>
+						<p>
+							Review your total practice hours, total session
+							counts, average session durations, and goal success
+							ratios. Visualize your progress with charts
+							detailing time spent by study area, journal mode,
+							and weekly trends.
+						</p>
+					</div>
+					<!-- Analytics Mockup (from Vue code) -->
+					<div class="analytics-mockup">
+						<div class="stat-grid">
+							<div class="stat-card">
+								<div class="stat-label">Total Time</div>
+								<div class="stat-value">45 min</div>
+							</div>
+							<div class="stat-card">
+								<div class="stat-label">Sessions</div>
+								<div class="stat-value">3</div>
+							</div>
+							<div class="stat-card">
+								<div class="stat-label">Avg Duration</div>
+								<div class="stat-value">15 min</div>
+							</div>
+							<div class="stat-card">
+								<div class="stat-label">Goals</div>
+								<div class="stat-value">2 / 5</div>
+							</div>
+						</div>
+						<div class="charts-row">
+							<!-- Study Areas -->
+							<div class="chart-card">
+								<div class="chart-title">Study Areas</div>
+								<div class="area-bars">
+									<div class="area-bar-row">
+										<div class="area-bar-label">
+											<span>Tech</span><span>75%</span>
+										</div>
+										<div class="area-bar-track">
+											<div
+												class="area-bar-fill fill-primary"
+												style="width: 75%"
+											></div>
+										</div>
+									</div>
+									<div class="area-bar-row">
+										<div class="area-bar-label">
+											<span>Rhy</span><span>50%</span>
+										</div>
+										<div class="area-bar-track">
+											<div
+												class="area-bar-fill fill-secondary"
+												style="width: 50%"
+											></div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<!-- Donut Chart -->
+							<div class="chart-card">
+								<div class="chart-title">Modes</div>
+								<div class="donut-wrap">
+									<svg
+										width="68"
+										height="68"
+										viewBox="0 0 36 36"
+									>
+										<circle
+											cx="18"
+											cy="18"
+											r="15.915"
+											fill="transparent"
+											stroke="#2a2a2a"
+											stroke-width="4.2"
+										/>
+										<circle
+											cx="18"
+											cy="18"
+											r="15.915"
+											fill="transparent"
+											stroke="#7c3aed"
+											stroke-width="4.2"
+											stroke-dasharray="45 55"
+											stroke-dashoffset="25"
+										/>
+										<circle
+											cx="18"
+											cy="18"
+											r="15.915"
+											fill="transparent"
+											stroke="#c0c1ff"
+											stroke-width="4.2"
+											stroke-dasharray="35 65"
+											stroke-dashoffset="80"
+										/>
+										<circle
+											cx="18"
+											cy="18"
+											r="15.915"
+											fill="transparent"
+											stroke="#ffb783"
+											stroke-width="4.2"
+											stroke-dasharray="20 80"
+											stroke-dashoffset="115"
+										/>
+									</svg>
+								</div>
+							</div>
+							<!-- Weekly Trend -->
+							<div class="chart-card">
+								<div class="chart-title">Weekly Trend</div>
+								<div class="weekly-bars">
+									<div class="wbar" style="height: 36%"></div>
+									<div class="wbar" style="height: 70%"></div>
+									<div class="wbar" style="height: 50%"></div>
+									<div
+										class="wbar active"
+										style="height: 88%"
+									></div>
+									<div class="wbar" style="height: 64%"></div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Feature 7: Built-In Music Coach (AI mockup) -->
+				<div class="feature-row reveal">
+					<div class="feature-text">
+						<h2>Built-In Music Coach</h2>
+						<p>
+							Need inspiration or answers to complex theory? The
+							AI Assistant is always ready to assist.
+						</p>
+						<p>
+							Ask the agent for structured theory answers, or
+							automatically draft new exercises matching your
+							intent and save them directly to your repertoire
+							library.
+						</p>
+					</div>
+					<!-- AI Chat Mockup (from Vue code) -->
+					<div class="ai-mockup">
+						<div class="chat-bubble-user">
+							Can you recommend a finger independence drill for
+							guitar?
+						</div>
+						<div class="chat-bubble-ai">
+							<p>
+								Here is your custom
+								<strong>Jazz Voicings</strong> exercise:
+							</p>
+							<p>
+								- Play major 7th and minor 7th drop-2 voicings
+								along the circle of fourths.
+							</p>
+							<p>
+								- Focus on smooth voice leading and minimum hand
+								movement.
+							</p>
+						</div>
+						<button class="chat-save-btn">Save to Library</button>
+					</div>
+				</div>
+			</div>
+			<!-- /features-stack -->
+		</section>
+
+		<!-- ─── FLOW ─── -->
+		<section id="flow" class="section--deep flow-section">
+			<div class="pricing-bg"></div>
+			<h2 class="section-title" style="position: relative; z-index: 1">
+				Your Journey Starts Here
+			</h2>
+			<div class="flow-steps">
+				<!-- Step 1 — card LEFT, empty RIGHT -->
+				<div class="flow-cell-left reveal">
+					<div class="flow-step-card">
+						<h3>Build Your Exercise Library</h3>
+						<p>
+							Create exercises in your personal database. Add the
+							name, category, step-by-step instructions, and
+							performance tips. These are the building blocks of
+							every Core Concepts practice session.
+						</p>
+					</div>
+				</div>
+				<div class="flow-cell-mid"><div class="flow-num">1</div></div>
+				<div class="flow-cell-right"></div>
+
+				<!-- Step 2 — empty LEFT, card RIGHT -->
+				<div class="flow-cell-left"></div>
+				<div class="flow-cell-mid"><div class="flow-num">2</div></div>
+				<div class="flow-cell-right reveal">
+					<div class="flow-step-card">
+						<h3>Create a Study Plan</h3>
+						<p>
+							Define a plan for your instrument. Set a start and
+							end date, pick your study areas, and write down your
+							objectives — what you want to achieve by the time
+							this plan is done.
+						</p>
+					</div>
+				</div>
+
+				<!-- Step 3 — card LEFT, empty RIGHT -->
+				<div class="flow-cell-left reveal">
+					<div class="flow-step-card">
+						<h3>Log Your Practice Sessions</h3>
+						<p>
+							Inside the plan, create journals and log each
+							session. Track every exercise with its duration,
+							BPM, and personal notes. Choose the right mode: Core
+							Concepts, Application, or Creativity.
+						</p>
+					</div>
+				</div>
+				<div class="flow-cell-mid"><div class="flow-num">3</div></div>
+				<div class="flow-cell-right"></div>
+
+				<!-- Step 4 — empty LEFT, card RIGHT -->
+				<div class="flow-cell-left"></div>
+				<div class="flow-cell-mid"><div class="flow-num">4</div></div>
+				<div class="flow-cell-right reveal">
+					<div class="flow-step-card">
+						<h3>Complete the Plan</h3>
+						<p>
+							When your plan period is over, mark it as complete.
+							Practevo triggers the analytics engine and generates
+							a full breakdown of your practice for that plan.
+						</p>
+					</div>
+				</div>
+
+				<!-- Step 5 — card LEFT, empty RIGHT -->
+				<div class="flow-cell-left reveal">
+					<div class="flow-step-card">
+						<h3>Review Your Progress</h3>
+						<p>
+							Revisit total practice hours, session counts, and
+							goal success ratios through the analytics report.
+							See which areas got the most attention and plan what
+							to focus on next.
+						</p>
+					</div>
+				</div>
+				<div class="flow-cell-mid"><div class="flow-num">5</div></div>
+				<div class="flow-cell-right"></div>
+			</div>
+		</section>
+
+		<!-- ─── PRICING ─── -->
+		<section id="pricing" class="pricing-section">
+			<div class="pricing-bg"></div>
+			<h2
+				class="section-title"
+				style="position: relative; z-index: 1; margin-bottom: 0"
+			>
+				Completely Free... For Now.
+			</h2>
+			<div class="pricing-card">
+				<div class="pricing-title-block">
+					<div class="pricing-price">€0</div>
+					<div class="pricing-sub">/ forever (for now)</div>
+				</div>
+				<div class="pricing-features">
+					<div class="pricing-feature">
+						<span class="check-icon">✅</span> Full Exercise
+						Database
+					</div>
+					<div class="pricing-feature">
+						<span class="check-icon">✅</span> Unlimited Study Plans
+					</div>
+					<div class="pricing-feature">
+						<span class="check-icon">✅</span> Practice Journal
+						logging
+					</div>
+					<div class="pricing-feature">
+						<span class="check-icon">✅</span> Post-plan Analytics
+					</div>
+					<div class="pricing-feature">
+						<span class="check-icon">✅</span> AI Music Coach +
+						Exercise Generator
+					</div>
+				</div>
+				<a
+					href="https://app.practevo.app"
+					target="_blank"
+					class="btn-primary"
+					style="
+						width: 100%;
+						justify-content: center;
+						padding: 14px 24px;
+						font-size: 16px;
+					"
+					>Get the App</a
+				>
+			</div>
+		</section>
+
+		<!-- ─── FOOTER ─── -->
+		<footer>
+			<div class="footer" id="footer">
+				<div class="footer-brand">
+					<div class="footer-logo">Practevo</div>
+					<div class="footer-tagline">
+						Your Journey to Music Mastery
+					</div>
+					<div class="footer-email">
+						Email: fazekascosmin1@gmail.com
+					</div>
+				</div>
+				<nav class="footer-nav">
+					<a href="#">About</a>
+					<a href="#">The Flow</a>
+					<a href="#">Pricing</a>
+					<a href="#">Contact</a>
+					<a href="policy.html">Privacy Policy</a>
+					<a
+						href="https://app.practevo.app"
+						target="_blank"
+						class="btn-primary"
+						>Get the App</a
+					>
+				</nav>
+			</div>
+			<div class="footer-bottom">
+				© 2026 Practevo. Built for musicians.
+			</div>
+		</footer>
+
+		<script>
+			// Scroll reveal
+			const revealEls = document.querySelectorAll(".reveal");
+			const observer = new IntersectionObserver(
+				(entries) => {
+					entries.forEach((e) => {
+						if (e.isIntersecting) {
+							e.target.classList.add("visible");
+							observer.unobserve(e.target);
+						}
+					});
+				},
+				{ threshold: 0.12 },
+			);
+			revealEls.forEach((el) => observer.observe(el));
+		</script>
+	</body>
+</html>
