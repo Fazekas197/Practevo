@@ -325,7 +325,7 @@
 					By {{ isRegister ? "signing up" : "signing in" }} you agree
 					to our
 					<NuxtLink
-						to="/policy.pdf"
+						to="/policy.html"
 						target="_blank"
 						class="underline"
 					>
@@ -333,7 +333,7 @@
 					</NuxtLink>
 					and
 					<NuxtLink
-						to="/policy.pdf"
+						to="/policy.html"
 						target="_blank"
 						class="underline"
 					>
