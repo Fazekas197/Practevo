@@ -11,7 +11,8 @@ public sealed record Agent(
     string ModelId,
     string SystemPrompt,
     float? Temperature = null,
-    int? MaxTokens = null)
+    int? MaxTokens = null,
+    OpenRouterReasoning? Reasoning = null)
 {
     public OpenRouterRequest ToRequest(string userMessage, string? systemPromptOverride = null,
         IEnumerable<OpenRouterMessage>? history = null)
@@ -37,6 +38,7 @@ public sealed record Agent(
         {
             Model = ModelId,
             Messages = messages,
+            Reasoning = Reasoning,
             ExtraFields = extraFields.Count > 0 ? extraFields : null
         };
 
@@ -67,7 +69,8 @@ public class AgentRegistry
             ModelId: models["Router"] ?? "google/gemma-3-27b-it",
             SystemPrompt: LoadPrompt("Router"),
             Temperature: 0.1f,
-            MaxTokens: 30);
+            MaxTokens: 30,
+            Reasoning: new OpenRouterReasoning { Exclude = true });
 
         var agents = new Dictionary<AgentType, Agent>
         {
