@@ -67,7 +67,7 @@ public class AgentRegistry
             ModelId: models["Router"] ?? "google/gemma-3-27b-it",
             SystemPrompt: LoadPrompt("Router"),
             Temperature: 0.1f,
-            MaxTokens: 10);
+            MaxTokens: 30);
 
         var agents = new Dictionary<AgentType, Agent>
         {
