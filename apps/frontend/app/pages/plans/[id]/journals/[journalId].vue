@@ -112,6 +112,7 @@
 				(e) => e.id === entry.exercise_id,
 			);
 			return {
+				key: entry.client_id ?? String(entry.id),
 				title: entry.name ?? "Untitled",
 				description: entry.description ?? "No description",
 				type: exercise?.study_area?.name ?? "Exercise",
@@ -326,7 +327,7 @@
 				<div class="space-y-4 lg:space-y-6 max-w-4xl">
 					<motion.div
 						v-for="(entry, index) in displayEntries"
-						:key="entry.id"
+						:key="entry.key"
 						:initial="{ opacity: 0, y: 15 }"
 						:animate="{ opacity: 1, y: 0 }"
 						:transition="{ duration: 0.3, delay: index * 0.05 }"

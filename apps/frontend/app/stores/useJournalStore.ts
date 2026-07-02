@@ -76,8 +76,10 @@ export const useJournalStore = defineStore("journal", () => {
 
 		// Optimistic: add temp entry immediately
 		const tempId = -(Date.now());
+		const clientId = crypto.randomUUID();
 		const tempExercise: JournalExercise = {
 			id: tempId,
+			client_id: clientId,
 			exercise_id: payload.exercise_id,
 			name: payload.name,
 			description: payload.description,
@@ -97,12 +99,12 @@ export const useJournalStore = defineStore("journal", () => {
 				},
 			);
 
-			// Replace temp with real server data
+			// Replace temp with real server data, preserving client_id for stable keying
 			const idx = journal.journal_exercises.findIndex(
 				(je) => je.id === tempId,
 			);
 			if (idx !== -1) {
-				journal.journal_exercises[idx] = savedExercise;
+				journal.journal_exercises[idx] = { ...savedExercise, client_id: clientId };
 			}
 		} catch (e: any) {
 			// Rollback: remove the temp entry

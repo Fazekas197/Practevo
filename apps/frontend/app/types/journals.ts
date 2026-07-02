@@ -10,6 +10,7 @@ export interface Journal extends BaseEntity {
 
 export interface JournalExercise {
 	id: number;
+	client_id?: string;
 	exercise_id?: number;
 	name?: string;
 	description?: string;
