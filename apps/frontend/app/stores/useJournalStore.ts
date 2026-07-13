@@ -157,6 +157,69 @@ export const useJournalStore = defineStore("journal", () => {
 		}
 	};
 
+	const updateJournalExercise = async (
+		journalId: number,
+		exerciseId: number,
+		payload: CreateJournalExercisePayload,
+	) => {
+		error.value = null;
+
+		const journal = getJournalById(journalId);
+		if (!journal) return;
+
+		// Save previous state for rollback
+		const idx = journal.journal_exercises.findIndex(
+			(je) => je.id === exerciseId,
+		);
+		if (idx === -1) return;
+
+		const currentExercise = journal.journal_exercises[idx]!;
+		const previousExercise: JournalExercise = { ...currentExercise };
+		const previousTotalTime = journal.total_time;
+
+		// Optimistic update
+		const timeDifference =
+			Number(payload.study_time) - Number(previousExercise.study_time);
+		journal.total_time += timeDifference;
+		journal.journal_exercises[idx] = {
+			id: currentExercise.id,
+			client_id: currentExercise.client_id,
+			exercise_id: payload.exercise_id,
+			name: payload.name,
+			description: payload.description,
+			study_time: payload.study_time,
+			bpm: payload.bpm,
+			notes: payload.notes,
+		};
+
+		try {
+			const savedExercise = await apiFetch<JournalExercise>(
+				`/journal/${journalId}/exercise/${exerciseId}`,
+				{
+					method: "PUT",
+					body: payload,
+				},
+			);
+
+			// Replace with server data
+			const currentIdx = journal.journal_exercises.findIndex(
+				(je) => je.id === exerciseId,
+			);
+			if (currentIdx !== -1) {
+				journal.journal_exercises[currentIdx] = {
+					...savedExercise,
+					client_id: journal.journal_exercises[currentIdx]!.client_id,
+				};
+			}
+		} catch (e: any) {
+			// Rollback
+			journal.journal_exercises[idx] = previousExercise;
+			journal.total_time = previousTotalTime;
+			error.value = e.message || "Failed to update journal exercise";
+			console.error("updateJournalExercise error:", e);
+		}
+	};
+
 	const getJournalById = (id: number) => {
 		return journals.value.find((j) => j.id === id);
 	};
@@ -174,6 +237,7 @@ export const useJournalStore = defineStore("journal", () => {
 		getJournalsByPlanId,
 		getJournalById,
 		addJournalExercise,
+		updateJournalExercise,
 		removeJournalExercise,
 		deleteJournal,
 		deletePlanJournals,

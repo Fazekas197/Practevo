@@ -1,6 +1,7 @@
 <script setup lang="ts">
 	import { motion } from "motion-v";
 	import type { Exercise } from "~/types/exercises";
+	import type { JournalExercise } from "~/types/journals";
 
 	const open = ref(false);
 	const journalStore = useJournalStore();
@@ -15,6 +16,8 @@
 	const journal = computed(() => journalStore.getJournalById(journalId));
 
 	const isModalOpen = ref(false);
+	const editingExerciseId = ref<number | null>(null);
+	const isEditing = computed(() => editingExerciseId.value !== null);
 
 	const isCustomEntry = computed(() => {
 		const type = journal.value?.journal_type;
@@ -37,6 +40,26 @@
 		state.duration = 5;
 		state.bpm = 120;
 		state.notes = "";
+		editingExerciseId.value = null;
+	};
+
+	const openEditModal = (entry: JournalExercise) => {
+		editingExerciseId.value = entry.id;
+
+		if (isCustomEntry.value) {
+			state.custom_name = entry.name ?? "";
+			state.custom_description = entry.description ?? "";
+		} else {
+			const exercise = exerciseStore.exercises.find(
+				(e) => e.id === entry.exercise_id,
+			);
+			state.exercise = exercise;
+		}
+
+		state.duration = entry.study_time;
+		state.bpm = entry.bpm ?? 120;
+		state.notes = entry.notes ?? "";
+		isModalOpen.value = true;
 	};
 
 	const toast = useToast();
@@ -82,7 +105,7 @@
 			return;
 		}
 
-		journalStore.addJournalExercise(journalId, {
+		const payload = {
 			...(isCustomEntry.value
 				? {
 						name: state.custom_name,
@@ -96,7 +119,17 @@
 			notes: state.notes,
 			study_time: state.duration,
 			bpm: state.bpm,
-		});
+		};
+
+		if (isEditing.value) {
+			await journalStore.updateJournalExercise(
+				journalId,
+				editingExerciseId.value!,
+				payload,
+			);
+		} else {
+			await journalStore.addJournalExercise(journalId, payload);
+		}
 
 		isModalOpen.value = false;
 		resetState();
@@ -123,6 +156,7 @@
 				bpm: entry.bpm,
 				notes: entry.notes,
 				id: entry.id,
+				raw: entry,
 			};
 		}),
 	);
@@ -210,13 +244,14 @@
 						icon="i-lucide-plus"
 						label="New Entry"
 						class="w-fit rounded-xl px-8! py-2! font-semibold"
-						@click="isModalOpen = true"
+						@click="resetState(); isModalOpen = true;"
 					/>
 
 					<UModal
-						title="Add Exercise in Session"
+						:title="isEditing ? 'Edit Exercise' : 'Add Exercise in Session'"
 						close-icon="i-lucide-x"
 						v-model:open="isModalOpen"
+						@update:open="(val: boolean) => { if (!val) resetState(); }"
 					>
 						<template #body>
 							<UForm
@@ -315,7 +350,7 @@
 								<div class="flex items-center gap-4">
 									<UButton
 										type="submit"
-										label="Add Exercise"
+										:label="isEditing ? 'Save Changes' : 'Add Exercise'"
 										:loading="journalStore.loading"
 									/>
 								</div>
@@ -335,6 +370,7 @@
 						<ExerciseJournalCard
 							v-bind="entry"
 							:readonly="plan?.is_completed"
+							@edit="openEditModal(entry.raw)"
 							@remove="
 								journalStore.removeJournalExercise(
 									journalId,
@@ -366,7 +402,7 @@
 						</h3>
 					</div>
 					<div class="flex items-center gap-4 mt-8">
-						<UButton label="Cancel" @click="open = false" />
+						<UButton label="Cancel" @click="() => { open = false; }" />
 						<UButton
 							label="Delete"
 							color="error"

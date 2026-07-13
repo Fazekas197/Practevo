@@ -46,13 +46,20 @@
 						<h3>{{ title }}</h3>
 					</div>
 				</div>
-				<UButton
-					v-if="!readonly"
-					variant="ghost"
-					icon="i-lucide-trash-2"
-					class="text-text-grey hover:text-red-400"
-					@click="$emit('remove')"
-				/>
+				<div v-if="!readonly" class="flex items-center gap-1">
+					<UButton
+						variant="ghost"
+						icon="i-lucide-pencil"
+						class="text-text-grey hover:text-secondary"
+						@click="$emit('edit')"
+					/>
+					<UButton
+						variant="ghost"
+						icon="i-lucide-trash-2"
+						class="text-text-grey hover:text-red-400"
+						@click="$emit('remove')"
+					/>
+				</div>
 			</div>
 			<div class="flex items-center gap-x-2 text-text-grey">
 				<Label :type="type" />
