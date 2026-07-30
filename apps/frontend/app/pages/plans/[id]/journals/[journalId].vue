@@ -64,7 +64,7 @@
 
 	const toast = useToast();
 
-	const onSubmit = async () => {
+	const onSubmit = () => {
 		if (isCustomEntry.value) {
 			if (!state.custom_name.trim()) {
 				toast.add({
@@ -121,18 +121,23 @@
 			bpm: state.bpm,
 		};
 
-		if (isEditing.value) {
-			await journalStore.updateJournalExercise(
+		// Capture editing state before reset clears it
+		const wasEditing = isEditing.value;
+		const editingId = editingExerciseId.value;
+
+		// Close modal immediately — store methods handle optimistic updates + rollback
+		isModalOpen.value = false;
+		resetState();
+
+		if (wasEditing) {
+			journalStore.updateJournalExercise(
 				journalId,
-				editingExerciseId.value!,
+				editingId!,
 				payload,
 			);
 		} else {
-			await journalStore.addJournalExercise(journalId, payload);
+			journalStore.addJournalExercise(journalId, payload);
 		}
-
-		isModalOpen.value = false;
-		resetState();
 	};
 
 	const reversedExercises = computed(() => {
@@ -351,7 +356,6 @@
 									<UButton
 										type="submit"
 										:label="isEditing ? 'Save Changes' : 'Add Exercise'"
-										:loading="journalStore.loading"
 									/>
 								</div>
 							</UForm>
